@@ -1,0 +1,36 @@
+{
+  "id": "xhigh-erdos-ginzburg-ziv",
+  "tier": "xhigh",
+  "title": "Erdos-Ginzburg-Ziv zero-sum theorem",
+  "statement": "For every positive integer n, any multiset of at least 2*n-1 integers contains a submultiset of exactly n entries whose sum is divisible by n. Repeated values are allowed and counted with their multiplicities. The bound and exact subsequence size are both part of the target; this is not merely the prime case.",
+  "formal_statement": "forall n : Nat, 0 < n -> forall s : Multiset Int, 2 * n - 1 <= s.card -> exists t : Multiset Int, t <= s \u2227 t.card = n \u2227 (n : Int) \u2223 t.sum",
+  "reference_proof": "by\n  intro n hn s hs\n  exact Int.erdos_ginzburg_ziv_multiset s hs",
+  "imports": ["Mathlib"],
+  "status": "candidate",
+  "full_eligible": false,
+  "source": {
+    "title": "Theorem in the additive number theory",
+    "url": "https://www.renyi.hu/~p_erdos/1961-25.pdf",
+    "authors": ["Paul Erdos", "Abraham Ginzburg", "Abraham Ziv"],
+    "published": "1961-08",
+    "publication": "Bulletin of the Research Council of Israel, Section F, 10",
+    "locator": "Theorem at the beginning of the two-page original",
+    "references": [
+      {"title": "Institutional index, entry 1961-25", "url": "https://www.renyi.hu/~p_erdos/Erdos.html"},
+      {"title": "Pinned mathlib formalization", "url": "https://github.com/leanprover-community/mathlib4/blob/f897ebcf72cd16f89ab4577d0c826cd14afaafc7/Mathlib/Combinatorics/Additive/ErdosGinzburgZiv.lean"}
+    ],
+    "raw_url": "https://raw.githubusercontent.com/leanprover-community/mathlib4/f897ebcf72cd16f89ab4577d0c826cd14afaafc7/Mathlib/Combinatorics/Additive/ErdosGinzburgZiv.lean",
+    "declaration": "Int.erdos_ginzburg_ziv_multiset",
+    "license": "Paper: rights retained; link-only. Mathlib formalization: Apache-2.0. Original benchmark paraphrase and wrapper: repository MIT license. No PDF, scan, or extracted source passage is redistributed.",
+    "attribution": "Erdos, Ginzburg, Ziv; mathlib contributors. Original benchmark wrapper by AI.",
+    "accessed_at": "2026-09-14",
+    "verification_method": "Followed the verified institutional index to 1961-25.pdf, retrieved the two-page original in memory, and read its title/authors and opening theorem; checked the completed pinned multiset declaration."
+  },
+  "tags": ["additive-combinatorics", "paper-backed", "calibration:provisional", "proof-regime:library-assisted", "reference-shortcut:disclosed", "family:erdos-ginzburg-ziv"],
+  "difficulty_rationale": "Short original research theorem with an accessible statement; the modern mathlib proof uses Chevalley-Warning and a composite-modulus argument. Library retrieval is disclosed, and xhigh calibration is pending.",
+  "formalization_status": "complete-declaration-in-pinned-mathlib",
+  "baseline": {"lean": "v4.24.0", "mathlib_commit": "f897ebcf72cd16f89ab4577d0c826cd14afaafc7", "external_dependencies": [], "execution": "not-run"},
+  "readiness_notes": "Nonempty closed target and reference await compilation and axiom audit. The positive-n hypothesis is retained even though upstream handles additional degenerate cases. No prime-only substitution or duplicate-count inflation is permitted.",
+  "origin": "curated",
+  "lean_project": "mathlib"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "max-quadratic-reciprocity",
+  "tier": "max",
+  "title": "Gauss's law of quadratic reciprocity",
+  "statement": "For all distinct odd natural primes p and q, the product of the Legendre symbols (p/q) and (q/p) equals (-1)^(((p-1)/2)*((q-1)/2)). The formal exponent uses natural division p/2 and q/2, which equal (p-1)/2 and (q-1)/2 for odd primes. This is the full reciprocity law, not just the special case p or q congruent to one modulo four.",
+  "formal_statement": "forall p q : Nat, Nat.Prime p -> Nat.Prime q -> p \u2260 2 -> q \u2260 2 -> p \u2260 q -> legendreSym q (p : Int) * legendreSym p (q : Int) = (-1 : Int) ^ (p / 2 * (q / 2))",
+  "reference_proof": "by\n  intro p q hp hq hp2 hq2 hpq\n  letI : Fact (Nat.Prime p) := \u27e8hp\u27e9\n  letI : Fact (Nat.Prime q) := \u27e8hq\u27e9\n  exact legendreSym.quadratic_reciprocity hp2 hq2 hpq",
+  "imports": ["Mathlib"],
+  "status": "candidate",
+  "full_eligible": false,
+  "source": {
+    "title": "Mathlib: The Law of Quadratic Reciprocity",
+    "url": "https://github.com/leanprover-community/mathlib4/blob/f897ebcf72cd16f89ab4577d0c826cd14afaafc7/Mathlib/NumberTheory/LegendreSymbol/QuadraticReciprocity.lean",
+    "raw_url": "https://raw.githubusercontent.com/leanprover-community/mathlib4/f897ebcf72cd16f89ab4577d0c826cd14afaafc7/Mathlib/NumberTheory/LegendreSymbol/QuadraticReciprocity.lean",
+    "declaration": "legendreSym.quadratic_reciprocity",
+    "revision": "f897ebcf72cd16f89ab4577d0c826cd14afaafc7",
+    "license": "Primary formalization: Apache-2.0, mathlib contributors. Original benchmark paraphrase and wrapper: repository MIT license. No paper or upstream proof body redistributed.",
+    "attribution": "Mathlib contributors; classical reciprocity law proved by Gauss. Benchmark summary and wrapper authored by AI.",
+    "accessed_at": "2026-09-14",
+    "verification_method": "Fetched the immutable GitHub raw source; checked typeclass hypotheses, the exact exponent, and the complete proof."
+  },
+  "tags": ["number-theory", "landmark-theorem", "fixed-catalogue", "scope:complete", "proof-regime:library-assisted", "reference-shortcut:disclosed", "calibration:policy-selected", "lean:v4.24.0"],
+  "mathematical_status": "proved",
+  "formalization_status": "complete-declaration-in-pinned-mathlib",
+  "baseline": {
+    "lean": "v4.24.0",
+    "mathlib_commit": "f897ebcf72cd16f89ab4577d0c826cd14afaafc7",
+    "required_imports": ["Mathlib"],
+    "external_dependencies": [],
+    "execution": "not-run"
+  },
+  "difficulty_rationale": "Historical-landmark max policy; the disclosed reference is library retrieval, not a reconstruction of Gauss's proof. Difficulty has not been experimentally calibrated.",
+  "readiness_notes": "The statement retains primality, oddness, and distinctness and binds all variables. Exact-wrapper compilation, transitive axiom audit, and semantic/human admission reviews are pending. No points or ready status are claimed.",
+  "origin": "curated",
+  "lean_project": "mathlib"
+}

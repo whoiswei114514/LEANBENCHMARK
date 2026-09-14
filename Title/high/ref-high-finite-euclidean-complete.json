@@ -1,0 +1,28 @@
+{
+  "id": "ref-high-finite-euclidean-complete",
+  "tier": "high",
+  "title": "Completeness of every finite real coordinate space",
+  "statement": "For each natural dimension n, establish completeness of the finite real coordinate space Fin n -> Real with its standard product norm.",
+  "formal_statement": "forall n : Nat, CompleteSpace (Fin n -> Real)",
+  "reference_proof": "by\n  intro n\n  infer_instance",
+  "imports": [
+    "Mathlib"
+  ],
+  "status": "candidate",
+  "full_eligible": false,
+  "source": {
+    "title": "Original LEANBENCHMARK curriculum reference; related Mathlib API",
+    "url": "https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/Topology/UniformSpace/Pi.lean",
+    "license": "Original statement and wrapper: MIT. Upstream Mathlib retains Apache-2.0.",
+    "attribution": "Human-proposed benchmark protocol; AI-written reference exercise.",
+    "accessed_at": "2026-09-14"
+  },
+  "tags": [
+    "curriculum-reference",
+    "calibration:provisional",
+    "proof-regime:library-assisted"
+  ],
+  "readiness_notes": "Finite-dimensional analysis. Typeclass reuse makes the Lean proof short; that shortcut must not be mistaken for reconstructing the mathematical proof. Reference term is not claimed kernel-verified until a live receipt exists.",
+  "origin": "seed",
+  "lean_project": "mathlib"
+}

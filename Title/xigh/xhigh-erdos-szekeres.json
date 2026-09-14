@@ -1,0 +1,36 @@
+{
+  "id": "xhigh-erdos-szekeres",
+  "tier": "xhigh",
+  "title": "Erdos-Szekeres monotone subsequence theorem",
+  "statement": "For positive integers r and s, every sequence of r*s+1 distinct real numbers has either a strictly increasing subsequence of length r+1 or a strictly decreasing subsequence of length s+1, with subsequences preserving the original index order. This is the sharp two-parameter monotone-subsequence theorem discussed on pages 467-468, not the different convex-polygon theorem from the same paper.",
+  "formal_statement": "",
+  "reference_proof": "",
+  "imports": ["Mathlib"],
+  "status": "candidate",
+  "full_eligible": false,
+  "source": {
+    "title": "A combinatorial problem in geometry",
+    "url": "https://numdam.org/item/CM_1935__2__463_0/",
+    "authors": ["Paul Erdos", "George Szekeres"],
+    "published": "1935",
+    "publication": "Compositio Mathematica 2, 463-470",
+    "locator": "Second proof, monotone-subsequence discussion on pp. 467-468",
+    "references": [
+      {"title": "Original digitized article", "url": "https://numdam.org/item/CM_1935__2__463_0.pdf"},
+      {"title": "Pinned Archive proof", "url": "https://github.com/leanprover-community/mathlib4/blob/f897ebcf72cd16f89ab4577d0c826cd14afaafc7/Archive/Wiedijk100Theorems/AscendingDescendingSequences.lean"}
+    ],
+    "raw_url": "https://raw.githubusercontent.com/leanprover-community/mathlib4/f897ebcf72cd16f89ab4577d0c826cd14afaafc7/Archive/Wiedijk100Theorems/AscendingDescendingSequences.lean",
+    "declaration": "Theorems100.erdos_szekeres",
+    "license": "Original paper rights retained by Foundation Compositio Mathematica; NUMDAM access terms are not a public redistribution grant. Archive code: Apache-2.0. Original benchmark summary: repository MIT license; no paper or code body copied.",
+    "attribution": "Erdos and Szekeres; mathlib Archive contributors. Benchmark paraphrase by AI.",
+    "accessed_at": "2026-09-14",
+    "verification_method": "Retrieved NUMDAM metadata and inspected the digitized original in memory at printed pp. 467-468. Inspected the exact pinned Archive declaration; pypdf reported font warnings, so no formula OCR is treated as an executable specification."
+  },
+  "tags": ["combinatorics", "paper-backed", "calibration:provisional", "archive-not-imported", "family:erdos-szekeres"],
+  "difficulty_rationale": "An elementary research argument using longest-subsequence labels and the pigeonhole principle. The source has several unrelated theorems; only the identified monotone-subsequence result is catalogued.",
+  "formalization_status": "complete-in-pinned-Archive-not-in-Mathlib-import",
+  "baseline": {"lean": "v4.24.0", "mathlib_commit": "f897ebcf72cd16f89ab4577d0c826cd14afaafc7", "execution": "not-run", "external_dependencies": ["Archive.Wiedijk100Theorems.AscendingDescendingSequences is not imported by Mathlib"], "required_work": ["Author an audited Mathlib-only proof wrapper or separately approve the Archive import"]},
+  "readiness_notes": "Candidate source reference, not an executable slot. The runner permits only import Mathlib, which does not import Archive; do not invent availability of Theorems100.erdos_szekeres. Both baseline fields remain empty until a faithful permitted proof is supplied.",
+  "origin": "curated",
+  "lean_project": "mathlib"
+}

@@ -1,0 +1,28 @@
+{
+  "id": "ref-low-amgm-equality",
+  "tier": "low",
+  "title": "Two-variable quadratic inequality with equality characterization",
+  "statement": "Prove 4ab <= (a+b)^2 for arbitrary real a,b, and prove equality holds exactly when a=b.",
+  "formal_statement": "forall a b : Real, 4*a*b <= (a+b)^2 \u2227 (4*a*b = (a+b)^2 \u2194 a=b)",
+  "reference_proof": "by\n  intro a b\n  constructor\n  \u00b7 nlinarith [sq_nonneg (a-b)]\n  \u00b7 constructor\n    \u00b7 intro h\n      nlinarith [sq_nonneg (a-b)]\n    \u00b7 intro h\n      rw [h]\n      ring",
+  "imports": [
+    "Mathlib"
+  ],
+  "status": "candidate",
+  "full_eligible": false,
+  "source": {
+    "title": "Original LEANBENCHMARK curriculum reference; related Mathlib API",
+    "url": "https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/Algebra/Order/Ring/Unbundled/Basic.lean",
+    "license": "Original statement and wrapper: MIT. Upstream Mathlib retains Apache-2.0.",
+    "attribution": "Human-proposed benchmark protocol; AI-written reference exercise.",
+    "accessed_at": "2026-09-14"
+  },
+  "tags": [
+    "curriculum-reference",
+    "calibration:provisional",
+    "proof-regime:library-assisted"
+  ],
+  "readiness_notes": "Inequality plus a necessary-and-sufficient equality case; algebraic proof component, not an exam authenticity claim. Reference term is not claimed kernel-verified until a live receipt exists.",
+  "origin": "seed",
+  "lean_project": "mathlib"
+}

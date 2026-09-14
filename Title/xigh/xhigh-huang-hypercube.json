@@ -1,0 +1,35 @@
+{
+  "id": "xhigh-huang-hypercube",
+  "tier": "xhigh",
+  "title": "Huang's hypercube degree theorem",
+  "statement": "For every integer n >= 1, every induced subgraph on 2^(n-1)+1 vertices of the n-dimensional Boolean cube has a vertex of degree at least sqrt(n) within that induced subgraph. The cube's vertices are binary n-tuples and adjacency means differing in exactly one coordinate. This is the paper's degree theorem, not a claim that merely restating this theorem also formalizes every Boolean-function consequence.",
+  "formal_statement": "",
+  "reference_proof": "",
+  "imports": ["Mathlib"],
+  "status": "candidate",
+  "full_eligible": false,
+  "source": {
+    "title": "Induced subgraphs of hypercubes and a proof of the Sensitivity Conjecture",
+    "url": "https://arxiv.org/abs/1907.00847v1",
+    "authors": ["Hao Huang"],
+    "published": "2019-07-01",
+    "version": "1907.00847v1",
+    "locator": "Degree theorem stated in the original abstract",
+    "references": [
+      {"title": "Pinned Lean Archive implementation", "url": "https://github.com/leanprover-community/mathlib4/blob/f897ebcf72cd16f89ab4577d0c826cd14afaafc7/Archive/Sensitivity.lean"}
+    ],
+    "raw_url": "https://raw.githubusercontent.com/leanprover-community/mathlib4/f897ebcf72cd16f89ab4577d0c826cd14afaafc7/Archive/Sensitivity.lean",
+    "declaration": "Sensitivity.huang_degree_theorem",
+    "license": "Paper v1: arXiv nonexclusive-distrib/1.0, not an unrestricted reuse grant. Archive code: Apache-2.0. Original benchmark paraphrase: repository MIT license. Link-only; no PDF or upstream source bodies redistributed.",
+    "attribution": "Hao Huang; Lean Archive contributors. Benchmark summary by AI.",
+    "accessed_at": "2026-09-14",
+    "verification_method": "Fetched the versioned author-deposited abstract and its license link; read the complete pinned Archive declaration and hypercube/adjacency definitions."
+  },
+  "tags": ["combinatorics", "spectral-method", "paper-backed", "calibration:provisional", "archive-not-imported", "family:huang-degree"],
+  "difficulty_rationale": "Short research proof based on a signed cube matrix and an eigenvalue argument, but still requires substantial linear algebra. xhigh admission and timing remain uncalibrated.",
+  "formalization_status": "complete-in-pinned-Archive-not-in-Mathlib-import",
+  "baseline": {"lean": "v4.24.0", "mathlib_commit": "f897ebcf72cd16f89ab4577d0c826cd14afaafc7", "execution": "not-run", "external_dependencies": ["Archive.Sensitivity and its trusted cube definitions are outside the allowed Mathlib import"], "required_work": ["Port the theorem and definitions into an approved proof surface; audit induced degree and cardinality correspondence"]},
+  "readiness_notes": "Archive source is not baseline import availability. Empty fields prevent a fake `exact Sensitivity.huang_degree_theorem` proof under import Mathlib. No weakened cube dimension or trivial degree bound is substituted.",
+  "origin": "curated",
+  "lean_project": "mathlib"
+}

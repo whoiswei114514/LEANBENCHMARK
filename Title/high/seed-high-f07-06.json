@@ -1,0 +1,33 @@
+{
+  "id": "seed-high-f07-06",
+  "tier": "high",
+  "title": "Powers commute with conjugation (parameter 7; provisional seed)",
+  "statement": "For permutations a,b of a 7-element set, prove (a*b*a^(-1))^7=a*b^7*a^(-1).",
+  "formal_statement": "forall a b : Equiv.Perm (Fin 7), (a * b * a ^ (-1 : Int)) ^ 7 = a * b ^ 7 * a ^ (-1 : Int)",
+  "reference_proof": "by\n  intro a b\n  group",
+  "imports": [
+    "Mathlib"
+  ],
+  "status": "candidate",
+  "source": {
+    "title": "Original analysis and algebra foundation seeds; scope reference: MIT OpenCourseWare 18.100A Real Analysis",
+    "url": "https://ocw.mit.edu/courses/18-100a-real-analysis-fall-2020/",
+    "license": "Original LEANBENCHMARK text and proof; see repository LICENSE. Linked curriculum/tutorial is not copied or relicensed.",
+    "attribution": "Benchmark concept and tier aspirations: human requester. Original seed statements, reference terms, and generator: AI. MIT OpenCourseWare course authors (scope reference only). No source exercise was copied.",
+    "accessed_at": "2026-09-14"
+  },
+  "tags": [
+    "group-theory",
+    "family:high-f07",
+    "variant:06",
+    "parameterized-original",
+    "calibration:provisional",
+    "smoke-test",
+    "not-independent-diversity",
+    "lean:v4.24.0",
+    "mathlib:f897ebcf72cd16f89ab4577d0c826cd14afaafc7"
+  ],
+  "readiness_notes": "Formal statement is a closed Prop and is the immutable target; the prose is an original description of that target. Candidate until the exact reference term is compiled and its axioms are checked on Lean/mathlib v4.24.0. Tier is an aspirational topic bucket, NOT validated Gaokao, undergraduate, or postgraduate-exam difficulty. Some tasks are intentionally easy infrastructure smoke tests. Parameter variants within a family share proof structure and must remain in one split.",
+  "origin": "seed",
+  "lean_project": "mathlib"
+}

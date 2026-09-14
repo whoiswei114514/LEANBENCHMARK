@@ -1,0 +1,28 @@
+{
+  "id": "ref-medium-geometric-series",
+  "tier": "medium",
+  "title": "Convergence and value of the infinite geometric series",
+  "statement": "For any real ratio r with |r|<1, prove that the series of r^n has sum 1/(1-r).",
+  "formal_statement": "forall r : Real, abs r < 1 -> HasSum (fun n : Nat => r^n) (1-r)\u207b\u00b9",
+  "reference_proof": "by\n  intro r hr\n  exact hasSum_geometric_of_abs_lt_one hr",
+  "imports": [
+    "Mathlib"
+  ],
+  "status": "candidate",
+  "full_eligible": false,
+  "source": {
+    "title": "Original LEANBENCHMARK curriculum reference; related Mathlib API",
+    "url": "https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/Analysis/SpecificLimits/Normed.lean",
+    "license": "Original statement and wrapper: MIT. Upstream Mathlib retains Apache-2.0.",
+    "attribution": "Human-proposed benchmark protocol; AI-written reference exercise.",
+    "accessed_at": "2026-09-14"
+  },
+  "tags": [
+    "curriculum-reference",
+    "calibration:provisional",
+    "proof-regime:library-assisted"
+  ],
+  "readiness_notes": "Convergence plus exact series value, including negative ratios within the radius. Reference term is not claimed kernel-verified until a live receipt exists.",
+  "origin": "seed",
+  "lean_project": "mathlib"
+}

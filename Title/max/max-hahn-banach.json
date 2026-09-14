@@ -1,0 +1,36 @@
+{
+  "id": "max-hahn-banach",
+  "tier": "max",
+  "title": "Real Hahn-Banach norm-preserving extension theorem",
+  "statement": "For every real seminormed vector space E, every linear subspace p, and every continuous real linear functional f on p, there is a continuous real linear functional g on E agreeing with f on all of p and having exactly the same operator norm. This is the complete real norm-preserving extension theorem. The subspace is not assumed closed and E is not assumed complete or finite-dimensional.",
+  "formal_statement": "forall (E : Type) [SeminormedAddCommGroup E] [NormedSpace Real E] (p : Submodule Real E) (f : StrongDual Real p), exists g : StrongDual Real E, (forall x : p, g (x : E) = f x) \u2227 norm g = norm f",
+  "reference_proof": "by\n  intro E instGroup instSpace p f\n  exact Real.exists_extension_norm_eq p f",
+  "imports": ["Mathlib"],
+  "status": "candidate",
+  "full_eligible": false,
+  "source": {
+    "title": "Mathlib: Hahn-Banach theorem for continuous linear functions over the reals",
+    "url": "https://github.com/leanprover-community/mathlib4/blob/f897ebcf72cd16f89ab4577d0c826cd14afaafc7/Mathlib/Analysis/NormedSpace/HahnBanach/Extension.lean",
+    "raw_url": "https://raw.githubusercontent.com/leanprover-community/mathlib4/f897ebcf72cd16f89ab4577d0c826cd14afaafc7/Mathlib/Analysis/NormedSpace/HahnBanach/Extension.lean",
+    "declaration": "Real.exists_extension_norm_eq",
+    "revision": "f897ebcf72cd16f89ab4577d0c826cd14afaafc7",
+    "license": "Primary formalization: Apache-2.0, mathlib contributors. Original benchmark paraphrase and wrapper: repository MIT license. No paper or upstream proof body redistributed.",
+    "attribution": "Mathlib contributors; theorem of Hahn and Banach. Benchmark summary and wrapper authored by AI.",
+    "accessed_at": "2026-09-14",
+    "verification_method": "Fetched the immutable GitHub raw source and checked the quantified space, subspace, extension, and norm-equality clauses of the completed real theorem."
+  },
+  "tags": ["functional-analysis", "landmark-theorem", "fixed-catalogue", "scope:complete-real-version", "proof-regime:library-assisted", "reference-shortcut:disclosed", "calibration:policy-selected", "lean:v4.24.0"],
+  "mathematical_status": "proved",
+  "formalization_status": "complete-declaration-in-pinned-mathlib",
+  "baseline": {
+    "lean": "v4.24.0",
+    "mathlib_commit": "f897ebcf72cd16f89ab4577d0c826cd14afaafc7",
+    "required_imports": ["Mathlib"],
+    "external_dependencies": [],
+    "execution": "not-run"
+  },
+  "difficulty_rationale": "The theorem's historical and mathematical significance motivates max; proof retrieval from an imported library is explicitly permitted and is not claimed to have research-level difficulty.",
+  "readiness_notes": "All mathematical binders are explicit, including the typeclass assumptions. No assumption of the desired extension is present. Candidate pending exact-wrapper compilation, axiom audit, and semantic/human admission review.",
+  "origin": "curated",
+  "lean_project": "mathlib"
+}

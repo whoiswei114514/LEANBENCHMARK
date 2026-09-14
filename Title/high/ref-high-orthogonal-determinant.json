@@ -1,0 +1,28 @@
+{
+  "id": "ref-high-orthogonal-determinant",
+  "tier": "high",
+  "title": "The determinant of a real orthogonal matrix is plus or minus one",
+  "statement": "For any finite square real matrix A satisfying transpose(A) A=I, prove det(A)=1 or det(A)=-1.",
+  "formal_statement": "forall (n : Type) [Fintype n] [DecidableEq n] (A : Matrix n n Real), A.transpose * A = 1 -> Matrix.det A = 1 \u2228 Matrix.det A = -1",
+  "reference_proof": "by\n  intro n instFinite instDecidable A h\n  apply mul_self_eq_one_iff.mp\n  simpa only [Matrix.det_mul, Matrix.det_transpose, Matrix.det_one] using congrArg Matrix.det h",
+  "imports": [
+    "Mathlib"
+  ],
+  "status": "candidate",
+  "full_eligible": false,
+  "source": {
+    "title": "Original LEANBENCHMARK curriculum reference; related Mathlib API",
+    "url": "https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/LinearAlgebra/Matrix/Determinant/Basic.lean",
+    "license": "Original statement and wrapper: MIT. Upstream Mathlib retains Apache-2.0.",
+    "attribution": "Human-proposed benchmark protocol; AI-written reference exercise.",
+    "accessed_at": "2026-09-14"
+  },
+  "tags": [
+    "curriculum-reference",
+    "calibration:provisional",
+    "proof-regime:library-assisted"
+  ],
+  "readiness_notes": "Graduate-entrance linear algebra linking orthogonality, determinant multiplicativity and roots of a quadratic. Reference term is not claimed kernel-verified until a live receipt exists.",
+  "origin": "seed",
+  "lean_project": "mathlib"
+}

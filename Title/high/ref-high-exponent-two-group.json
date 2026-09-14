@@ -1,0 +1,28 @@
+{
+  "id": "ref-high-exponent-two-group",
+  "tier": "high",
+  "title": "A group of exponent two is commutative",
+  "statement": "For an arbitrary group G, if x*x=1 for every element x, prove a*b=b*a for every pair of elements.",
+  "formal_statement": "forall (G : Type) [Group G], (forall x : G, x*x=1) -> forall a b : G, a*b=b*a",
+  "reference_proof": "by\n  intro G inst h a b\n  have hi (x : G) : x\u207b\u00b9 = x := by\n    calc\n      x\u207b\u00b9 = x\u207b\u00b9 * (x*x) := by rw [h x]; simp\n      _ = x := by simp [\u2190 mul_assoc]\n  calc\n    a*b = (a*b)\u207b\u00b9 := (hi (a*b)).symm\n    _ = b\u207b\u00b9*a\u207b\u00b9 := mul_inv_rev a b\n    _ = b*a := by rw [hi b, hi a]",
+  "imports": [
+    "Mathlib"
+  ],
+  "status": "candidate",
+  "full_eligible": false,
+  "source": {
+    "title": "Original LEANBENCHMARK curriculum reference; related Mathlib API",
+    "url": "https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/Algebra/Group/Basic.lean",
+    "license": "Original statement and wrapper: MIT. Upstream Mathlib retains Apache-2.0.",
+    "attribution": "Human-proposed benchmark protocol; AI-written reference exercise.",
+    "accessed_at": "2026-09-14"
+  },
+  "tags": [
+    "curriculum-reference",
+    "calibration:provisional",
+    "proof-regime:library-assisted"
+  ],
+  "readiness_notes": "Abstract algebra with a constructed auxiliary inverse lemma and reversal of multiplication. Reference term is not claimed kernel-verified until a live receipt exists.",
+  "origin": "seed",
+  "lean_project": "mathlib"
+}

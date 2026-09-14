@@ -1,0 +1,28 @@
+{
+  "id": "ref-medium-rank-nullity",
+  "tier": "medium",
+  "title": "Rank-nullity for a linear map from R cubed",
+  "statement": "For any real linear map from R^3 to R^2, prove dimension(image)+dimension(kernel)=3.",
+  "formal_statement": "forall f : (Fin 3 -> Real) \u2192\u2097[Real] (Fin 2 -> Real), Module.finrank Real f.range + Module.finrank Real f.ker = 3",
+  "reference_proof": "by\n  intro f\n  simpa using f.finrank_range_add_finrank_ker",
+  "imports": [
+    "Mathlib"
+  ],
+  "status": "candidate",
+  "full_eligible": false,
+  "source": {
+    "title": "Original LEANBENCHMARK curriculum reference; related Mathlib API",
+    "url": "https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/LinearAlgebra/Dimension/RankNullity.lean",
+    "license": "Original statement and wrapper: MIT. Upstream Mathlib retains Apache-2.0.",
+    "attribution": "Human-proposed benchmark protocol; AI-written reference exercise.",
+    "accessed_at": "2026-09-14"
+  },
+  "tags": [
+    "curriculum-reference",
+    "calibration:provisional",
+    "proof-regime:library-assisted"
+  ],
+  "readiness_notes": "A complete rank-nullity statement with explicit domain and codomain; library-assisted. Reference term is not claimed kernel-verified until a live receipt exists.",
+  "origin": "seed",
+  "lean_project": "mathlib"
+}

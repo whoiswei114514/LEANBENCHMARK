@@ -1,0 +1,33 @@
+{
+  "id": "seed-medium-f04-03",
+  "tier": "medium",
+  "title": "Arithmetic progression by induction (parameter 4; provisional seed)",
+  "statement": "For n natural, twice the sum of 4*(i+1)+5 over 0 <= i < n is 4*n*(n+1)+10*n.",
+  "formal_statement": "forall n : Nat, 2 * (Finset.sum (Finset.range n) (fun i : Nat => 4 * (i + 1) + 5)) = 4 * n * (n + 1) + 10 * n",
+  "reference_proof": "by\n  intro n\n  induction n with\n  | zero => norm_num\n  | succ n ih =>\n    rw [Finset.sum_range_succ]\n    simp only [Nat.succ_eq_add_one]\n    nlinarith [ih]",
+  "imports": [
+    "Mathlib"
+  ],
+  "status": "candidate",
+  "source": {
+    "title": "Original undergraduate foundation seeds; scope reference: MIT OpenCourseWare 18.01SC Single Variable Calculus",
+    "url": "https://ocw.mit.edu/courses/18-01sc-single-variable-calculus-fall-2010/",
+    "license": "Original LEANBENCHMARK text and proof; see repository LICENSE. Linked curriculum/tutorial is not copied or relicensed.",
+    "attribution": "Benchmark concept and tier aspirations: human requester. Original seed statements, reference terms, and generator: AI. MIT OpenCourseWare course authors (scope reference only). No source exercise was copied.",
+    "accessed_at": "2026-09-14"
+  },
+  "tags": [
+    "finite-sum-induction",
+    "family:medium-f04",
+    "variant:03",
+    "parameterized-original",
+    "calibration:provisional",
+    "smoke-test",
+    "not-independent-diversity",
+    "lean:v4.24.0",
+    "mathlib:f897ebcf72cd16f89ab4577d0c826cd14afaafc7"
+  ],
+  "readiness_notes": "Formal statement is a closed Prop and is the immutable target; the prose is an original description of that target. Candidate until the exact reference term is compiled and its axioms are checked on Lean/mathlib v4.24.0. Tier is an aspirational topic bucket, NOT validated Gaokao, undergraduate, or postgraduate-exam difficulty. Some tasks are intentionally easy infrastructure smoke tests. Parameter variants within a family share proof structure and must remain in one split.",
+  "origin": "seed",
+  "lean_project": "mathlib"
+}

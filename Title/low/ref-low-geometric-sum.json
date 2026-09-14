@@ -1,0 +1,28 @@
+{
+  "id": "ref-low-geometric-sum",
+  "tier": "low",
+  "title": "Finite geometric identity without dividing by q minus one",
+  "statement": "For any real q and natural n, prove (q-1) times the sum of q^i for 0 <= i < n equals q^n-1. Include q=1 rather than dividing by zero.",
+  "formal_statement": "forall (q : Real) (n : Nat), (q-1) * (Finset.range n).sum (fun i => q^i) = q^n-1",
+  "reference_proof": "by\n  intro q n\n  induction n with\n  | zero => simp\n  | succ n ih =>\n    rw [Finset.sum_range_succ, pow_succ]\n    nlinarith [ih]",
+  "imports": [
+    "Mathlib"
+  ],
+  "status": "candidate",
+  "full_eligible": false,
+  "source": {
+    "title": "Original LEANBENCHMARK curriculum reference; related Mathlib API",
+    "url": "https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/Algebra/BigOperators/Group/Finset/Basic.lean",
+    "license": "Original statement and wrapper: MIT. Upstream Mathlib retains Apache-2.0.",
+    "attribution": "Human-proposed benchmark protocol; AI-written reference exercise.",
+    "accessed_at": "2026-09-14"
+  },
+  "tags": [
+    "curriculum-reference",
+    "calibration:provisional",
+    "proof-regime:library-assisted"
+  ],
+  "readiness_notes": "Inductive recurrence and parameter boundary handling; finite-series proof reference. Reference term is not claimed kernel-verified until a live receipt exists.",
+  "origin": "seed",
+  "lean_project": "mathlib"
+}

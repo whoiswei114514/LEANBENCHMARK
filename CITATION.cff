@@ -1,0 +1,16 @@
+cff-version: 1.2.0
+title: "LEANBENCHMARK: Source-Grounded Lean Formalization Evaluation"
+message: "Cite this research software and specify the commit and corpus snapshot."
+type: software
+version: 0.1.0
+date-released: 2026-09-14
+license: MIT
+repository-code: "https://github.com/whoiswei114514/LEANBENCHMARK"
+authors:
+  - family-names: "LEANBENCHMARK contributors"
+abstract: >-
+  A human-proposed, AI-implemented research framework for source-grounded Lean
+  proof evaluation, weighted difficulty tiers, compiler-guided repair, and
+  tier-dependent agent and human review. Design hypotheses are not empirical
+  superiority claims.
+

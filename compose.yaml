@@ -1,0 +1,46 @@
+name: leanbenchmark
+services:
+  web:
+    image: leanbenchmark-web:0.1.0
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - "127.0.0.1:${PORT:-8765}:8080"
+    environment:
+      DATA_DIR: /data
+      LEAN_RUNNER_URL: http://runner:8081
+      RUNNER_TOKEN: ${RUNNER_TOKEN:?Run the setup script to create .env}
+      ADMIN_TOKEN: ${ADMIN_TOKEN:-}
+      ALLOWED_HOSTS: ${ALLOWED_HOSTS:-localhost,127.0.0.1,web}
+    volumes:
+      - benchmark-data:/data
+    depends_on:
+      - runner
+    restart: unless-stopped
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+  runner:
+    image: leanbenchmark-runner:0.1.0
+    build:
+      context: .
+      dockerfile: runner/Dockerfile
+    environment:
+      RUNNER_TOKEN: ${RUNNER_TOKEN:?Run the setup script to create .env}
+      LEAN_IMAGE: leanbenchmark-lean:4.33.1
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+    restart: unless-stopped
+    security_opt:
+      - no-new-privileges:true
+  lean-image:
+    image: leanbenchmark-lean:4.33.1
+    profiles: ["build"]
+    build:
+      context: .
+      dockerfile: lean/Dockerfile
+
+volumes:
+  benchmark-data:

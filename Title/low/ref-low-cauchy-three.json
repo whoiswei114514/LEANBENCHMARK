@@ -1,0 +1,28 @@
+{
+  "id": "ref-low-cauchy-three",
+  "tier": "low",
+  "title": "Three-variable Cauchy inequality",
+  "statement": "Prove (a+b+c)^2 <= 3(a^2+b^2+c^2) for all real a,b,c by decomposing the difference into nonnegative squares.",
+  "formal_statement": "forall a b c : Real, (a+b+c)^2 <= 3*(a^2+b^2+c^2)",
+  "reference_proof": "by\n  intro a b c\n  nlinarith [sq_nonneg (a-b), sq_nonneg (b-c), sq_nonneg (c-a)]",
+  "imports": [
+    "Mathlib"
+  ],
+  "status": "candidate",
+  "full_eligible": false,
+  "source": {
+    "title": "Original LEANBENCHMARK curriculum reference; related Mathlib API",
+    "url": "https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/Algebra/Order/Ring/Unbundled/Basic.lean",
+    "license": "Original statement and wrapper: MIT. Upstream Mathlib retains Apache-2.0.",
+    "attribution": "Human-proposed benchmark protocol; AI-written reference exercise.",
+    "accessed_at": "2026-09-14"
+  },
+  "tags": [
+    "curriculum-reference",
+    "calibration:provisional",
+    "proof-regime:library-assisted"
+  ],
+  "readiness_notes": "Multi-variable inequality with three auxiliary square bounds; high-school proof reference. Reference term is not claimed kernel-verified until a live receipt exists.",
+  "origin": "seed",
+  "lean_project": "mathlib"
+}

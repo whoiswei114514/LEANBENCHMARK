@@ -1,0 +1,31 @@
+{
+  "id": "xhigh-sunflower-bound",
+  "tier": "xhigh",
+  "title": "Naslund-Sawin sunflower-free family bound, version 1",
+  "statement": "For every natural n, let F be a family of distinct subsets of an n-element ground set containing no three distinct members A,B,C with A intersect B = A intersect C = B intersect C. Then |F| <= 3*(n+1)*sum_{k=0}^{floor(n/3)} binomial(n,k). This is the finite cardinality bound in Theorem 3 of version 1. Empty common intersections are allowed in the forbidden sunflower definition. The factor n+1 is deliberate: the versioned theorem body, rather than a differently normalized abstract, controls this candidate.",
+  "formal_statement": "",
+  "reference_proof": "",
+  "imports": ["Mathlib"],
+  "status": "candidate",
+  "full_eligible": false,
+  "source": {
+    "title": "Upper bounds for sunflower-free sets",
+    "url": "https://arxiv.org/abs/1606.09575v1",
+    "authors": ["Eric Naslund", "William F. Sawin"],
+    "published": "2016-06-30",
+    "version": "1606.09575v1",
+    "locator": "Theorem 3, first finite inequality",
+    "references": [{"title": "Versioned theorem body", "url": "https://arxiv.org/html/1606.09575v1#Thmthm3"}],
+    "license": "External paper rights retained; arXiv access is not a redistribution grant. Original summary: repository MIT license. Only bibliographic links and an original mathematical paraphrase are stored.",
+    "attribution": "Naslund and Sawin; benchmark paraphrase by AI.",
+    "accessed_at": "2026-09-14",
+    "verification_method": "Fetched the versioned original HTML; checked the three-sunflower definition and the explicit 3(n+1) finite bound in Theorem 3. Did not substitute the 3n abstract formula."
+  },
+  "tags": ["extremal-set-theory", "polynomial-method", "paper-backed", "calibration:provisional", "target-curation-pending", "family:sunflower-polynomial-method"],
+  "difficulty_rationale": "Specific finite inequality from a short polynomial-method research paper. Accessible prerequisites do not yet establish xhigh timing or proof-search difficulty.",
+  "formalization_status": "paper-verified-target-and-proof-not-yet-curated",
+  "baseline": {"lean": "v4.24.0", "mathlib_commit": "f897ebcf72cd16f89ab4577d0c826cd14afaafc7", "execution": "not-run", "external_dependencies": [], "required_work": ["Freeze distinctness and equal-pairwise-intersection definitions", "Translate the finite sum and its floor limit exactly", "Produce and audit the polynomial-method proof"]},
+  "readiness_notes": "Candidate only. The stored scope is a complete identified theorem clause with its version-specific constant, not a claim of Lean completion or a numerical special case. No eligible count or points are awarded.",
+  "origin": "curated",
+  "lean_project": "mathlib"
+}

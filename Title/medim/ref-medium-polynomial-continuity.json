@@ -1,0 +1,28 @@
+{
+  "id": "ref-medium-polynomial-continuity",
+  "tier": "medium",
+  "title": "Continuity of a cubic polynomial",
+  "statement": "Prove continuity on the whole real line of x^3-2x+1 using closure properties of continuous functions.",
+  "formal_statement": "Continuous (fun x : Real => x^3 - 2*x + 1)",
+  "reference_proof": "by\n  fun_prop",
+  "imports": [
+    "Mathlib"
+  ],
+  "status": "candidate",
+  "full_eligible": false,
+  "source": {
+    "title": "Original LEANBENCHMARK curriculum reference; related Mathlib API",
+    "url": "https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/Topology/Algebra/Polynomial.lean",
+    "license": "Original statement and wrapper: MIT. Upstream Mathlib retains Apache-2.0.",
+    "attribution": "Human-proposed benchmark protocol; AI-written reference exercise.",
+    "accessed_at": "2026-09-14"
+  },
+  "tags": [
+    "curriculum-reference",
+    "calibration:provisional",
+    "proof-regime:library-assisted"
+  ],
+  "readiness_notes": "Introductory calculus proof; intentionally a simpler reference within the undergraduate rubric. Reference term is not claimed kernel-verified until a live receipt exists.",
+  "origin": "seed",
+  "lean_project": "mathlib"
+}

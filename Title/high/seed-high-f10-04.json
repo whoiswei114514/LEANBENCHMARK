@@ -1,0 +1,33 @@
+{
+  "id": "seed-high-f10-04",
+  "tier": "high",
+  "title": "A polynomial limit via continuity (parameter 5; provisional seed)",
+  "statement": "Show x^5+5*x tends to 3150 as real x tends to 5.",
+  "formal_statement": "Filter.Tendsto (fun x : Real => x ^ 5 + 5 * x) (nhds (5 : Real)) (nhds ((5 : Real) ^ 5 + 5 * 5))",
+  "reference_proof": "by\n  have h : Continuous (fun x : Real => x ^ 5 + 5 * x) := by fun_prop\n  exact h.tendsto 5",
+  "imports": [
+    "Mathlib"
+  ],
+  "status": "candidate",
+  "source": {
+    "title": "Original analysis and algebra foundation seeds; scope reference: MIT OpenCourseWare 18.100A Real Analysis",
+    "url": "https://ocw.mit.edu/courses/18-100a-real-analysis-fall-2020/",
+    "license": "Original LEANBENCHMARK text and proof; see repository LICENSE. Linked curriculum/tutorial is not copied or relicensed.",
+    "attribution": "Benchmark concept and tier aspirations: human requester. Original seed statements, reference terms, and generator: AI. MIT OpenCourseWare course authors (scope reference only). No source exercise was copied.",
+    "accessed_at": "2026-09-14"
+  },
+  "tags": [
+    "limits",
+    "family:high-f10",
+    "variant:04",
+    "parameterized-original",
+    "calibration:provisional",
+    "smoke-test",
+    "not-independent-diversity",
+    "lean:v4.24.0",
+    "mathlib:f897ebcf72cd16f89ab4577d0c826cd14afaafc7"
+  ],
+  "readiness_notes": "Formal statement is a closed Prop and is the immutable target; the prose is an original description of that target. Candidate until the exact reference term is compiled and its axioms are checked on Lean/mathlib v4.24.0. Tier is an aspirational topic bucket, NOT validated Gaokao, undergraduate, or postgraduate-exam difficulty. Some tasks are intentionally easy infrastructure smoke tests. Parameter variants within a family share proof structure and must remain in one split.",
+  "origin": "seed",
+  "lean_project": "mathlib"
+}

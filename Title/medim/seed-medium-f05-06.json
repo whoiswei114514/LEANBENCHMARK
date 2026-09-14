@@ -1,0 +1,33 @@
+{
+  "id": "seed-medium-f05-06",
+  "tier": "medium",
+  "title": "Derivative of a monomial (parameter 7; provisional seed)",
+  "statement": "For real x, show t -> t^7 has derivative 7*x^6 at x.",
+  "formal_statement": "forall x : Real, HasDerivAt (fun t : Real => t ^ 7) (7 * x ^ 6) x",
+  "reference_proof": "by\n  intro x\n  simpa using (hasDerivAt_id x).pow 7",
+  "imports": [
+    "Mathlib"
+  ],
+  "status": "candidate",
+  "source": {
+    "title": "Original undergraduate foundation seeds; scope reference: MIT OpenCourseWare 18.01SC Single Variable Calculus",
+    "url": "https://ocw.mit.edu/courses/18-01sc-single-variable-calculus-fall-2010/",
+    "license": "Original LEANBENCHMARK text and proof; see repository LICENSE. Linked curriculum/tutorial is not copied or relicensed.",
+    "attribution": "Benchmark concept and tier aspirations: human requester. Original seed statements, reference terms, and generator: AI. MIT OpenCourseWare course authors (scope reference only). No source exercise was copied.",
+    "accessed_at": "2026-09-14"
+  },
+  "tags": [
+    "differentiation",
+    "family:medium-f05",
+    "variant:06",
+    "parameterized-original",
+    "calibration:provisional",
+    "smoke-test",
+    "not-independent-diversity",
+    "lean:v4.24.0",
+    "mathlib:f897ebcf72cd16f89ab4577d0c826cd14afaafc7"
+  ],
+  "readiness_notes": "Formal statement is a closed Prop and is the immutable target; the prose is an original description of that target. Candidate until the exact reference term is compiled and its axioms are checked on Lean/mathlib v4.24.0. Tier is an aspirational topic bucket, NOT validated Gaokao, undergraduate, or postgraduate-exam difficulty. Some tasks are intentionally easy infrastructure smoke tests. Parameter variants within a family share proof structure and must remain in one split.",
+  "origin": "seed",
+  "lean_project": "mathlib"
+}

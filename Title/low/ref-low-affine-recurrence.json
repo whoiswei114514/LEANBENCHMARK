@@ -1,0 +1,28 @@
+{
+  "id": "ref-low-affine-recurrence",
+  "tier": "low",
+  "title": "Closed form of an affine recurrence",
+  "statement": "If a real sequence starts at one and satisfies u(n+1)=2u(n)+1, prove u(n)=2^(n+1)-1 for every natural n.",
+  "formal_statement": "forall u : Nat -> Real, u 0 = 1 -> (forall n, u (n+1) = 2*u n+1) -> forall n, u n = (2 : Real)^(n+1)-1",
+  "reference_proof": "by\n  intro u h0 hs n\n  induction n with\n  | zero => simpa using h0\n  | succ n ih =>\n    rw [hs, ih]\n    simp only [Nat.succ_eq_add_one, pow_succ]\n    ring",
+  "imports": [
+    "Mathlib"
+  ],
+  "status": "candidate",
+  "full_eligible": false,
+  "source": {
+    "title": "Original LEANBENCHMARK curriculum reference; related Mathlib API",
+    "url": "https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/Algebra/GroupPower/Basic.lean",
+    "license": "Original statement and wrapper: MIT. Upstream Mathlib retains Apache-2.0.",
+    "attribution": "Human-proposed benchmark protocol; AI-written reference exercise.",
+    "accessed_at": "2026-09-14"
+  },
+  "tags": [
+    "curriculum-reference",
+    "calibration:provisional",
+    "proof-regime:library-assisted"
+  ],
+  "readiness_notes": "Sequence modeling, base case, induction hypothesis and closed-form algebra. Reference term is not claimed kernel-verified until a live receipt exists.",
+  "origin": "seed",
+  "lean_project": "mathlib"
+}

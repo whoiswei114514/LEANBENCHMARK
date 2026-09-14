@@ -1,0 +1,50 @@
+{
+  "id": "max-liquid-tensor-external",
+  "tier": "max",
+  "title": "Liquid Tensor Experiment: Scholze's complete Ext-vanishing challenge (Lean 3)",
+  "statement": "For real parameters 0 < p' < p <= 1, every profinite set S and every p-Banach space V, all positive-degree Ext groups Ext^i(M_{p'}(S), V) vanish. Here M_{p'}(S) is the condensed module of p'-liquid measures used in Scholze's challenge, and Ext is computed in the project's condensed abelian category. This is the full challenge Theorem 1.1, not just the intermediate technical estimate called Analytic 9.4.",
+  "formal_statement": "",
+  "reference_proof": "",
+  "imports": ["Mathlib"],
+  "status": "candidate",
+  "full_eligible": false,
+  "source": {
+    "title": "Liquid Tensor Experiment: full challenge and completion account",
+    "url": "https://github.com/leanprover-community/lean-liquid/blob/087fffad55dc1dd8d54ab35c9816926a45b8c0fd/README.md",
+    "raw_url": "https://raw.githubusercontent.com/leanprover-community/lean-liquid/087fffad55dc1dd8d54ab35c9816926a45b8c0fd/README.md",
+    "declaration": "liquid_tensor_experiment in src/challenge.lean",
+    "revision": "087fffad55dc1dd8d54ab35c9816926a45b8c0fd",
+    "references": [
+      {"title": "Original challenge by Peter Scholze", "url": "https://xenaproject.wordpress.com/2020/12/05/liquid-tensor-experiment/"},
+      {"title": "Pinned challenge file", "url": "https://github.com/leanprover-community/lean-liquid/blob/087fffad55dc1dd8d54ab35c9816926a45b8c0fd/src/challenge.lean"},
+      {"title": "Original analytic geometry lecture notes", "url": "https://www.math.uni-bonn.de/people/scholze/Analytic.pdf", "role": "Link supplied by upstream README; no local redistribution"}
+    ],
+    "license": "Link-only. The repository root LICENSE endpoint returned 404; do not infer a repository-wide license from mathlib's license. Original benchmark paraphrase is under the repository MIT license. No external code or lecture notes are copied.",
+    "attribution": "Dustin Clausen and Peter Scholze for the mathematics; Johan Commelin and Lean community formalization contributors. Original benchmark summary by AI.",
+    "accessed_at": "2026-09-14",
+    "verification_method": "Retrieved pinned README and leanpkg.toml. README reports the complete challenge finished July 14, 2022, separately from the May 28, 2021 intermediate theorem announcement. No rebuild performed."
+  },
+  "tags": ["condensed-mathematics", "functional-analysis", "landmark-theorem", "fixed-catalogue", "external-project", "lean3", "supplementary", "not-scoreable"],
+  "mathematical_status": "proved",
+  "formalization_status": "complete-external-Lean3-artifact-reported-not-rebuilt",
+  "external_artifact": {
+    "repository": "https://github.com/leanprover-community/lean-liquid",
+    "commit": "087fffad55dc1dd8d54ab35c9816926a45b8c0fd",
+    "lean": "leanprover-community/lean:3.48.0",
+    "mathlib_repository": "https://github.com/leanprover-community/mathlib",
+    "mathlib_commit": "5947fb69cc1fdfebaba1e1b1f0a04f26f0f612bf",
+    "required_import": "challenge",
+    "reported_completion_date": "2022-07-14"
+  },
+  "baseline": {
+    "lean": "v4.24.0",
+    "mathlib_commit": "f897ebcf72cd16f89ab4577d0c826cd14afaafc7",
+    "execution": "not-run",
+    "external_dependencies": ["Lean 3.48.0", "lean-liquid definitions and proof closure", "Lean 3 mathlib 5947fb69cc1fdfebaba1e1b1f0a04f26f0f612bf"],
+    "compatibility": "Lean 3 source cannot be represented as an imported theorem in this Lean 4 Mathlib-only runner without an audited port."
+  },
+  "difficulty_rationale": "Supplementary research landmark. Does not fill a baseline executable slot.",
+  "readiness_notes": "The primary README distinguishes full challenge completion from the preliminary milestone. The exact condensed category and measure-module definitions must be ported and audited; no weakened ordinary-vector-space target is supplied.",
+  "origin": "curated",
+  "lean_project": "mathlib"
+}

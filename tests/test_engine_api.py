@@ -1,0 +1,180 @@
+import asyncio
+import json
+import time
+
+import pytest
+from fastapi.testclient import TestClient
+
+from conftest import configure, task_record
+from leanbenchmark.app import create_app
+from leanbenchmark.domain import TIERS, RunRequest
+from leanbenchmark.engine import Engine
+from leanbenchmark.providers import ChatProvider
+
+
+async def completion(self, messages, max_tokens=4096):
+    if "reviewer" in self.model_id:
+        content = json.dumps({"verdict": "approve", "reason": "Fixture semantic alignment approved",
+                              "scope_match": True, "vacuity_detected": False, "reference_shortcut": False})
+    else:
+        content = "by\n  intro n\n  rfl"
+    return {"content": content, "usage": {"total_tokens": 10}, "model": self.model_id}
+
+
+@pytest.mark.asyncio
+async def test_smoke_execution_scoring_and_secret_absence(store, checker, monkeypatch):
+    configure(store)
+    for tier in TIERS:
+        store.put("tasks", task_record(tier))
+    monkeypatch.setattr(ChatProvider, "complete", completion)
+    engine = Engine(store, checker)
+    run = engine.create(RunRequest(mode="smoke"))
+    await asyncio.gather(*list(engine.running.values()))
+    final = store.get("runs", run["id"])
+    assert final["score"] == 19
+    assert final["max_score"] == 269
+    assert final["status"] == "awaiting_review"
+    assert len(final["items"]) == 6
+    assert not final["comparable"]
+    assert "SECRET" not in str(final)
+    assert [i["status"] for i in final["items"]][-2:] == ["awaiting_human", "awaiting_human"]
+
+
+@pytest.mark.asyncio
+async def test_full_quota_snapshot_and_determinism(store, checker, monkeypatch):
+    configure(store)
+    for tier, meta in TIERS.items():
+        for i in range(meta["quota"] + 2):
+            store.put("tasks", task_record(tier, f"{tier}-{i}"))
+    monkeypatch.setattr(ChatProvider, "complete", completion)
+    engine = Engine(store, checker)
+    a = engine.create(RunRequest(mode="full", seed=82))
+    b = engine.create(RunRequest(mode="full", seed=82))
+    assert len(a["items"]) == 246
+    assert a["max_score"] == 1230 and a["comparable"]
+    assert a["snapshot_sha256"] == b["snapshot_sha256"]
+    for tier, meta in TIERS.items():
+        assert sum(i["tier"] == tier for i in a["items"]) == meta["quota"]
+    await engine.close()
+
+
+@pytest.mark.asyncio
+async def test_source_is_frozen_before_queued_execution(store, checker, monkeypatch):
+    configure(store)
+    source = {"id": "source", "text": "ORIGINAL_FROZEN_SOURCE", "title": "Original"}
+    store.put("sources", source)
+    task = task_record()
+    task["source_id"] = source["id"]
+    store.put("tasks", task)
+    seen = []
+
+    async def observe(self, messages, max_tokens=4096):
+        seen.extend(messages)
+        return await completion(self, messages, max_tokens)
+
+    monkeypatch.setattr(ChatProvider, "complete", observe)
+    engine = Engine(store, checker)
+    run = engine.create(RunRequest(mode="smoke"))
+    store.put("sources", {**source, "text": "MUTATED_SOURCE_AFTER_QUEUE"})
+    await asyncio.gather(*list(engine.running.values()))
+    assert "ORIGINAL_FROZEN_SOURCE" in str(seen)
+    assert "MUTATED_SOURCE_AFTER_QUEUE" not in str(seen)
+    assert store.get("runs", run["id"])["source_snapshots"]["source"]["text"] == source["text"]
+
+
+def test_full_cannot_fill_missing_or_uncalibrated_tasks(store, checker):
+    configure(store)
+    for tier, meta in TIERS.items():
+        for i in range(meta["quota"]):
+            store.put("tasks", task_record(tier, f"{tier}-{i}", eligible=False))
+    engine = Engine(store, checker)
+    with pytest.raises(ValueError, match="Insufficient verified"):
+        engine.create(RunRequest(mode="full"))
+
+
+def test_duplicate_ids_and_unready_selection(store, checker):
+    configure(store)
+    store.put("tasks", task_record())
+    engine = Engine(store, checker)
+    with pytest.raises(ValueError, match="Duplicate"):
+        engine.create(RunRequest(task_ids=["test-low", "test-low"]))
+    with pytest.raises(ValueError, match="Every selected"):
+        engine.create(RunRequest(task_ids=["missing"]))
+
+
+def test_recovery_does_not_resume_spending(store, checker):
+    store.put("runs", {"id": "interrupted-run", "status": "running", "items": [{"status": "queued"}]})
+    Engine(store, checker).recover()
+    assert store.get("runs", "interrupted-run")["status"] == "interrupted"
+
+
+@pytest.fixture
+def client(tmp_path, checker, monkeypatch):
+    monkeypatch.delenv("ADMIN_TOKEN", raising=False)
+    app = create_app(tmp_path / "data", tmp_path / "Title", checker)
+    with TestClient(app) as client:
+        yield client
+
+
+def test_api_settings_and_source_upload(client):
+    store = client.app.state.store
+    configure(store)
+    assert "SECRET" not in client.get("/api/settings").text
+    response = client.post("/api/sources", files={"file": ("paper.md", b"An original theorem and proof.")})
+    assert response.status_code == 200
+    assert response.json()["text_length"] > 0
+    source_id = response.json()["id"]
+    assert "original theorem" in client.get(f"/api/sources/{source_id}").json()["text"]
+    assert "text" not in client.get("/api/sources").json()[0]
+    assert client.post("/api/runs", json={"mode": "full"}).status_code == 409
+
+
+def test_origin_and_dns_rebinding_protection(client):
+    response = client.post("/api/daily/run", headers={"Origin": "https://malicious.invalid"})
+    assert response.status_code == 403
+    assert client.get("/api/settings", headers={"Host": "malicious.invalid"}).status_code == 400
+
+
+def test_admin_token_enforced(client, monkeypatch):
+    monkeypatch.setenv("ADMIN_TOKEN", "test-secret-token")
+    assert client.get("/api/settings").status_code == 401
+    assert client.get("/api/settings", headers={"X-Admin-Token": "test-secret-token"}).status_code == 200
+
+
+def test_target_curation_and_human_review_gate(client, monkeypatch):
+    store = client.app.state.store
+    configure(store)
+    record = task_record("max")
+    record["status"] = "candidate"
+    store.put("tasks", record)
+    response = client.post("/api/tasks/test-max/curate", json={
+        "formal_statement": "forall n : Nat, n = n", "reference_proof": "",
+        "reviewer_name": "Test fixture", "notes": "Test-only target; not mathematical calibration.",
+        "approve": True, "difficulty_confirmed": False,
+    })
+    assert response.status_code == 200
+    assert response.json()["verification"]["target_only"]
+    assert not response.json()["full_eligible"]
+    monkeypatch.setattr(ChatProvider, "complete", completion)
+    run = client.post("/api/runs", json={"mode": "smoke", "task_ids": ["test-max"]}).json()
+    for _ in range(100):
+        detail = client.get("/api/runs/" + run["id"]).json()
+        if detail["status"] == "awaiting_review":
+            break
+        time.sleep(0.01)
+    item = detail["items"][0]
+    assert item["kernel_passed"] and item["agent_verdict"] == "approve"
+    assert detail["score"] == 0
+    review = {"verdict": "approve", "reason": "Fixture review only, not a human scientific endorsement.",
+              "reviewer_name": "Automated test"}
+    response = client.post("/api/reviews/" + item["id"], json=review)
+    assert response.status_code == 200 and response.json()["points"] == 50
+    assert client.post("/api/reviews/" + item["id"], json=review).status_code == 409
+    assert client.get("/api/runs/" + run["id"]).json()["score"] == 50
+
+
+def test_import_never_trusts_claimed_ready(client):
+    response = client.post("/api/tasks/import", json=task_record())
+    assert response.status_code == 200
+    assert response.json()["status"] == "candidate"
+    assert not response.json()["verification"]

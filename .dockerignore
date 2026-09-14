@@ -1,0 +1,17 @@
+.git
+.env
+.env.*
+data
+work
+**/work
+outputs
+.venv
+**/__pycache__
+**/node_modules
+**/.pytest_cache
+**/.ruff_cache
+**/*.egg-info
+**/*.tar
+**/*.tar.gz
+paper
+docs

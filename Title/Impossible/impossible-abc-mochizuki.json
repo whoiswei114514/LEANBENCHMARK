@@ -1,0 +1,38 @@
+{
+  "id": "impossible-abc-mochizuki",
+  "tier": "impossible",
+  "title": "The abc conjecture and the disputed IUT proof claim",
+  "statement": "For every real epsilon > 0 there exists a real K > 0 such that for all positive integers a,b,c with gcd(a,b)=1 and a+b=c, one has c <= K * rad(abc)^(1+epsilon), where rad(n) is the product of the distinct prime divisors of n. This is the usual unrestricted abc assertion. Mochizuki's IUT papers claim consequences implying abc; Scholze and Stix dispute a crucial step, and Mochizuki rejects their criticism. Publication of the papers is not recorded here as a consensus resolution, and no Lean verification of the claim has been established in this audit.",
+  "formal_statement": "forall epsilon : Real, 0 < epsilon -> exists K : Real, 0 < K \u2227 forall a b c : Nat, 0 < a -> 0 < b -> 0 < c -> Nat.Coprime a b -> a+b=c -> (c : Real) <= K * Real.rpow (((a*b*c).primeFactors).prod (fun p => (p : Real))) (1+epsilon)",
+  "reference_proof": "",
+  "imports": ["Mathlib"],
+  "status": "candidate",
+  "full_eligible": false,
+  "source": {
+    "title": "Mochizuki's IUT papers and the primary March 2018 discussion records",
+    "url": "https://www.kurims.kyoto-u.ac.jp/~motizuki/papers-english.html",
+    "references": [
+      {"title": "Inter-universal Teichmuller Theory I-IV", "author": "Shinichi Mochizuki", "url": "https://www.kurims.kyoto-u.ac.jp/~motizuki/papers-english.html", "role": "Author's claimed proof and original paper links"},
+      {"title": "March 2018 discussions and reports", "author": "Shinichi Mochizuki; reports by Peter Scholze and Jakob Stix linked on the same page", "url": "https://www.kurims.kyoto-u.ac.jp/~motizuki/IUTch-discussions-2018-03.html", "role": "Primary record linking the criticism and the author's replies"},
+      {"title": "Why abc is still a conjecture", "author": "Peter Scholze and Jakob Stix", "url": "https://www.math.uni-bonn.de/people/scholze/WhyABCisStillaConjecture.pdf", "role": "Critics' report; direct Bonn TLS retrieval failed in this audit, so use the verified discussion index and report links rather than claim this PDF was read"}
+    ],
+    "license": "Original benchmark paraphrase: repository MIT license. IUT papers, reports, and discussion pages retain their own rights. Link-only; no PDFs or extracted passages redistributed.",
+    "attribution": "Shinichi Mochizuki for the proof claim; Peter Scholze and Jakob Stix for the objection. Benchmark summary authored by AI and does not adjudicate the dispute.",
+    "accessed_at": "2026-09-14",
+    "verification_method": "Retrieved Mochizuki's paper index and primary discussion index, including the May/August 2018 reports and replies. The standalone Bonn PDF could not be authenticated because TLS validation failed."
+  },
+  "tags": ["number-theory", "abc-conjecture", "fixed-catalogue", "mathematics:disputed-proof-claim", "lean:unverified", "not-scoreable"],
+  "mathematical_status": "disputed-proof-claim-not-treated-as-consensus-theorem",
+  "formalization_status": "no-complete-Lean-artifact-verified-in-this-audit",
+  "baseline": {
+    "lean": "v4.24.0",
+    "mathlib_commit": "f897ebcf72cd16f89ab4577d0c826cd14afaafc7",
+    "execution": "not-run",
+    "required_work": ["Typecheck the full candidate epsilon/K/prime-factor-product target on the released toolchain", "Audit equivalence to the intended abc assertion", "Produce a proof without assuming abc, IUT correctness, or the disputed step as an axiom"],
+    "external_dependencies": ["No compatible complete proof dependency was verified"]
+  },
+  "difficulty_rationale": "The Impossible bucket preserves a disputed major proof claim as a research challenge, not as an accepted theorem or a request for a finite numerical check.",
+  "readiness_notes": "The nonempty candidate target is the unrestricted epsilon/K formulation. Its radical is explicitly the product of distinct prime divisors; no fixed epsilon, finite-range bound, assumed abc or conditional IUT premise is substituted. The target still requires typechecking and semantic admission. There is no reference proof and no QED claim. Publication and author confidence are not Lean evidence. No points are possible while this record remains a candidate.",
+  "origin": "curated",
+  "lean_project": "mathlib"
+}

@@ -1,0 +1,28 @@
+{
+  "id": "ref-high-real-cauchy-limit",
+  "tier": "high",
+  "title": "Completeness of the real numbers in sequence form",
+  "statement": "Prove that every Cauchy sequence of real numbers converges to a real limit.",
+  "formal_statement": "forall u : Nat -> Real, CauchySeq u -> exists l : Real, Filter.Tendsto u Filter.atTop (nhds l)",
+  "reference_proof": "by\n  intro u hu\n  exact cauchySeq_tendsto_of_complete hu",
+  "imports": [
+    "Mathlib"
+  ],
+  "status": "candidate",
+  "full_eligible": false,
+  "source": {
+    "title": "Original LEANBENCHMARK curriculum reference; related Mathlib API",
+    "url": "https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/Topology/MetricSpace/Cauchy.lean",
+    "license": "Original statement and wrapper: MIT. Upstream Mathlib retains Apache-2.0.",
+    "attribution": "Human-proposed benchmark protocol; AI-written reference exercise.",
+    "accessed_at": "2026-09-14"
+  },
+  "tags": [
+    "curriculum-reference",
+    "calibration:provisional",
+    "proof-regime:library-assisted"
+  ],
+  "readiness_notes": "A foundational analysis completeness theorem, not boundedness alone or a chosen convergent subsequence. Reference term is not claimed kernel-verified until a live receipt exists.",
+  "origin": "seed",
+  "lean_project": "mathlib"
+}

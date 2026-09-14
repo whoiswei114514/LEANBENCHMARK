@@ -1,0 +1,54 @@
+{
+  "id": "max-flt-external",
+  "tier": "max",
+  "title": "Fermat's Last Theorem (September 2026 external Lean artifact)",
+  "statement": "For every natural exponent n >= 3 and all positive natural integers a,b,c, a^n + b^n is not equal to c^n. This is the complete Fermat's Last Theorem for all exponents, not just exponents three or four or regular primes. The September 4, 2026 completion claim is supported by the directly retrieved Anthropic announcement and its pinned public Lean repository; this audit did not rebuild that artifact.",
+  "formal_statement": "",
+  "reference_proof": "",
+  "imports": ["Mathlib"],
+  "status": "candidate",
+  "full_eligible": false,
+  "source": {
+    "title": "Fermat's Last Theorem in Lean 4; Anthropic research artifact",
+    "url": "https://github.com/anthropics/fermats-last-theorem/blob/aa2d8b34692b16c70f699536de0d8e75b9a3e9ef/FinalCheck.lean",
+    "raw_url": "https://raw.githubusercontent.com/anthropics/fermats-last-theorem/aa2d8b34692b16c70f699536de0d8e75b9a3e9ef/FinalCheck.lean",
+    "declaration": "fermat_last_theorem; flt_mathlib",
+    "revision": "aa2d8b34692b16c70f699536de0d8e75b9a3e9ef",
+    "references": [
+      {"title": "Formalizing Fermat's Last Theorem", "url": "https://www.anthropic.com/research/formalizing-fermats-last-theorem", "published": "2026-09-04", "role": "Primary announcement, fetched directly"},
+      {"title": "Pinned README and verification account", "url": "https://github.com/anthropics/fermats-last-theorem/blob/aa2d8b34692b16c70f699536de0d8e75b9a3e9ef/README.md"},
+      {"title": "Kevin Buzzard's completion account", "url": "https://xenaproject.wordpress.com/2026/09/04/flt-anthropic-has-beaten-me-to-it/", "published": "2026-09-04"},
+      {"title": "Separate Imperial College London project", "url": "https://github.com/ImperialCollegeLondon/FLT/blob/81d8bee0f708ac41cb975da76ed3c43ad99fae72/README.md", "role": "Still describes an ongoing project; not substituted for the Anthropic completion artifact"}
+    ],
+    "license": "External code: Apache-2.0, with NOTICE and ATTRIBUTION.md crediting upstream projects. Original benchmark summary: repository MIT license. Announcements and papers are linked only; no external artifacts redistributed.",
+    "attribution": "Frey, Serre, Ribet, Wiles, Taylor-Wiles for the mathematics; Anthropic artifact authors and credited Imperial/FLT, flt-regular, and mathlib contributors. Benchmark summary by AI.",
+    "accessed_at": "2026-09-14",
+    "verification_method": "Direct HTTP retrieval of the primary announcement, repository commit metadata, README, FinalCheck.lean, lean-toolchain, lakefile.lean, and Buzzard's dated account. Search snippets were not used as completion evidence."
+  },
+  "tags": ["number-theory", "landmark-theorem", "fixed-catalogue", "external-project", "supplementary", "status-checked:2026-09-14", "not-scoreable"],
+  "mathematical_status": "proved",
+  "formalization_status": "complete-external-Lean-artifact-reported-and-source-audited-not-rebuilt",
+  "external_artifact": {
+    "repository": "https://github.com/anthropics/fermats-last-theorem",
+    "commit": "aa2d8b34692b16c70f699536de0d8e75b9a3e9ef",
+    "commit_date": "2026-09-03",
+    "announcement_date": "2026-09-04",
+    "lean": "v4.33.1",
+    "mathlib_commit": "db584cd6d46c92f209a44c0f1c829460d327499d",
+    "required_import": "Theorems.Thm_fermat_last_theorem",
+    "reported_axioms": ["propext", "Classical.choice", "Quot.sound"],
+    "verification_claims": ["README reports full build", "README reports comparator replay", "README reports independent nanoda check"],
+    "local_reproduction": "None; these checks are attributed upstream, not claimed as this benchmark's results."
+  },
+  "baseline": {
+    "lean": "v4.24.0",
+    "mathlib_commit": "f897ebcf72cd16f89ab4577d0c826cd14afaafc7",
+    "execution": "not-run",
+    "external_dependencies": ["Anthropic FLT project and full import closure", "Lean v4.33.1", "Mathlib db584cd6d46c92f209a44c0f1c829460d327499d"],
+    "compatibility": "Not available as a complete proof in the pinned Mathlib-only baseline; separate approved project runner required."
+  },
+  "difficulty_rationale": "Modern completion of a historical landmark. Supplementary, not counted as a usable baseline item. Mathematical difficulty is separate from importing an existing completed theorem.",
+  "readiness_notes": "The September 2026 claim was checked against a real primary repository and dated announcement. Empty baseline fields intentionally prevent pretending that an external Lean 4.33.1 proof runs on Lean 4.24.0. No duplicate Docker build was started.",
+  "origin": "curated",
+  "lean_project": "mathlib"
+}

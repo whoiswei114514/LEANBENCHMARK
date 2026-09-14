@@ -1,0 +1,33 @@
+{
+  "id": "seed-low-f05-01",
+  "tier": "low",
+  "title": "Shifted square expansion (parameter 2; provisional seed)",
+  "statement": "For real x, expand (x + 2)^2 as x^2 + 4*x + 4.",
+  "formal_statement": "forall x : Real, (x + 2) ^ 2 = x ^ 2 + 4 * x + 4",
+  "reference_proof": "by\n  intro x\n  ring",
+  "imports": [
+    "Mathlib"
+  ],
+  "status": "candidate",
+  "source": {
+    "title": "Original elementary algebra and integer-arithmetic seeds; scope reference: Mathematics in Lean, Basics",
+    "url": "https://leanprover-community.github.io/mathematics_in_lean/C02_Basics.html",
+    "license": "Original LEANBENCHMARK text and proof; see repository LICENSE. Linked curriculum/tutorial is not copied or relicensed.",
+    "attribution": "Benchmark concept and tier aspirations: human requester. Original seed statements, reference terms, and generator: AI. Mathematics in Lean authors and contributors (scope reference only). No source exercise was copied.",
+    "accessed_at": "2026-09-14"
+  },
+  "tags": [
+    "polynomial-identity",
+    "family:low-f05",
+    "variant:01",
+    "parameterized-original",
+    "calibration:provisional",
+    "smoke-test",
+    "not-independent-diversity",
+    "lean:v4.24.0",
+    "mathlib:f897ebcf72cd16f89ab4577d0c826cd14afaafc7"
+  ],
+  "readiness_notes": "Formal statement is a closed Prop and is the immutable target; the prose is an original description of that target. Candidate until the exact reference term is compiled and its axioms are checked on Lean/mathlib v4.24.0. Tier is an aspirational topic bucket, NOT validated Gaokao, undergraduate, or postgraduate-exam difficulty. Some tasks are intentionally easy infrastructure smoke tests. Parameter variants within a family share proof structure and must remain in one split.",
+  "origin": "seed",
+  "lean_project": "mathlib"
+}

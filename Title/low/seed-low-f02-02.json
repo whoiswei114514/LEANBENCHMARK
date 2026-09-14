@@ -1,0 +1,33 @@
+{
+  "id": "seed-low-f02-02",
+  "tier": "low",
+  "title": "Discarding a positive offset (parameter 3; provisional seed)",
+  "statement": "If natural numbers n and m satisfy n + 3 <= m, prove n <= m.",
+  "formal_statement": "forall n m : Nat, n + 3 <= m -> n <= m",
+  "reference_proof": "by\n  intro n m h\n  omega",
+  "imports": [
+    "Mathlib"
+  ],
+  "status": "candidate",
+  "source": {
+    "title": "Original elementary algebra and integer-arithmetic seeds; scope reference: Mathematics in Lean, Basics",
+    "url": "https://leanprover-community.github.io/mathematics_in_lean/C02_Basics.html",
+    "license": "Original LEANBENCHMARK text and proof; see repository LICENSE. Linked curriculum/tutorial is not copied or relicensed.",
+    "attribution": "Benchmark concept and tier aspirations: human requester. Original seed statements, reference terms, and generator: AI. Mathematics in Lean authors and contributors (scope reference only). No source exercise was copied.",
+    "accessed_at": "2026-09-14"
+  },
+  "tags": [
+    "integer-order",
+    "family:low-f02",
+    "variant:02",
+    "parameterized-original",
+    "calibration:provisional",
+    "smoke-test",
+    "not-independent-diversity",
+    "lean:v4.24.0",
+    "mathlib:f897ebcf72cd16f89ab4577d0c826cd14afaafc7"
+  ],
+  "readiness_notes": "Formal statement is a closed Prop and is the immutable target; the prose is an original description of that target. Candidate until the exact reference term is compiled and its axioms are checked on Lean/mathlib v4.24.0. Tier is an aspirational topic bucket, NOT validated Gaokao, undergraduate, or postgraduate-exam difficulty. Some tasks are intentionally easy infrastructure smoke tests. Parameter variants within a family share proof structure and must remain in one split.",
+  "origin": "seed",
+  "lean_project": "mathlib"
+}

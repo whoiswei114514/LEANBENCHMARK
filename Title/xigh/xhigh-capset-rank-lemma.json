@@ -1,0 +1,31 @@
+{
+  "id": "xhigh-capset-rank-lemma",
+  "tier": "xhigh",
+  "title": "Ellenberg-Gijswijt polynomial evaluation bound (Proposition 2)",
+  "statement": "Let F_q be a finite field, A a subset of F_q^n, and alpha,beta,gamma in F_q with alpha+beta+gamma=0. Let P be a polynomial in n variables with each variable's exponent at most q-1 and total degree at most d. If P(alpha*a+beta*b)=0 for every two distinct a,b in A, then at most 2*m_(d/2) elements a of A satisfy P(-gamma*a) != 0. Here m_(d/2) is the number of exponent vectors in {0,...,q-1}^n whose coordinate sum is at most d/2. This is the full intermediate evaluation-rank proposition, not the paper's final exponential cap-set bound.",
+  "formal_statement": "",
+  "reference_proof": "",
+  "imports": ["Mathlib"],
+  "status": "candidate",
+  "full_eligible": false,
+  "source": {
+    "title": "On large subsets of F_q^n with no three-term arithmetic progression",
+    "url": "https://arxiv.org/abs/1605.09223v1",
+    "authors": ["Jordan S. Ellenberg", "Dion Gijswijt"],
+    "published": "2016-05-30",
+    "version": "1605.09223v1",
+    "locator": "Proposition 2 and the definitions of S_n^d and m_d",
+    "references": [{"title": "Versioned author paper in HTML", "url": "https://arxiv.org/html/1605.09223v1#Thmthm2"}],
+    "license": "Versioned arXiv record links nonexclusive-distrib/1.0; that is not a general republication license. Original summary: repository MIT license. No paper, HTML extraction, or proof passage redistributed.",
+    "attribution": "Ellenberg and Gijswijt; the paper credits the Croot-Lev-Pach method. Benchmark paraphrase by AI.",
+    "accessed_at": "2026-09-14",
+    "verification_method": "Fetched the versioned abstract/license metadata and read Proposition 2 in the versioned HTML, including all polynomial and off-diagonal vanishing hypotheses."
+  },
+  "tags": ["additive-combinatorics", "polynomial-method", "paper-backed", "calibration:provisional", "target-curation-pending", "family:capset-polynomial-method"],
+  "difficulty_rationale": "A specific research lemma whose proof reduces polynomial degree splitting to a matrix-rank bound. Selected as a smaller theorem from a landmark paper, not relabeled as its complete headline result.",
+  "formalization_status": "paper-verified-target-and-proof-not-yet-curated",
+  "baseline": {"lean": "v4.24.0", "mathlib_commit": "f897ebcf72cd16f89ab4577d0c826cd14afaafc7", "execution": "not-run", "external_dependencies": [], "required_work": ["Define bounded-exponent monomial counts precisely", "Freeze a faithful finite-field polynomial target", "Construct and audit the degree-splitting/rank proof"]},
+  "readiness_notes": "Quarantined paper reference with complete prose hypotheses and conclusion, not a title-only placeholder or scored task. No upstream Lean lemma or executable proof is claimed.",
+  "origin": "curated",
+  "lean_project": "mathlib"
+}

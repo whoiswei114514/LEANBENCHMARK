@@ -1,0 +1,28 @@
+{
+  "id": "ref-high-closed-kernel",
+  "tier": "high",
+  "title": "The kernel of a bounded linear map is closed",
+  "statement": "For real normed spaces E,F and a continuous linear map f:E->F, prove its kernel is a closed subset of E.",
+  "formal_statement": "forall (E F : Type) [NormedAddCommGroup E] [NormedSpace Real E] [NormedAddCommGroup F] [NormedSpace Real F] (f : E \u2192L[Real] F), IsClosed (f.ker : Set E)",
+  "reference_proof": "by\n  intro E F instE instER instF instFR f\n  change IsClosed (f \u207b\u00b9' {0})\n  exact isClosed_singleton.preimage f.continuous",
+  "imports": [
+    "Mathlib"
+  ],
+  "status": "candidate",
+  "full_eligible": false,
+  "source": {
+    "title": "Original LEANBENCHMARK curriculum reference; related Mathlib API",
+    "url": "https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/Analysis/Normed/Operator/Basic.lean",
+    "license": "Original statement and wrapper: MIT. Upstream Mathlib retains Apache-2.0.",
+    "attribution": "Human-proposed benchmark protocol; AI-written reference exercise.",
+    "accessed_at": "2026-09-14"
+  },
+  "tags": [
+    "curriculum-reference",
+    "calibration:provisional",
+    "proof-regime:library-assisted"
+  ],
+  "readiness_notes": "Functional analysis via the preimage of a closed singleton; all continuity and separation assumptions are typed. Reference term is not claimed kernel-verified until a live receipt exists.",
+  "origin": "seed",
+  "lean_project": "mathlib"
+}

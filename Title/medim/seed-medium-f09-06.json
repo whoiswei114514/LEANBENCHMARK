@@ -1,0 +1,33 @@
+{
+  "id": "seed-medium-f09-06",
+  "tier": "medium",
+  "title": "Divisibility of an integer linear combination (parameter 7; provisional seed)",
+  "statement": "If 7 divides integers a and b, prove 7 divides 9*a+b.",
+  "formal_statement": "forall a b : Int, Dvd.dvd (7 : Int) a -> Dvd.dvd (7 : Int) b -> Dvd.dvd (7 : Int) (9 * a + b)",
+  "reference_proof": "by\n  intro a b ha hb\n  rcases ha with \u27e8u, hu\u27e9\n  rcases hb with \u27e8v, hv\u27e9\n  refine \u27e89 * u + v, ?_\u27e9\n  rw [hu, hv]\n  ring",
+  "imports": [
+    "Mathlib"
+  ],
+  "status": "candidate",
+  "source": {
+    "title": "Original undergraduate foundation seeds; scope reference: MIT OpenCourseWare 18.01SC Single Variable Calculus",
+    "url": "https://ocw.mit.edu/courses/18-01sc-single-variable-calculus-fall-2010/",
+    "license": "Original LEANBENCHMARK text and proof; see repository LICENSE. Linked curriculum/tutorial is not copied or relicensed.",
+    "attribution": "Benchmark concept and tier aspirations: human requester. Original seed statements, reference terms, and generator: AI. MIT OpenCourseWare course authors (scope reference only). No source exercise was copied.",
+    "accessed_at": "2026-09-14"
+  },
+  "tags": [
+    "integer-divisibility",
+    "family:medium-f09",
+    "variant:06",
+    "parameterized-original",
+    "calibration:provisional",
+    "smoke-test",
+    "not-independent-diversity",
+    "lean:v4.24.0",
+    "mathlib:f897ebcf72cd16f89ab4577d0c826cd14afaafc7"
+  ],
+  "readiness_notes": "Formal statement is a closed Prop and is the immutable target; the prose is an original description of that target. Candidate until the exact reference term is compiled and its axioms are checked on Lean/mathlib v4.24.0. Tier is an aspirational topic bucket, NOT validated Gaokao, undergraduate, or postgraduate-exam difficulty. Some tasks are intentionally easy infrastructure smoke tests. Parameter variants within a family share proof structure and must remain in one split.",
+  "origin": "seed",
+  "lean_project": "mathlib"
+}

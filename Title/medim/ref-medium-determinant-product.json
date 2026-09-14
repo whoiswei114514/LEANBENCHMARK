@@ -1,0 +1,28 @@
+{
+  "id": "ref-medium-determinant-product",
+  "tier": "medium",
+  "title": "Determinant multiplicativity",
+  "statement": "For arbitrary square real matrices with a finite index type, prove det(AB)=det(A)det(B).",
+  "formal_statement": "forall (n : Type) [Fintype n] [DecidableEq n] (A B : Matrix n n Real), Matrix.det (A*B) = Matrix.det A * Matrix.det B",
+  "reference_proof": "by\n  intro n instFinite instDecidable A B\n  exact Matrix.det_mul A B",
+  "imports": [
+    "Mathlib"
+  ],
+  "status": "candidate",
+  "full_eligible": false,
+  "source": {
+    "title": "Original LEANBENCHMARK curriculum reference; related Mathlib API",
+    "url": "https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/LinearAlgebra/Matrix/Determinant/Basic.lean",
+    "license": "Original statement and wrapper: MIT. Upstream Mathlib retains Apache-2.0.",
+    "attribution": "Human-proposed benchmark protocol; AI-written reference exercise.",
+    "accessed_at": "2026-09-14"
+  },
+  "tags": [
+    "curriculum-reference",
+    "calibration:provisional",
+    "proof-regime:library-assisted"
+  ],
+  "readiness_notes": "Complete central linear-algebra theorem. Library-assisted retrieval is disclosed, not from-scratch determinant induction. Reference term is not claimed kernel-verified until a live receipt exists.",
+  "origin": "seed",
+  "lean_project": "mathlib"
+}

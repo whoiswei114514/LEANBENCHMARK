@@ -1,0 +1,28 @@
+{
+  "id": "ref-high-heine-cantor",
+  "tier": "high",
+  "title": "Heine-Cantor uniform continuity",
+  "statement": "Every continuous map from a compact metric space into a metric space is uniformly continuous.",
+  "formal_statement": "forall (X Y : Type) [PseudoMetricSpace X] [PseudoMetricSpace Y] [CompactSpace X] (f : X -> Y), Continuous f -> UniformContinuous f",
+  "reference_proof": "by\n  intro X Y instX instY instCompact f hf\n  exact hf.uniformContinuous",
+  "imports": [
+    "Mathlib"
+  ],
+  "status": "candidate",
+  "full_eligible": false,
+  "source": {
+    "title": "Original LEANBENCHMARK curriculum reference; related Mathlib API",
+    "url": "https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/Topology/UniformSpace/HeineCantor.lean",
+    "license": "Original statement and wrapper: MIT. Upstream Mathlib retains Apache-2.0.",
+    "attribution": "Human-proposed benchmark protocol; AI-written reference exercise.",
+    "accessed_at": "2026-09-14"
+  },
+  "tags": [
+    "curriculum-reference",
+    "calibration:provisional",
+    "proof-regime:library-assisted"
+  ],
+  "readiness_notes": "Global compactness argument from mathematical analysis; the more general pseudometric formulation is explicit. Reference term is not claimed kernel-verified until a live receipt exists.",
+  "origin": "seed",
+  "lean_project": "mathlib"
+}
