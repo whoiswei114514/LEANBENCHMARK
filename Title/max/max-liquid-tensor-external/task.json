@@ -1,0 +1,127 @@
+{
+  "id": "max-liquid-tensor-external",
+  "catalogue_classification": "external-project-research-proof-verification-challenge-not-a-conjecture-resolution",
+  "tier": "max",
+  "title": "Liquid Tensor Experiment: Scholze's complete Ext-vanishing challenge (Lean 3)",
+  "statement": "For real parameters 0 < p' < p <= 1, every profinite set S and every p-Banach space V, all positive-degree Ext groups Ext^i(M_{p'}(S), V) vanish. Here M_{p'}(S) is the condensed module of p'-liquid measures used in Scholze's challenge, and Ext is computed in the project's condensed abelian category. This is the full challenge Theorem 1.1, not just the intermediate technical estimate called Analytic 9.4.",
+  "formal_statement": "",
+  "reference_proof": "",
+  "imports": [
+    "Mathlib"
+  ],
+  "status": "candidate",
+  "full_eligible": false,
+  "source": {
+    "title": "Liquid Tensor Experiment: full challenge and completion account",
+    "url": "https://github.com/leanprover-community/lean-liquid/blob/087fffad55dc1dd8d54ab35c9816926a45b8c0fd/README.md",
+    "raw_url": "https://raw.githubusercontent.com/leanprover-community/lean-liquid/087fffad55dc1dd8d54ab35c9816926a45b8c0fd/README.md",
+    "declaration": "liquid_tensor_experiment in src/challenge.lean",
+    "revision": "087fffad55dc1dd8d54ab35c9816926a45b8c0fd",
+    "references": [
+      {
+        "title": "Original challenge by Peter Scholze",
+        "url": "https://xenaproject.wordpress.com/2020/12/05/liquid-tensor-experiment/"
+      },
+      {
+        "title": "Pinned challenge file",
+        "url": "https://github.com/leanprover-community/lean-liquid/blob/087fffad55dc1dd8d54ab35c9816926a45b8c0fd/src/challenge.lean"
+      },
+      {
+        "title": "Original analytic geometry lecture notes",
+        "url": "https://www.math.uni-bonn.de/people/scholze/Analytic.pdf",
+        "role": "Link supplied by upstream README; no local redistribution"
+      }
+    ],
+    "license": "Link-only. The repository root LICENSE endpoint returned 404; do not infer a repository-wide license from mathlib's license. Original benchmark paraphrase is under the repository MIT license. No external code or lecture notes are copied.",
+    "attribution": "Dustin Clausen and Peter Scholze for the mathematics; Johan Commelin and Lean community formalization contributors. Original benchmark summary by AI.",
+    "accessed_at": "2026-09-14",
+    "verification_method": "Retrieved pinned README and leanpkg.toml. README reports the complete challenge finished July 14, 2022, separately from the May 28, 2021 intermediate theorem announcement. No rebuild performed."
+  },
+  "tags": [
+    "condensed-mathematics",
+    "external-project",
+    "fixed-catalogue",
+    "functional-analysis",
+    "landmark-theorem",
+    "lean3",
+    "not-scoreable",
+    "paper-bundle",
+    "supplementary",
+    "whole-folder-input"
+  ],
+  "mathematical_status": "proved",
+  "formalization_status": "complete-external-Lean3-artifact-reported-not-rebuilt",
+  "external_artifact": {
+    "repository": "https://github.com/leanprover-community/lean-liquid",
+    "commit": "087fffad55dc1dd8d54ab35c9816926a45b8c0fd",
+    "lean": "leanprover-community/lean:3.48.0",
+    "mathlib_repository": "https://github.com/leanprover-community/mathlib",
+    "mathlib_commit": "5947fb69cc1fdfebaba1e1b1f0a04f26f0f612bf",
+    "required_import": "challenge",
+    "reported_completion_date": "2022-07-14"
+  },
+  "baseline": {
+    "lean": "v4.24.0",
+    "mathlib_commit": "f897ebcf72cd16f89ab4577d0c826cd14afaafc7",
+    "execution": "not-run",
+    "external_dependencies": [
+      "Lean 3.48.0",
+      "lean-liquid definitions and proof closure",
+      "Lean 3 mathlib 5947fb69cc1fdfebaba1e1b1f0a04f26f0f612bf"
+    ],
+    "compatibility": "Lean 3 source cannot be represented as an imported theorem in this Lean 4 Mathlib-only runner without an audited port."
+  },
+  "difficulty_rationale": "Supplementary research landmark. Does not fill a baseline executable slot.",
+  "readiness_notes": "The primary README distinguishes full challenge completion from the preliminary milestone. The exact condensed category and measure-module definitions must be ported and audited; no weakened ordinary-vector-space target is supplied. Full MAX source bundle is declared and must be downloaded and hash-checked before semantic or human admission; paper completeness is separate from Lean proof readiness. Full MAX source bundle is declared and must be downloaded and hash-checked before semantic or human admission; paper completeness is separate from Lean proof readiness. Full MAX source bundle is declared and must be downloaded and hash-checked before semantic or human admission; paper completeness is separate from Lean proof readiness.",
+  "origin": "curated",
+  "lean_project": "mathlib",
+  "source_files": [
+    {
+      "path": "papers/mathlib-formalization.lean",
+      "url": "https://raw.githubusercontent.com/leanprover-community/lean-liquid/087fffad55dc1dd8d54ab35c9816926a45b8c0fd/README.md",
+      "license": "Mathlib Apache-2.0; local reading copy is private input until rights are audited.",
+      "role": "Pinned Lean formalization source for the declared theorem",
+      "sha256": "2767c5cbdb9b1829343fd26d26d2d98508a02968a3e0cece4ca76c2b413d157c",
+      "bytes": 8683,
+      "retrieved_at": "2026-09-21T04:49:49.141350+00:00"
+    },
+    {
+      "path": "papers/analytic-geometry-lectures.pdf",
+      "url": "https://www.math.uni-bonn.de/people/scholze/Analytic.pdf",
+      "license": "Author-hosted lecture notes; private reading copy, redistribution rights not inferred.",
+      "role": "Complete source lecture notes for the challenge background",
+      "sha256": "6cc88c6acf1aad0885b10f9638eebba366955e5e67dbbebf49a9e6445eeb4235",
+      "bytes": 788113,
+      "retrieved_at": "2026-09-21T04:49:49.194148+00:00",
+      "pages": 110
+    },
+    {
+      "path": "papers/liquid-readme.md",
+      "url": "https://raw.githubusercontent.com/leanprover-community/lean-liquid/087fffad55dc1dd8d54ab35c9816926a45b8c0fd/README.md",
+      "license": "Upstream repository license governs; private reading copy until audited.",
+      "role": "Pinned completion account and scope",
+      "sha256": "2767c5cbdb9b1829343fd26d26d2d98508a02968a3e0cece4ca76c2b413d157c",
+      "bytes": 8683,
+      "retrieved_at": "2026-09-21T04:49:49.195153+00:00"
+    },
+    {
+      "path": "papers/liquid-challenge.lean",
+      "url": "https://raw.githubusercontent.com/leanprover-community/lean-liquid/087fffad55dc1dd8d54ab35c9816926a45b8c0fd/src/challenge.lean",
+      "license": "Upstream repository license governs; private reading copy until audited.",
+      "role": "Pinned Lean 3 challenge declaration",
+      "sha256": "d426789da3e4d4a9f002fcff35410e5734a805ed16a40a68c415a845fc3f3323",
+      "bytes": 1541,
+      "retrieved_at": "2026-09-21T04:49:49.196153+00:00"
+    },
+    {
+      "path": "papers/liquid-leanpkg.toml",
+      "url": "https://raw.githubusercontent.com/leanprover-community/lean-liquid/087fffad55dc1dd8d54ab35c9816926a45b8c0fd/leanpkg.toml",
+      "license": "Upstream repository license governs; private reading copy until audited.",
+      "role": "Pinned Lean 3 dependency manifest",
+      "sha256": "7b712bdb1a1baf2fccc9338c01c55ab762d87a5e17af2c409f4d8a18f1a092db",
+      "bytes": 244,
+      "retrieved_at": "2026-09-21T04:49:49.197603+00:00"
+    }
+  ],
+  "source_set_scope": "Complete declared core set: pinned formalization source plus every paper, formal artifact and background document listed in source_files. Historical prerequisites outside this set are not silently claimed."
+}

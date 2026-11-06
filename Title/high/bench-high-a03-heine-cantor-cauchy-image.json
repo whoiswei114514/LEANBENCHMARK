@@ -1,0 +1,58 @@
+{
+  "id": "bench-high-a03-heine-cantor-cauchy-image",
+  "tier": "high",
+  "title": "Continuous compact-domain maps preserve Cauchy sequences",
+  "statement": "For a compact metric space X, a metric space Y, continuous f:X->Y and a Cauchy sequence u in X, prove that n->f(u(n)) is Cauchy.",
+  "formal_statement": "forall (X Y : Type) [MetricSpace X] [MetricSpace Y] [CompactSpace X]\n          (f : X -> Y) (u : Nat -> X), Continuous f -> CauchySeq u ->\n          CauchySeq (fun n => f (u n))",
+  "reference_proof": "by\n          intro X Y ix iy ic f u hf hu\n          have huc : UniformContinuous f := hf.uniformContinuous\n          exact huc.comp_cauchySeq hu",
+  "imports": [
+    "Mathlib.Topology.UniformSpace.HeineCantor",
+    "Mathlib.Topology.UniformSpace.Cauchy",
+    "Mathlib.Data.Nat.Basic"
+  ],
+  "status": "candidate",
+  "full_eligible": true,
+  "origin": "original",
+  "lean_project": "mathlib",
+  "family_id": "high-a03-heine-cantor",
+  "variant": 3,
+  "source": {
+    "title": "Original graduate-entrance proof exercise; pinned API references",
+    "url": "https://raw.githubusercontent.com/leanprover-community/mathlib4/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/Topology/UniformSpace/HeineCantor.lean",
+    "api_references": [
+      "https://raw.githubusercontent.com/leanprover-community/mathlib4/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/Topology/UniformSpace/HeineCantor.lean",
+      "https://raw.githubusercontent.com/leanprover-community/mathlib4/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/Topology/UniformSpace/Cauchy.lean"
+    ],
+    "license": "Original exercise and reference wrapper: repository MIT; Mathlib: Apache-2.0.",
+    "attribution": "AI-authored original formulation and proof wrapper; no examination provenance claimed.",
+    "accessed_at": "2026-09-17"
+  },
+  "tags": [
+    "original-exam-style",
+    "analysis",
+    "family:high-a03-heine-cantor",
+    "split-group:high-a03-heine-cantor",
+    "variant:03",
+    "related-variants-not-independent",
+    "proof-regime:library-assisted",
+    "difficulty:graduate-entrance-provisional",
+    "calibration:non-empirical",
+    "lean:4.33.1",
+    "mathlib:0df444a360eaa60ab8c11dca51a86af692955474"
+  ],
+  "difficulty_review": {
+    "actor": "AI",
+    "empirical": false,
+    "tier": "high",
+    "reason": "Uses Heine-Cantor after constructing nonlinear continuous maps, including preservation of Cauchy sequences. Library-assisted but global analysis."
+  },
+  "reference_validation": {
+    "status": "pending",
+    "live_compiled": false,
+    "responsible": "main",
+    "lean_version": "4.33.1",
+    "mathlib_commit": "0df444a360eaa60ab8c11dca51a86af692955474"
+  },
+  "readiness_notes": "Closed-Prop target with explicit type and instance binders; prose describes exactly that target. AI topic-level difficulty judgment only, not empirical calibration or examination authentication. Full eligibility is a requested curation flag, not a compile receipt. Main must live-compile this exact target and tactic proof and audit dependencies on the pinned environment before status=ready or model sampling. Family variants are related and must share a split; 90 records do not mean 90 independent families.",
+  "import_profile": "pinned-path-and-proof-v1"
+}

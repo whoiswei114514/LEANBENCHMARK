@@ -6,7 +6,8 @@
   "formal_statement": "forall (n : Type) [Fintype n] [DecidableEq n] (A B : Matrix n n Real), Matrix.det (A*B) = Matrix.det A * Matrix.det B",
   "reference_proof": "by\n  intro n instFinite instDecidable A B\n  exact Matrix.det_mul A B",
   "imports": [
-    "Mathlib"
+    "Mathlib.LinearAlgebra.Matrix.Determinant.Basic",
+    "Mathlib.Data.Real.Basic"
   ],
   "status": "candidate",
   "full_eligible": false,
@@ -24,5 +25,6 @@
   ],
   "readiness_notes": "Complete central linear-algebra theorem. Library-assisted retrieval is disclosed, not from-scratch determinant induction. Reference term is not claimed kernel-verified until a live receipt exists.",
   "origin": "seed",
-  "lean_project": "mathlib"
+  "lean_project": "mathlib",
+  "import_profile": "pinned-path-and-proof-v1"
 }

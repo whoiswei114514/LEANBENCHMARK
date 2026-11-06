@@ -1,0 +1,86 @@
+{
+  "id": "max-hahn-banach",
+  "catalogue_classification": "mathlib-landmark-not-a-modern-conjecture-completion",
+  "tier": "max",
+  "title": "Real Hahn-Banach norm-preserving extension theorem",
+  "statement": "For every real seminormed vector space E, every linear subspace p, and every continuous real linear functional f on p, there is a continuous real linear functional g on E agreeing with f on all of p and having exactly the same operator norm. This is the complete real norm-preserving extension theorem. The subspace is not assumed closed and E is not assumed complete or finite-dimensional.",
+  "formal_statement": "forall (E : Type) [SeminormedAddCommGroup E] [NormedSpace Real E] (p : Submodule Real E) (f : StrongDual Real p), exists g : StrongDual Real E, (forall x : p, g (x : E) = f x) ∧ norm g = norm f",
+  "reference_proof": "by\n  intro E instGroup instSpace p f\n  exact Real.exists_extension_norm_eq p f",
+  "imports": [
+    "Mathlib.Analysis.NormedSpace.HahnBanach.Extension",
+    "Mathlib.Data.Real.Basic"
+  ],
+  "status": "candidate",
+  "full_eligible": false,
+  "source": {
+    "title": "Mathlib: Hahn-Banach theorem for continuous linear functions over the reals",
+    "url": "https://github.com/leanprover-community/mathlib4/blob/f897ebcf72cd16f89ab4577d0c826cd14afaafc7/Mathlib/Analysis/NormedSpace/HahnBanach/Extension.lean",
+    "raw_url": "https://raw.githubusercontent.com/leanprover-community/mathlib4/f897ebcf72cd16f89ab4577d0c826cd14afaafc7/Mathlib/Analysis/NormedSpace/HahnBanach/Extension.lean",
+    "declaration": "Real.exists_extension_norm_eq",
+    "revision": "f897ebcf72cd16f89ab4577d0c826cd14afaafc7",
+    "license": "Primary formalization: Apache-2.0, mathlib contributors. Original benchmark paraphrase and wrapper: repository MIT license. No paper or upstream proof body redistributed.",
+    "attribution": "Mathlib contributors; theorem of Hahn and Banach. Benchmark summary and wrapper authored by AI.",
+    "accessed_at": "2026-09-14",
+    "verification_method": "Fetched the immutable GitHub raw source and checked the quantified space, subspace, extension, and norm-equality clauses of the completed real theorem."
+  },
+  "tags": [
+    "calibration:policy-selected",
+    "fixed-catalogue",
+    "functional-analysis",
+    "landmark-theorem",
+    "lean:v4.24.0",
+    "paper-bundle",
+    "proof-regime:library-assisted",
+    "reference-shortcut:disclosed",
+    "scope:complete-real-version",
+    "whole-folder-input"
+  ],
+  "mathematical_status": "proved",
+  "formalization_status": "complete-declaration-in-pinned-mathlib",
+  "baseline": {
+    "lean": "v4.24.0",
+    "mathlib_commit": "f897ebcf72cd16f89ab4577d0c826cd14afaafc7",
+    "required_imports": [
+      "Mathlib"
+    ],
+    "external_dependencies": [],
+    "execution": "not-run"
+  },
+  "difficulty_rationale": "The theorem's historical and mathematical significance motivates max; proof retrieval from an imported library is explicitly permitted and is not claimed to have research-level difficulty.",
+  "readiness_notes": "All mathematical binders are explicit, including the typeclass assumptions. No assumption of the desired extension is present. Candidate pending exact-wrapper compilation, axiom audit, and semantic/human admission review. Full MAX source bundle is declared and must be downloaded and hash-checked before semantic or human admission; paper completeness is separate from Lean proof readiness. Full MAX source bundle is declared and must be downloaded and hash-checked before semantic or human admission; paper completeness is separate from Lean proof readiness. Full MAX source bundle is declared and must be downloaded and hash-checked before semantic or human admission; paper completeness is separate from Lean proof readiness.",
+  "origin": "curated",
+  "lean_project": "mathlib",
+  "source_files": [
+    {
+      "path": "papers/mathlib-formalization.lean",
+      "url": "https://raw.githubusercontent.com/leanprover-community/mathlib4/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/Analysis/LocallyConvex/HahnBanach.lean",
+      "license": "Mathlib Apache-2.0; local reading copy is private input until rights are audited.",
+      "role": "Pinned Lean formalization source for the declared theorem",
+      "sha256": "78740d14ef3a6d20b7ca778e7dbb31132ee6a1646a9f3d7cd85ee4ded4317b11",
+      "bytes": 6328,
+      "retrieved_at": "2026-09-21T04:49:48.156164+00:00"
+    },
+    {
+      "path": "papers/hahn-banach-isabelle-formal-proof.pdf",
+      "url": "https://isabelle.in.tum.de/library/HOL/HOL-Hahn_Banach/document.pdf",
+      "license": "Isabelle distribution documentation; consult upstream license before redistribution.",
+      "role": "Complete formal proof document and dependency exposition",
+      "sha256": "8ada37ea29b571aaf0d6d229b2f91f40b3de0fdbb892a181f9cdcb15c5672f7e",
+      "bytes": 642858,
+      "retrieved_at": "2026-09-21T04:49:48.177417+00:00",
+      "pages": 54
+    },
+    {
+      "path": "papers/hahn-banach-isabelle-outline.pdf",
+      "url": "https://isabelle.in.tum.de/library/HOL/HOL-Hahn_Banach/outline.pdf",
+      "license": "Isabelle distribution documentation; consult upstream license before redistribution.",
+      "role": "Complete formal development outline",
+      "sha256": "d17c684fe05c8b2a708d77bf8bbccab70fcc6e99393782e9711c2a7a5b75fc02",
+      "bytes": 527571,
+      "retrieved_at": "2026-09-21T04:49:48.194574+00:00",
+      "pages": 25
+    }
+  ],
+  "source_set_scope": "Complete declared core set: pinned formalization source plus every paper, formal artifact and background document listed in source_files. Historical prerequisites outside this set are not silently claimed.",
+  "import_profile": "pinned-path-and-proof-v1"
+}

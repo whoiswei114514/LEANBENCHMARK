@@ -3,10 +3,11 @@
   "tier": "high",
   "title": "The determinant of a real orthogonal matrix is plus or minus one",
   "statement": "For any finite square real matrix A satisfying transpose(A) A=I, prove det(A)=1 or det(A)=-1.",
-  "formal_statement": "forall (n : Type) [Fintype n] [DecidableEq n] (A : Matrix n n Real), A.transpose * A = 1 -> Matrix.det A = 1 \u2228 Matrix.det A = -1",
+  "formal_statement": "forall (n : Type) [Fintype n] [DecidableEq n] (A : Matrix n n Real), A.transpose * A = 1 -> Matrix.det A = 1 ∨ Matrix.det A = -1",
   "reference_proof": "by\n  intro n instFinite instDecidable A h\n  apply mul_self_eq_one_iff.mp\n  simpa only [Matrix.det_mul, Matrix.det_transpose, Matrix.det_one] using congrArg Matrix.det h",
   "imports": [
-    "Mathlib"
+    "Mathlib.LinearAlgebra.Matrix.Determinant.Basic",
+    "Mathlib.Data.Real.Basic"
   ],
   "status": "candidate",
   "full_eligible": false,
@@ -24,5 +25,6 @@
   ],
   "readiness_notes": "Graduate-entrance linear algebra linking orthogonality, determinant multiplicativity and roots of a quadratic. Reference term is not claimed kernel-verified until a live receipt exists.",
   "origin": "seed",
-  "lean_project": "mathlib"
+  "lean_project": "mathlib",
+  "import_profile": "pinned-path-and-proof-v1"
 }

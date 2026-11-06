@@ -169,7 +169,7 @@ legend { font-weight: 600; font-size: 12px; margin-bottom: 8px; }
 .section-header .field-label { font-size: 10px; }
 .count { font-size: 10px; padding: 1px 6px; border: 1px solid var(--line); border-radius: 4px; background: white; color: #818c88; font-weight: 500; }
 .section-footnote { display: flex; align-items: center; gap: 7px; color: #7e8883; font-size: 10px; padding: 12px 0 0; }
-.table-scroll { max-width: 100%; overflow-x: auto; border: 1px solid var(--line); border-width: 1px 0; background: white; overscroll-behavior-x: contain; }
+.table-scroll { position: relative; max-width: 100%; overflow-x: auto; border: 1px solid var(--line); border-width: 1px 0; background: white; overscroll-behavior-x: contain; }
 .data-table { border-collapse: collapse; text-align: left; width: 100%; font-size: 12px; }
 .data-table th { padding: 10px 14px; background: #f1f4f5; color: #71807a; font-size: 10px; font-weight: 600; white-space: nowrap; }
 .data-table td { padding: 13px 14px; border-top: 1px solid var(--line-soft); vertical-align: middle; }

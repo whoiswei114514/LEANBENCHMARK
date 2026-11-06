@@ -1,0 +1,55 @@
+{
+  "id": "bench-high-b01-commutativity-involution-product",
+  "tier": "high",
+  "title": "When a product of two involutions is an involution",
+  "statement": "For a group G and a,b with a*a=1 and b*b=1, prove that (a*b)*(a*b)=1 if and only if a*b=b*a.",
+  "formal_statement": "forall (G : Type) [Group G] (a b : G), a*a = 1 -> b*b = 1 ->\n          ((a*b)*(a*b) = 1 ↔ a*b = b*a)",
+  "reference_proof": "by\n          intro G inst a b ha hb\n          have hi (x : G) (hx : x*x = 1) : x ⁻¹ = x := by\n            calc\n              x ⁻¹ = x ⁻¹ * (x*x) := by rw [hx, mul_one]\n              _ = x := by simp [mul_assoc]\n          constructor\n          · intro hab\n            calc\n              a*b = (a*b) ⁻¹ := (hi (a*b) hab).symm\n              _ = b ⁻¹ * a ⁻¹ := mul_inv_rev a b\n              _ = b*a := by rw [hi a ha, hi b hb]\n          · intro hc\n            calc\n              (a*b)*(a*b) = a*(b*a)*b := by group\n              _ = a*(a*b)*b := by rw [hc]\n              _ = (a*a)*(b*b) := by group\n              _ = 1 := by rw [ha, hb, one_mul]",
+  "imports": [
+    "Mathlib.Algebra.Group.Basic"
+  ],
+  "status": "candidate",
+  "full_eligible": true,
+  "origin": "original",
+  "lean_project": "mathlib",
+  "family_id": "high-b01-commutativity",
+  "variant": 3,
+  "source": {
+    "title": "Original graduate-entrance proof exercise; pinned API references",
+    "url": "https://raw.githubusercontent.com/leanprover-community/mathlib4/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/Algebra/Group/Basic.lean",
+    "api_references": [
+      "https://raw.githubusercontent.com/leanprover-community/mathlib4/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/Algebra/Group/Basic.lean"
+    ],
+    "license": "Original exercise and reference wrapper: repository MIT; Mathlib: Apache-2.0.",
+    "attribution": "AI-authored original formulation and proof wrapper; no examination provenance claimed.",
+    "accessed_at": "2026-09-17"
+  },
+  "tags": [
+    "original-exam-style",
+    "abstract-algebra",
+    "family:high-b01-commutativity",
+    "split-group:high-b01-commutativity",
+    "variant:03",
+    "related-variants-not-independent",
+    "proof-regime:library-assisted",
+    "difficulty:graduate-entrance-provisional",
+    "calibration:non-empirical",
+    "lean:4.33.1",
+    "mathlib:0df444a360eaa60ab8c11dca51a86af692955474"
+  ],
+  "difficulty_review": {
+    "actor": "AI",
+    "empirical": false,
+    "tier": "high",
+    "reason": "Extracts commutativity from identities in an arbitrary possibly nonabelian group using inverse reversal and cancellation, not finite enumeration."
+  },
+  "reference_validation": {
+    "status": "pending",
+    "live_compiled": false,
+    "responsible": "main",
+    "lean_version": "4.33.1",
+    "mathlib_commit": "0df444a360eaa60ab8c11dca51a86af692955474"
+  },
+  "readiness_notes": "Closed-Prop target with explicit type and instance binders; prose describes exactly that target. AI topic-level difficulty judgment only, not empirical calibration or examination authentication. Full eligibility is a requested curation flag, not a compile receipt. Main must live-compile this exact target and tactic proof and audit dependencies on the pinned environment before status=ready or model sampling. Family variants are related and must share a split; 90 records do not mean 90 independent families.",
+  "import_profile": "pinned-path-and-proof-v1"
+}

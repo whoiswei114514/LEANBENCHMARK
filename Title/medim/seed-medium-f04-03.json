@@ -6,7 +6,10 @@
   "formal_statement": "forall n : Nat, 2 * (Finset.sum (Finset.range n) (fun i : Nat => 4 * (i + 1) + 5)) = 4 * n * (n + 1) + 10 * n",
   "reference_proof": "by\n  intro n\n  induction n with\n  | zero => norm_num\n  | succ n ih =>\n    rw [Finset.sum_range_succ]\n    simp only [Nat.succ_eq_add_one]\n    nlinarith [ih]",
   "imports": [
-    "Mathlib"
+    "Mathlib.Data.Nat.Basic",
+    "Mathlib.Algebra.BigOperators.Group.Finset.Basic",
+    "Mathlib.Tactic.Linarith",
+    "Mathlib.Tactic.NormNum"
   ],
   "status": "candidate",
   "source": {
@@ -29,5 +32,6 @@
   ],
   "readiness_notes": "Formal statement is a closed Prop and is the immutable target; the prose is an original description of that target. Candidate until the exact reference term is compiled and its axioms are checked on Lean/mathlib v4.24.0. Tier is an aspirational topic bucket, NOT validated Gaokao, undergraduate, or postgraduate-exam difficulty. Some tasks are intentionally easy infrastructure smoke tests. Parameter variants within a family share proof structure and must remain in one split.",
   "origin": "seed",
-  "lean_project": "mathlib"
+  "lean_project": "mathlib",
+  "import_profile": "pinned-path-and-proof-v1"
 }

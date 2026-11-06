@@ -1,0 +1,60 @@
+{
+  "id": "bench-high-a06-monotone-limits-nested-bounds",
+  "tier": "high",
+  "title": "Increasing lower bounds and decreasing upper bounds",
+  "statement": "Let u,v:N->R with u monotone, v antitone, and u(n)<=v(n) for every n. Prove that u and v converge to real limits a,b with a<=b.",
+  "formal_statement": "forall u v : Nat -> Real, Monotone u -> Antitone v ->\n          (forall n, u n <= v n) ->\n          exists a b : Real, Filter.Tendsto u Filter.atTop (nhds a) ∧\n          Filter.Tendsto v Filter.atTop (nhds b) ∧ a <= b",
+  "reference_proof": "by\n          intro u v hu hv huv\n          have hbu : BddAbove (Set.range u) := by\n            refine ⟨v 0, ?_⟩\n            rintro _ ⟨n, rfl⟩\n            exact (huv n).trans (hv (Nat.zero_le n))\n          have hbv : BddBelow (Set.range v) := by\n            refine ⟨u 0, ?_⟩\n            rintro _ ⟨n, rfl⟩\n            exact (hu (Nat.zero_le n)).trans (huv n)\n          have ha := tendsto_atTop_ciSup hu hbu\n          have hb := tendsto_atTop_ciInf hv hbv\n          exact ⟨_, _, ha, hb, le_of_tendsto_of_tendsto ha hb\n            (Filter.Eventually.of_forall huv)⟩",
+  "imports": [
+    "Mathlib.Topology.Order.IsLUB",
+    "Mathlib.Topology.Order.OrderClosed",
+    "Mathlib.Data.Nat.Basic",
+    "Mathlib.Data.Real.Basic",
+    "Mathlib.Data.Set.Basic"
+  ],
+  "status": "candidate",
+  "full_eligible": true,
+  "origin": "original",
+  "lean_project": "mathlib",
+  "family_id": "high-a06-monotone-limits",
+  "variant": 3,
+  "source": {
+    "title": "Original graduate-entrance proof exercise; pinned API references",
+    "url": "https://raw.githubusercontent.com/leanprover-community/mathlib4/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/Topology/Order/IsLUB.lean",
+    "api_references": [
+      "https://raw.githubusercontent.com/leanprover-community/mathlib4/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/Topology/Order/IsLUB.lean",
+      "https://raw.githubusercontent.com/leanprover-community/mathlib4/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/Topology/Order/OrderClosed.lean"
+    ],
+    "license": "Original exercise and reference wrapper: repository MIT; Mathlib: Apache-2.0.",
+    "attribution": "AI-authored original formulation and proof wrapper; no examination provenance claimed.",
+    "accessed_at": "2026-09-17"
+  },
+  "tags": [
+    "original-exam-style",
+    "analysis",
+    "family:high-a06-monotone-limits",
+    "split-group:high-a06-monotone-limits",
+    "variant:03",
+    "related-variants-not-independent",
+    "proof-regime:library-assisted",
+    "difficulty:graduate-entrance-provisional",
+    "calibration:non-empirical",
+    "lean:4.33.1",
+    "mathlib:0df444a360eaa60ab8c11dca51a86af692955474"
+  ],
+  "difficulty_review": {
+    "actor": "AI",
+    "empirical": false,
+    "tier": "high",
+    "reason": "Requires completeness in order form and identification or comparison of limits of monotone sequences, a core graduate-entrance analysis topic."
+  },
+  "reference_validation": {
+    "status": "pending",
+    "live_compiled": false,
+    "responsible": "main",
+    "lean_version": "4.33.1",
+    "mathlib_commit": "0df444a360eaa60ab8c11dca51a86af692955474"
+  },
+  "readiness_notes": "Closed-Prop target with explicit type and instance binders; prose describes exactly that target. AI topic-level difficulty judgment only, not empirical calibration or examination authentication. Full eligibility is a requested curation flag, not a compile receipt. Main must live-compile this exact target and tactic proof and audit dependencies on the pinned environment before status=ready or model sampling. Family variants are related and must share a split; 90 records do not mean 90 independent families.",
+  "import_profile": "pinned-path-and-proof-v1"
+}

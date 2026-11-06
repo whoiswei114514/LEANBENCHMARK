@@ -1,0 +1,57 @@
+{
+  "id": "bench-high-c02-similarity-conjugation",
+  "tier": "high",
+  "title": "Conjugation preserves determinant",
+  "statement": "For finite square real matrices A,P,Q with P*Q=I, prove det(P*A*Q)=det(A).",
+  "formal_statement": "forall (n : Type) [Fintype n] [DecidableEq n] (A P Q : Matrix n n Real),\n          P*Q = 1 -> Matrix.det (P*A*Q) = Matrix.det A",
+  "reference_proof": "by\n          intro n ifin idec A P Q hp\n          have hd : Matrix.det P * Matrix.det Q = 1 := by\n            simpa only [Matrix.det_mul, Matrix.det_one] using congrArg Matrix.det hp\n          rw [Matrix.det_mul, Matrix.det_mul]\n          calc\n            Matrix.det P * Matrix.det A * Matrix.det Q =\n                Matrix.det A * (Matrix.det P * Matrix.det Q) := by ring\n            _ = Matrix.det A := by rw [hd, mul_one]",
+  "imports": [
+    "Mathlib.LinearAlgebra.Matrix.Determinant.Basic",
+    "Mathlib.Data.Real.Basic",
+    "Mathlib.Tactic.Ring"
+  ],
+  "status": "candidate",
+  "full_eligible": true,
+  "origin": "original",
+  "lean_project": "mathlib",
+  "family_id": "high-c02-similarity",
+  "variant": 1,
+  "source": {
+    "title": "Original graduate-entrance proof exercise; pinned API references",
+    "url": "https://raw.githubusercontent.com/leanprover-community/mathlib4/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/LinearAlgebra/Matrix/Determinant/Basic.lean",
+    "api_references": [
+      "https://raw.githubusercontent.com/leanprover-community/mathlib4/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/LinearAlgebra/Matrix/Determinant/Basic.lean"
+    ],
+    "license": "Original exercise and reference wrapper: repository MIT; Mathlib: Apache-2.0.",
+    "attribution": "AI-authored original formulation and proof wrapper; no examination provenance claimed.",
+    "accessed_at": "2026-09-17"
+  },
+  "tags": [
+    "original-exam-style",
+    "linear-algebra",
+    "family:high-c02-similarity",
+    "split-group:high-c02-similarity",
+    "variant:01",
+    "related-variants-not-independent",
+    "proof-regime:library-assisted",
+    "difficulty:graduate-entrance-provisional",
+    "calibration:non-empirical",
+    "lean:4.33.1",
+    "mathlib:0df444a360eaa60ab8c11dca51a86af692955474"
+  ],
+  "difficulty_review": {
+    "actor": "AI",
+    "empirical": false,
+    "tier": "high",
+    "reason": "Uses nonsingular change-of-coordinates and determinant cancellation, including all scalar shifts rather than only a fixed matrix value."
+  },
+  "reference_validation": {
+    "status": "pending",
+    "live_compiled": false,
+    "responsible": "main",
+    "lean_version": "4.33.1",
+    "mathlib_commit": "0df444a360eaa60ab8c11dca51a86af692955474"
+  },
+  "readiness_notes": "Closed-Prop target with explicit type and instance binders; prose describes exactly that target. AI topic-level difficulty judgment only, not empirical calibration or examination authentication. Full eligibility is a requested curation flag, not a compile receipt. Main must live-compile this exact target and tactic proof and audit dependencies on the pinned environment before status=ready or model sampling. Family variants are related and must share a split; 90 records do not mean 90 independent families.",
+  "import_profile": "pinned-path-and-proof-v1"
+}

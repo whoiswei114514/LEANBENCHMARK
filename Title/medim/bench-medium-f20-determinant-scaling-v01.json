@@ -1,0 +1,112 @@
+{
+  "id": "bench-medium-f20-determinant-scaling-v01",
+  "tier": "medium",
+  "title": "Degree-2 homogeneity of the determinant",
+  "statement": "For every real scalar c and real 2 by 2 matrix A, prove det(cA)=c^2det(A). The scalar may be zero or negative; cA means entrywise scalar multiplication.",
+  "formal_statement": "forall (c : Real) (A : Matrix (Fin 2) (Fin 2) Real), Matrix.det (c • A) = c^2 * Matrix.det A",
+  "reference_proof": "by\n  intro c A\n  simpa using Matrix.det_smul A c",
+  "imports": [
+    "Mathlib.LinearAlgebra.Matrix.Determinant.Basic",
+    "Mathlib.Data.Real.Basic"
+  ],
+  "status": "candidate",
+  "full_eligible": true,
+  "source": {
+    "title": "Original undergraduate LEANBENCHMARK exercise; pinned primary Mathlib APIs",
+    "url": "https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/LinearAlgebra/Matrix/Determinant/Basic.lean",
+    "license": "Original prose, proof wrapper, and generator: MIT. Mathlib: Apache-2.0.",
+    "original_license": "MIT",
+    "upstream_license": "Apache-2.0",
+    "attribution": "Original AI-authored exercise and reference wrapper for the user's benchmark. No external exam or textbook exercise is copied. API authors retain their upstream attribution; API reuse is not a claim of original mathematics.",
+    "kind": "original",
+    "api_reference_scope": "Explicit domain theorem applications and finite-sum proof infrastructure. Tactic internals, typeclass search, and the ambient simp database are not an exhaustively enumerated dependency graph.",
+    "api_references": [
+      {
+        "symbols": [
+          "Matrix.det_smul"
+        ],
+        "path": "Mathlib/LinearAlgebra/Matrix/Determinant/Basic.lean",
+        "url": "https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/LinearAlgebra/Matrix/Determinant/Basic.lean#L272",
+        "raw_url": "https://raw.githubusercontent.com/leanprover-community/mathlib4/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/LinearAlgebra/Matrix/Determinant/Basic.lean",
+        "commit": "0df444a360eaa60ab8c11dca51a86af692955474",
+        "source_sha256": "37646a248748fd65e37c20a21b4a20fea11539d4312aae4f277e4faef8ed2b87",
+        "source_line": 272,
+        "source_anchor": "theorem det_smul (",
+        "anchor_kind": "declaration",
+        "primary_source_inspected": true,
+        "checked_at": "2026-09-17T02:02:21.520234+00:00",
+        "verification_scope": "Pinned primary-source anchor fetched and matched; signature/source inspected by AI. Not a Lean compilation or transitive axiom audit."
+      }
+    ],
+    "accessed_at": "2026-09-17",
+    "toolchain_reference": {
+      "url": "https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/lean-toolchain",
+      "observed_content": "leanprover/lean4:v4.33.1",
+      "source_sha256": "3aac669c7a910ec2389f4e4f921b605adf6ebf2d1e0c9b9cd0be4d33f3f5db71",
+      "checked_at": "2026-09-17T02:02:21.520234+00:00"
+    }
+  },
+  "tags": [
+    "original",
+    "nonmath-major-undergraduate",
+    "topic:linear-algebra",
+    "family:medium-f20-determinant-scaling",
+    "structural-family:determinant-homogeneity",
+    "variant:01",
+    "parameterized-or-related-original",
+    "not-independent-diversity",
+    "split:group-by-structural-family",
+    "proof-regime:library-assisted",
+    "calibration:ai-scope-review-not-empirical",
+    "verification:pending-main-runner",
+    "lean:v4.33.1",
+    "mathlib:0df444a360eaa60ab8c11dca51a86af692955474"
+  ],
+  "readiness_notes": "Uses the degree-n homogeneity of a determinant and distinguishes scalar from matrix multiplication. Library reuse: Direct determinant-scaling retrieval; a multilinear proof is not reconstructed. MEDIUM is an AI review of mathematical scope for non-mathematics undergraduates, not empirical solver difficulty and not a claim about Lean proof length. full_eligible=true records this requested scope review only; status remains candidate. No Lean elaboration, kernel acceptance, or axiom audit is claimed. The main runner must check this exact statement and proof on the pinned toolchain. Related variants and conservative structural groups must remain in one split.",
+  "origin": "original",
+  "lean_project": "mathlib",
+  "family": "medium-f20-determinant-scaling",
+  "structural_family": "determinant-homogeneity",
+  "variant": 1,
+  "parameters": {
+    "dimension": 2
+  },
+  "difficulty_review": {
+    "reviewer": "AI (Codex)",
+    "review_type": "mathematical-scope-only",
+    "tier": "medium",
+    "audience": "undergraduate non-mathematics majors",
+    "decision": "eligible-subject-to-main-runner",
+    "rationale": "Uses the degree-n homogeneity of a determinant and distinguishes scalar from matrix multiplication.",
+    "empirically_calibrated": false,
+    "human_reviewed": false,
+    "lean_length_is_difficulty_proxy": false,
+    "library_reuse_disclosure": "Direct determinant-scaling retrieval; a multilinear proof is not reconstructed.",
+    "reviewed_at": "2026-09-17T02:02:21.520234+00:00"
+  },
+  "proof_metadata": {
+    "regime": "library-assisted",
+    "direct_main_result_retrieval": true,
+    "retrieval_disclosure": "Direct determinant-scaling retrieval; a multilinear proof is not reconstructed.",
+    "automation": "Ordinary kernel-producing Mathlib tactics only; the runner still must elaborate the term and inspect its actual axiom dependencies."
+  },
+  "verification": {
+    "status": "pending",
+    "lean_version": "4.33.1",
+    "mathlib_commit": "0df444a360eaa60ab8c11dca51a86af692955474",
+    "elaborated": false,
+    "kernel_checked": false,
+    "axiom_audit": "pending-main-runner",
+    "responsibility": "main benchmark runner"
+  },
+  "diversity": {
+    "family_variant_count": 3,
+    "corpus_records": 90,
+    "named_task_families": 30,
+    "conservative_structural_groups": 25,
+    "independent_task_count_claimed": false,
+    "split_group": "medium-structure-determinant-homogeneity",
+    "warning": "Parameter substitutions are related tasks, not independent discoveries. Some named families are additionally merged into broader structural groups."
+  },
+  "import_profile": "pinned-path-and-proof-v1"
+}

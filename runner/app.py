@@ -9,7 +9,7 @@ import uuid
 from fastapi import FastAPI, HTTPException, Request
 from pydantic import BaseModel, Field
 
-from leanbenchmark.verifier import frame_source, make_source, parse_kernel
+from leanbenchmark.verifier import frame_source, make_source, parse_kernel, validate_imports
 
 app = FastAPI(title="LEANBENCHMARK isolated runner", docs_url=None, redoc_url=None)
 TOKEN = os.environ.get("RUNNER_TOKEN", "")
@@ -61,12 +61,13 @@ async def health():
 class Submission(BaseModel):
     statement: str = Field(min_length=1, max_length=30_000)
     proof: str = Field(min_length=1, max_length=50_000)
+    imports: list[str] = Field(default_factory=lambda: ["Mathlib"], min_length=1, max_length=32)
 
 
 @app.post("/verify")
 async def verify(payload: Submission):
     try:
-        code = make_source(payload.statement, payload.proof)
+        code = make_source(payload.statement, payload.proof, validate_imports(payload.imports))
     except ValueError as exc:
         raise HTTPException(400, str(exc)) from exc
     async with gate:

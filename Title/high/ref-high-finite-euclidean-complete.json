@@ -6,7 +6,9 @@
   "formal_statement": "forall n : Nat, CompleteSpace (Fin n -> Real)",
   "reference_proof": "by\n  intro n\n  infer_instance",
   "imports": [
-    "Mathlib"
+    "Mathlib.Topology.UniformSpace.Pi",
+    "Mathlib.Data.Nat.Basic",
+    "Mathlib.Data.Real.Basic"
   ],
   "status": "candidate",
   "full_eligible": false,
@@ -24,5 +26,6 @@
   ],
   "readiness_notes": "Finite-dimensional analysis. Typeclass reuse makes the Lean proof short; that shortcut must not be mistaken for reconstructing the mathematical proof. Reference term is not claimed kernel-verified until a live receipt exists.",
   "origin": "seed",
-  "lean_project": "mathlib"
+  "lean_project": "mathlib",
+  "import_profile": "pinned-path-and-proof-v1"
 }

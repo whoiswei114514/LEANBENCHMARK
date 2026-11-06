@@ -1,0 +1,84 @@
+{
+  "id": "bench-low-fractional-linear-recurrence-01",
+  "tier": "low",
+  "title": "Linearize a fractional recurrence (feedback=2)",
+  "statement": "Let u be a real sequence with u(0)=1 and u(n+1)=u(n)/(1+2*u(n)) for every natural n. Prove u(n)=1/(1+2*n) for every natural n, where n in the denominator is real.",
+  "formal_statement": "forall u : Nat -> Real, u 0 = 1 ->\n  (forall n : Nat, u (n+1) = u n/(1+2*u n)) ->\n  forall n : Nat, u n = 1/(1+2*(n : Real))",
+  "reference_proof": "by\n  intro u h0 hs n\n  induction n with\n  | zero => simpa using h0\n  | succ n ih =>\n    rw [hs, ih]\n    simp only [Nat.succ_eq_add_one, Nat.cast_add, Nat.cast_one]\n    have hn : (0 : Real) < 1+2*(n : Real) := by positivity\n    have hn1 : (0 : Real) < 1+2*((n : Real)+1) := by positivity\n    have hd : (0 : Real) < 1+2*(1/(1+2*(n : Real))) := by positivity\n    apply (div_eq_iff (ne_of_gt hd)).2\n    field_simp [ne_of_gt hn, ne_of_gt hn1]\n    <;> ring",
+  "imports": [
+    "Mathlib.Data.Nat.Basic",
+    "Mathlib.Data.Real.Basic",
+    "Mathlib.Tactic.Ring",
+    "Mathlib.Tactic.FieldSimp",
+    "Mathlib.Tactic.Positivity"
+  ],
+  "status": "candidate",
+  "full_eligible": true,
+  "family": "low-fractional-linear-recurrence",
+  "variant": 1,
+  "parameters": {
+    "feedback": 2
+  },
+  "shared_proof_structure": {
+    "description": "Induct on the reciprocal closed form and prove every denominator used is positive.",
+    "variants_in_family": 5,
+    "method_group": "reciprocal-recurrence-induction",
+    "independent_instances": false,
+    "split_group": "low-fractional-linear-recurrence",
+    "split_policy": "Keep every variant of this family in the same split.",
+    "disclosure": "Deterministic parameter expansion of one mathematical family. Related families can also use the same algebraic or induction methods; neither distinct files nor distinct titles imply independent reasoning."
+  },
+  "difficulty_review": {
+    "actor": "AI curator",
+    "rationale": "A nonlinear rational update must be solved exactly with all denominator obligations handled. Accepted as a low-tier Gaokao-final-proof-style component by AI rubric judgment, not as an authenticated full exam question. No empirical solver difficulty measurement has been performed.",
+    "empirical": false,
+    "date": "2026-09-17"
+  },
+  "source": {
+    "kind": "original",
+    "title": "Original LEANBENCHMARK elementary proof task and reference term",
+    "license": "MIT",
+    "attribution": "AI curator: original task wording, formalization, reference term, and generator under the user's benchmark rubric. Standard mathematical identities are not claimed as novel discoveries. No exam text was copied.",
+    "created_at": "2026-09-17",
+    "upstream_notice": "Imported Mathlib is a separate Apache-2.0 dependency; MIT applies to the original benchmark contribution."
+  },
+  "tags": [
+    "recurrence",
+    "family:low-fractional-linear-recurrence",
+    "variant:01",
+    "shared-proof-structure:low-fractional-linear-recurrence",
+    "method-group:reciprocal-recurrence-induction",
+    "parameterized-original",
+    "not-independent-diversity",
+    "gaokao-final-proof-style-component",
+    "difficulty:ai-rubric-only",
+    "proof-regime:library-assisted",
+    "live-compile:pending",
+    "lean:v4.33.1",
+    "mathlib:0df444a360eaa60ab8c11dca51a86af692955474"
+  ],
+  "readiness_notes": "The formal statement is intended as a closed Prop and is the exact prose target, including all boundary and equality claims. Candidate only: no live Lean elaboration or axiom audit is claimed. full_eligible records AI difficulty acceptance only and does not bypass status=ready. The main curator must compile the unchanged statement and reference proof on the pinned environment and retain a real receipt before readiness or Astra use.",
+  "verification": {
+    "state": "not_run",
+    "live_proof_pass": null,
+    "required_before_ready": [
+      "closed Prop elaboration with autoImplicit=false",
+      "exact reference_proof kernel compilation",
+      "allowlisted-axiom audit with live receipt"
+    ]
+  },
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.33.1",
+    "mathlib_revision": "0df444a360eaa60ab8c11dca51a86af692955474"
+  },
+  "reference_lemmas": [
+    "div_eq_iff",
+    "Nat.cast_add",
+    "Nat.cast_one"
+  ],
+  "api_references": [],
+  "origin": "original",
+  "lean_project": "mathlib",
+  "generator": "Title/build_low.py",
+  "import_profile": "pinned-path-and-proof-v1"
+}

@@ -24,7 +24,11 @@ export function AdminAccess({ onClose }) {
   </Modal>;
 }
 
-const emptyConnection = { base_url: "", model_id: "", api_key: "", has_key: false };
+const emptyConnection = {
+  base_url: "", model_id: "", api_key: "", has_key: false,
+  transport: "chat_completions", reasoning_effort: "",
+};
+const reasoningEfforts = ["none", "minimal", "low", "medium", "high", "xhigh", "max"];
 
 export default function Settings() {
   const resource = useResource("/api/settings", 0);
@@ -44,6 +48,8 @@ export default function Settings() {
         base_url: resource.data[role]?.base_url || "",
         model_id: resource.data[role]?.model_id || "",
         has_key: Boolean(resource.data[role]?.has_key),
+        transport: resource.data[role]?.transport ?? "chat_completions",
+        reasoning_effort: resource.data[role]?.reasoning_effort ?? "",
       });
       setForm({
         solver: connection("solver"), reviewer: connection("reviewer"),
@@ -69,7 +75,12 @@ export default function Settings() {
   async function save(event) {
     event.preventDefault(); setBusy("save"); setError(""); setSuccess("");
     try {
-      const saved = await api("/api/settings", { method: "PUT", body: settingsPayload(form) });
+      const payload = settingsPayload(form);
+      for (const role of ["solver", "reviewer"]) {
+        payload[role].transport = form[role].transport;
+        payload[role].reasoning_effort = form[role].reasoning_effort || null;
+      }
+      const saved = await api("/api/settings", { method: "PUT", body: payload });
       setForm({
         ...saved, solver: { ...saved.solver, api_key: "" }, reviewer: { ...saved.reviewer, api_key: "" },
       });
@@ -107,6 +118,20 @@ export default function Settings() {
                 <Field label={`${role === "solver" ? "Solver" : "Reviewer"} model ID`}><input value={form[role].model_id} onChange={(event) => update(role, "model_id", event.target.value)} disabled={Boolean(busy)} autoComplete="off" spellCheck={false} placeholder="model-id" /></Field>
                 <Field label={`${role === "solver" ? "Solver" : "Reviewer"} API key`} hint={endpointChanged ? "Endpoint changed" : form[role].has_key ? "Saved" : "Not set"}>
                   <SecretInput label={`${role} API key`} value={form[role].api_key} placeholder={form[role].has_key && !endpointChanged ? "Unchanged" : "API key"} onChange={(event) => update(role, "api_key", event.target.value)} disabled={Boolean(busy)} autoComplete="new-password" spellCheck={false} /></Field>
+              </div>
+              <div className="form-grid">
+                <Field label={`${role === "solver" ? "Solver" : "Reviewer"} transport`}>
+                  <select value={form[role].transport} onChange={(event) => update(role, "transport", event.target.value)} disabled={Boolean(busy)}>
+                    <option value="chat_completions">Chat Completions</option>
+                    <option value="responses">Responses</option>
+                  </select>
+                </Field>
+                <Field label={`${role === "solver" ? "Solver" : "Reviewer"} reasoning effort`}>
+                  <select value={form[role].reasoning_effort ?? ""} onChange={(event) => update(role, "reasoning_effort", event.target.value)} disabled={Boolean(busy)}>
+                    <option value="">Model default</option>
+                    {reasoningEfforts.map((effort) => <option key={effort} value={effort}>{effort}</option>)}
+                  </select>
+                </Field>
               </div>
               <p className={`connection-note ${endpointChanged && !form[role].api_key.trim() ? "amber-text" : "muted"}`}>
                 {endpointChanged ? "New endpoint: the previous key will be cleared unless replaced." : "Blank key preserves the saved key for this endpoint."}</p>

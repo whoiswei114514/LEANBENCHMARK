@@ -1,0 +1,56 @@
+{
+  "id": "bench-high-b04-subgroup-unions-cover",
+  "tier": "high",
+  "title": "A group is not the union of two proper subgroups",
+  "statement": "Let H,K be subgroups of a group G and suppose every element of G belongs to H or K. Prove H=G or K=G.",
+  "formal_statement": "forall (G : Type) [Group G] (H K : Subgroup G),\n          (forall x : G, x ∈ H ∨ x ∈ K) -> H = ⊤ ∨ K = ⊤",
+  "reference_proof": "by\n          intro G inst H K hcover\n\n          have compare (H K : Subgroup G)\n              (hc : forall a b : G, (a ∈ H ∨ a ∈ K) -> (b ∈ H ∨ b ∈ K) ->\n                a*b ∈ H ∨ a*b ∈ K) : H <= K ∨ K <= H := by\n            classical\n            by_cases hHK : H <= K\n            · exact Or.inl hHK\n            · right\n              obtain ⟨a, ha, haK⟩ := Set.not_subset.mp hHK\n              intro b hb\n              rcases hc a b (Or.inl ha) (Or.inr hb) with hab | hab\n              · have hm := H.mul_mem (H.inv_mem ha) hab\n                simpa [mul_assoc] using hm\n              · have hm := K.mul_mem hab (K.inv_mem hb)\n                have ha' : a ∈ K := by simpa [mul_assoc] using hm\n                exact False.elim (haK ha')\n\n          have hc := compare H K (fun a b _ _ => hcover (a*b))\n          rcases hc with hHK | hKH\n          · right\n            apply top_unique\n            intro x _\n            exact (hcover x).elim hHK id\n          · left\n            apply top_unique\n            intro x _\n            exact (hcover x).elim id hKH",
+  "imports": [
+    "Mathlib.Algebra.Group.Subgroup.Basic",
+    "Mathlib.Data.Set.Basic"
+  ],
+  "status": "candidate",
+  "full_eligible": true,
+  "origin": "original",
+  "lean_project": "mathlib",
+  "family_id": "high-b04-subgroup-unions",
+  "variant": 2,
+  "source": {
+    "title": "Original graduate-entrance proof exercise; pinned API references",
+    "url": "https://raw.githubusercontent.com/leanprover-community/mathlib4/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/Algebra/Group/Subgroup/Basic.lean",
+    "api_references": [
+      "https://raw.githubusercontent.com/leanprover-community/mathlib4/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/Algebra/Group/Subgroup/Basic.lean"
+    ],
+    "license": "Original exercise and reference wrapper: repository MIT; Mathlib: Apache-2.0.",
+    "attribution": "AI-authored original formulation and proof wrapper; no examination provenance claimed.",
+    "accessed_at": "2026-09-17"
+  },
+  "tags": [
+    "original-exam-style",
+    "abstract-algebra",
+    "family:high-b04-subgroup-unions",
+    "split-group:high-b04-subgroup-unions",
+    "variant:02",
+    "related-variants-not-independent",
+    "proof-regime:library-assisted",
+    "difficulty:graduate-entrance-provisional",
+    "calibration:non-empirical",
+    "lean:4.33.1",
+    "mathlib:0df444a360eaa60ab8c11dca51a86af692955474"
+  ],
+  "difficulty_review": {
+    "actor": "AI",
+    "empirical": false,
+    "tier": "high",
+    "reason": "Requires a nontrivial element-choice and cancellation argument showing two incomparable subgroups cannot have a multiplicatively closed union."
+  },
+  "reference_validation": {
+    "status": "pending",
+    "live_compiled": false,
+    "responsible": "main",
+    "lean_version": "4.33.1",
+    "mathlib_commit": "0df444a360eaa60ab8c11dca51a86af692955474"
+  },
+  "readiness_notes": "Closed-Prop target with explicit type and instance binders; prose describes exactly that target. AI topic-level difficulty judgment only, not empirical calibration or examination authentication. Full eligibility is a requested curation flag, not a compile receipt. Main must live-compile this exact target and tactic proof and audit dependencies on the pinned environment before status=ready or model sampling. Family variants are related and must share a split; 90 records do not mean 90 independent families.",
+  "import_profile": "pinned-path-and-proof-v1"
+}

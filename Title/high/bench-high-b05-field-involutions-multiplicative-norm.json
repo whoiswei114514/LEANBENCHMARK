@@ -1,0 +1,58 @@
+{
+  "id": "bench-high-b05-field-involutions-multiplicative-norm",
+  "tier": "high",
+  "title": "The norm of a field involution is multiplicative and detects zero",
+  "statement": "For a field K and involutive ring homomorphism s:K->K, prove for all x,y that (xy)*s(xy)=(x*s(x))*(y*s(y)), and that x*s(x)=0 if and only if x=0.",
+  "formal_statement": "forall (K : Type) [Field K] (s : K →+* K),\n          (forall x, s (s x) = x) -> forall x y,\n          (x*y)*s (x*y) = (x*s x)*(y*s y) ∧ (x*s x = 0 ↔ x = 0)",
+  "reference_proof": "by\n          intro K inst s hs x y\n          have hinj : Function.Injective s := by\n            intro a b h\n            have hh := congrArg s h\n            simpa only [hs] using hh\n          constructor\n          · rw [map_mul]\n            ring\n          · constructor\n            · intro hz\n              rcases mul_eq_zero.mp hz with hx | hx\n              · exact hx\n              · apply hinj\n                simpa using hx\n            · intro hx\n              simp [hx]",
+  "imports": [
+    "Mathlib.Algebra.Field.Basic",
+    "Mathlib.Algebra.Ring.Hom.Defs",
+    "Mathlib.Tactic.Ring"
+  ],
+  "status": "candidate",
+  "full_eligible": true,
+  "origin": "original",
+  "lean_project": "mathlib",
+  "family_id": "high-b05-field-involutions",
+  "variant": 2,
+  "source": {
+    "title": "Original graduate-entrance proof exercise; pinned API references",
+    "url": "https://raw.githubusercontent.com/leanprover-community/mathlib4/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/Algebra/Field/Basic.lean",
+    "api_references": [
+      "https://raw.githubusercontent.com/leanprover-community/mathlib4/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/Algebra/Field/Basic.lean",
+      "https://raw.githubusercontent.com/leanprover-community/mathlib4/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/Algebra/Ring/Hom/Defs.lean"
+    ],
+    "license": "Original exercise and reference wrapper: repository MIT; Mathlib: Apache-2.0.",
+    "attribution": "AI-authored original formulation and proof wrapper; no examination provenance claimed.",
+    "accessed_at": "2026-09-17"
+  },
+  "tags": [
+    "original-exam-style",
+    "abstract-algebra",
+    "family:high-b05-field-involutions",
+    "split-group:high-b05-field-involutions",
+    "variant:02",
+    "related-variants-not-independent",
+    "proof-regime:library-assisted",
+    "difficulty:graduate-entrance-provisional",
+    "calibration:non-empirical",
+    "lean:4.33.1",
+    "mathlib:0df444a360eaa60ab8c11dca51a86af692955474"
+  ],
+  "difficulty_review": {
+    "actor": "AI",
+    "empirical": false,
+    "tier": "high",
+    "reason": "Studies an involutive field endomorphism through fixed elements, multiplicative norms and a characteristic-sensitive decomposition."
+  },
+  "reference_validation": {
+    "status": "pending",
+    "live_compiled": false,
+    "responsible": "main",
+    "lean_version": "4.33.1",
+    "mathlib_commit": "0df444a360eaa60ab8c11dca51a86af692955474"
+  },
+  "readiness_notes": "Closed-Prop target with explicit type and instance binders; prose describes exactly that target. AI topic-level difficulty judgment only, not empirical calibration or examination authentication. Full eligibility is a requested curation flag, not a compile receipt. Main must live-compile this exact target and tactic proof and audit dependencies on the pinned environment before status=ready or model sampling. Family variants are related and must share a split; 90 records do not mean 90 independent families.",
+  "import_profile": "pinned-path-and-proof-v1"
+}

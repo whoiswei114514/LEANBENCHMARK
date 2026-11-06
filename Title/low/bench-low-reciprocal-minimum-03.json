@@ -1,0 +1,86 @@
+{
+  "id": "bench-low-reciprocal-minimum-03",
+  "tier": "low",
+  "title": "Exact minimum of a reciprocal quadratic (a=4)",
+  "statement": "For every positive real x, prove 8 <= (x^2+16)/x and prove (x^2+16)/x=8 if and only if x=4.",
+  "formal_statement": "forall x : Real, 0 < x ->\n  8 <= (x^2+16)/x ∧\n  ((x^2+16)/x = 8 ↔ x = 4)",
+  "reference_proof": "by\n  intro x hx\n  constructor\n  · apply (le_div_iff₀ hx).2\n    nlinarith only [sq_nonneg (x-4)]\n  · constructor\n    · intro he\n      have hm := (div_eq_iff (ne_of_gt hx)).mp he\n      have hz : (x-4)*(x-4) = 0 := by nlinarith only [hm]\n      rcases mul_eq_zero.mp hz with h | h <;> linarith only [h]\n    · intro he\n      subst x\n      norm_num",
+  "imports": [
+    "Mathlib.Algebra.Order.Field.Basic",
+    "Mathlib.Data.Real.Basic",
+    "Mathlib.Tactic.Linarith",
+    "Mathlib.Tactic.NormNum"
+  ],
+  "status": "candidate",
+  "full_eligible": true,
+  "family": "low-reciprocal-minimum",
+  "variant": 3,
+  "parameters": {
+    "a": 4
+  },
+  "shared_proof_structure": {
+    "description": "Clear a strictly positive denominator; the gap is (x-a)^2 and vanishes only at a.",
+    "variants_in_family": 5,
+    "method_group": "reciprocal-quadratic-extrema",
+    "independent_instances": false,
+    "split_group": "low-reciprocal-minimum",
+    "split_policy": "Keep every variant of this family in the same split.",
+    "disclosure": "Deterministic parameter expansion of one mathematical family. Related families can also use the same algebraic or induction methods; neither distinct files nor distinct titles imply independent reasoning."
+  },
+  "difficulty_review": {
+    "actor": "AI curator",
+    "rationale": "Combines domain control, a sharp rational inequality, and an exact minimizer. Accepted as a low-tier Gaokao-final-proof-style component by AI rubric judgment, not as an authenticated full exam question. No empirical solver difficulty measurement has been performed.",
+    "empirical": false,
+    "date": "2026-09-17"
+  },
+  "source": {
+    "kind": "original",
+    "title": "Original LEANBENCHMARK elementary proof task and reference term",
+    "license": "MIT",
+    "attribution": "AI curator: original task wording, formalization, reference term, and generator under the user's benchmark rubric. Standard mathematical identities are not claimed as novel discoveries. No exam text was copied.",
+    "created_at": "2026-09-17",
+    "upstream_notice": "Imported Mathlib is a separate Apache-2.0 dependency; MIT applies to the original benchmark contribution."
+  },
+  "tags": [
+    "inequality-equality",
+    "family:low-reciprocal-minimum",
+    "variant:03",
+    "shared-proof-structure:low-reciprocal-minimum",
+    "method-group:reciprocal-quadratic-extrema",
+    "parameterized-original",
+    "not-independent-diversity",
+    "gaokao-final-proof-style-component",
+    "difficulty:ai-rubric-only",
+    "proof-regime:library-assisted",
+    "live-compile:pending",
+    "lean:v4.33.1",
+    "mathlib:0df444a360eaa60ab8c11dca51a86af692955474"
+  ],
+  "readiness_notes": "The formal statement is intended as a closed Prop and is the exact prose target, including all boundary and equality claims. Candidate only: no live Lean elaboration or axiom audit is claimed. full_eligible records AI difficulty acceptance only and does not bypass status=ready. The main curator must compile the unchanged statement and reference proof on the pinned environment and retain a real receipt before readiness or Astra use.",
+  "verification": {
+    "state": "not_run",
+    "live_proof_pass": null,
+    "required_before_ready": [
+      "closed Prop elaboration with autoImplicit=false",
+      "exact reference_proof kernel compilation",
+      "allowlisted-axiom audit with live receipt"
+    ]
+  },
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.33.1",
+    "mathlib_revision": "0df444a360eaa60ab8c11dca51a86af692955474"
+  },
+  "reference_lemmas": [
+    "le_div_iff₀",
+    "div_eq_iff",
+    "sq_nonneg",
+    "mul_eq_zero"
+  ],
+  "api_references": [
+    "https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/Algebra/Order/Field/Basic.lean"
+  ],
+  "origin": "original",
+  "lean_project": "mathlib",
+  "generator": "Title/build_low.py",
+  "import_profile": "pinned-path-and-proof-v1"
+}

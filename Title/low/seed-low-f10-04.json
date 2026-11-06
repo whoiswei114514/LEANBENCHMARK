@@ -6,7 +6,8 @@
   "formal_statement": "forall x : Real, (x - 5) * (x + 5) = 0 -> x ^ 2 = 25",
   "reference_proof": "by\n  intro x h\n  nlinarith",
   "imports": [
-    "Mathlib"
+    "Mathlib.Data.Real.Basic",
+    "Mathlib.Tactic.Linarith"
   ],
   "status": "candidate",
   "source": {
@@ -29,5 +30,6 @@
   ],
   "readiness_notes": "Formal statement is a closed Prop and is the immutable target; the prose is an original description of that target. Candidate until the exact reference term is compiled and its axioms are checked on Lean/mathlib v4.24.0. Tier is an aspirational topic bucket, NOT validated Gaokao, undergraduate, or postgraduate-exam difficulty. Some tasks are intentionally easy infrastructure smoke tests. Parameter variants within a family share proof structure and must remain in one split.",
   "origin": "seed",
-  "lean_project": "mathlib"
+  "lean_project": "mathlib",
+  "import_profile": "pinned-path-and-proof-v1"
 }

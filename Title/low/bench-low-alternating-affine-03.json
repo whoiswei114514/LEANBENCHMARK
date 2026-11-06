@@ -1,0 +1,81 @@
+{
+  "id": "bench-low-alternating-affine-03",
+  "tier": "low",
+  "title": "Closed form and two-step periodicity (reflection_sum=4)",
+  "statement": "Let u(0)=a for an arbitrary real a, and suppose u(n+1)=4-u(n) for every natural n. Prove, for every natural n, both 2*u(n)=4+(2*a-4)*(-1)^n and u(n+2)=u(n).",
+  "formal_statement": "forall (u : Nat -> Real) (a : Real), u 0 = a ->\n  (forall n : Nat, u (n+1) = 4-u n) ->\n  forall n : Nat,\n    2*u n = 4+(2*a-4)*(-1 : Real)^n ∧ u (n+2) = u n",
+  "reference_proof": "by\n  intro u a h0 hs\n  have hf : forall n : Nat, 2*u n = 4+(2*a-4)*(-1 : Real)^n := by\n    intro n\n    induction n with\n    | zero => simp [h0]; ring\n    | succ n ih =>\n      rw [hs]\n      simp only [Nat.succ_eq_add_one, pow_succ]\n      nlinarith only [ih]\n  intro n\n  constructor\n  · exact hf n\n  · rw [show n+2 = (n+1)+1 by omega, hs, hs]\n    ring",
+  "imports": [
+    "Mathlib.Data.Nat.Basic",
+    "Mathlib.Data.Real.Basic",
+    "Mathlib.Tactic.Ring",
+    "Mathlib.Tactic.Linarith"
+  ],
+  "status": "candidate",
+  "full_eligible": true,
+  "family": "low-alternating-affine",
+  "variant": 3,
+  "parameters": {
+    "reflection_sum": 4
+  },
+  "shared_proof_structure": {
+    "description": "Induct on a signed geometric formula and separately establish exact two-step periodicity.",
+    "variants_in_family": 5,
+    "method_group": "first-order-geometric-induction",
+    "independent_instances": false,
+    "split_group": "low-alternating-affine",
+    "split_policy": "Keep every variant of this family in the same split.",
+    "disclosure": "Deterministic parameter expansion of one mathematical family. Related families can also use the same algebraic or induction methods; neither distinct files nor distinct titles imply independent reasoning."
+  },
+  "difficulty_review": {
+    "actor": "AI curator",
+    "rationale": "The task requires both the parity-sensitive formula and periodicity for arbitrary initial data. Accepted as a low-tier Gaokao-final-proof-style component by AI rubric judgment, not as an authenticated full exam question. No empirical solver difficulty measurement has been performed.",
+    "empirical": false,
+    "date": "2026-09-17"
+  },
+  "source": {
+    "kind": "original",
+    "title": "Original LEANBENCHMARK elementary proof task and reference term",
+    "license": "MIT",
+    "attribution": "AI curator: original task wording, formalization, reference term, and generator under the user's benchmark rubric. Standard mathematical identities are not claimed as novel discoveries. No exam text was copied.",
+    "created_at": "2026-09-17",
+    "upstream_notice": "Imported Mathlib is a separate Apache-2.0 dependency; MIT applies to the original benchmark contribution."
+  },
+  "tags": [
+    "recurrence",
+    "family:low-alternating-affine",
+    "variant:03",
+    "shared-proof-structure:low-alternating-affine",
+    "method-group:first-order-geometric-induction",
+    "parameterized-original",
+    "not-independent-diversity",
+    "gaokao-final-proof-style-component",
+    "difficulty:ai-rubric-only",
+    "proof-regime:library-assisted",
+    "live-compile:pending",
+    "lean:v4.33.1",
+    "mathlib:0df444a360eaa60ab8c11dca51a86af692955474"
+  ],
+  "readiness_notes": "The formal statement is intended as a closed Prop and is the exact prose target, including all boundary and equality claims. Candidate only: no live Lean elaboration or axiom audit is claimed. full_eligible records AI difficulty acceptance only and does not bypass status=ready. The main curator must compile the unchanged statement and reference proof on the pinned environment and retain a real receipt before readiness or Astra use.",
+  "verification": {
+    "state": "not_run",
+    "live_proof_pass": null,
+    "required_before_ready": [
+      "closed Prop elaboration with autoImplicit=false",
+      "exact reference_proof kernel compilation",
+      "allowlisted-axiom audit with live receipt"
+    ]
+  },
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.33.1",
+    "mathlib_revision": "0df444a360eaa60ab8c11dca51a86af692955474"
+  },
+  "reference_lemmas": [
+    "pow_succ"
+  ],
+  "api_references": [],
+  "origin": "original",
+  "lean_project": "mathlib",
+  "generator": "Title/build_low.py",
+  "import_profile": "pinned-path-and-proof-v1"
+}

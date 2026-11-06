@@ -1,0 +1,31 @@
+{
+  "schema": "paper-source-manifest-v1",
+  "task_id": "paper-gusakov-mehta-miller-infinite-hall",
+  "paper_family": "gusakov-mehta-miller2021",
+  "claim_locator": "Theorem 2.1.4 and compactness proof sketch, p. 3; Section 3.4, pp. 11-13, discusses the authors' countable formalization",
+  "claim_scope": "The full arbitrary-cardinality theorem stated in the paper, using the newer pinned mathlib proof. Do not claim the 2021 authors themselves formalized the uncountable case.",
+  "source_files": [
+    {
+      "path": "papers/a.pdf",
+      "url": "https://arxiv.org/pdf/2101.00127",
+      "sha256": "3521dd4b8f54e13027098c6b069276a1e2a03edf0e07b1e3033d4aa6f4ddb009",
+      "license": "Author-submitted arXiv preprint; no blanket redistribution permission inferred. Keep the downloaded PDF private and publish its link/hash manifest only.",
+      "paper_id": "gusakov-mehta-miller2021",
+      "title": "Formalizing Hall's Marriage Theorem in Lean",
+      "authors": [
+        "Alena Gusakov",
+        "Bhavik Mehta",
+        "Kyle A. Miller"
+      ],
+      "published": "2021",
+      "publication": "arXiv:2101.00127v1, 1 January 2021",
+      "bytes": 284171,
+      "pages": 15,
+      "accessed_at": "2026-09-17",
+      "extraction_notes": "PDF text; inspect formulas against the page image when necessary",
+      "redistribution": "private-input-only"
+    }
+  ],
+  "copyright_policy": "The manifest and original summary are public. Do not commit private-input-only PDFs or extracted paper text.",
+  "folder_reading_policy": "Read every listed file completely. Image-only pages require OCR or image rendering. A text-extraction failure is not an empty paper."
+}

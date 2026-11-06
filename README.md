@@ -23,7 +23,7 @@ cd LEANBENCHMARK
 sh scripts/setup.sh
 ```
 
-控制台：**http://127.0.0.1:8765**。API 文档：`/docs`。
+控制台：**http://127.0.0.1:18765**。API 文档：`/docs`。
 端口冲突时修改本地 `.env` 中的 `PORT`，再运行 `docker compose up -d`。
 没有 API Key 也可以浏览题库、上传资料和检查已有参考证明；不会自动产生模型调用费用。
 
@@ -122,7 +122,7 @@ npm run build
 服务运行后，检查种子参考证明（可能耗时较长）：
 
 ```sh
-python -m leanbenchmark.cli validate-corpus --url http://127.0.0.1:8765
+python -m leanbenchmark.cli validate-corpus --url http://127.0.0.1:18765
 ```
 
 真实 Lean 工具链固定为 `leanprover/lean4:v4.33.1`，Mathlib commit

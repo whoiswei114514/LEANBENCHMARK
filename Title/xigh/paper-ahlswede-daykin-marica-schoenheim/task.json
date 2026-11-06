@@ -1,0 +1,118 @@
+{
+  "id": "paper-ahlswede-daykin-marica-schoenheim",
+  "tier": "xhigh",
+  "title": "Marica-Schoenheim difference-family inequality",
+  "statement": "For any finite family F of finite sets, show that the family of all set differences S minus T with S,T in F has at least as many members as F.",
+  "formal_statement": "forall (A : Type) [DecidableEq A] (F : Finset (Finset A)),\n  F.card <= (Finset.image₂ (fun s t : Finset A => s \\ t) F F).card",
+  "reference_proof": "by\n  intro A instDec F\n  exact Finset.card_le_card_diffs F",
+  "imports": [
+    "Mathlib.Combinatorics.SetFamily.FourFunctions",
+    "Mathlib.Algebra.BigOperators.Group.Finset.Basic"
+  ],
+  "status": "candidate",
+  "full_eligible": true,
+  "source": {
+    "title": "Inequalities for a Pair of Maps S x S to S with S a Finite Set",
+    "url": "https://www.math.uni-bielefeld.de/ahlswede/homepage/public/33.pdf",
+    "primary_paper_urls": [
+      "https://www.math.uni-bielefeld.de/ahlswede/homepage/public/33.pdf",
+      "https://www.math.uni-bielefeld.de/ahlswede/homepage/public/30.pdf"
+    ],
+    "authors": [
+      "Rudolf Ahlswede",
+      "David E. Daykin"
+    ],
+    "published": "1979",
+    "publication": "Mathematische Zeitschrift 165, 267-289",
+    "locator": "1979 Section 9.I(a), equation (9.4) and its proof, p. 287",
+    "claim_scope": "Complete stated claim, with all quantifiers and hypotheses retained.",
+    "license": "Original task summary/wrapper: repository MIT. Mathlib: Apache-2.0. Paper rights are separate; see each source_files entry.",
+    "attribution": "Research authors listed per source; mathlib contributors; original benchmark paraphrase and wrapper by AI curator.",
+    "accessed_at": "2026-09-17",
+    "paper_family": "ahlswede-daykin1978-1979",
+    "references": [
+      {
+        "title": "Pinned mathlib declaration source",
+        "url": "https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/Combinatorics/SetFamily/FourFunctions.lean"
+      }
+    ],
+    "raw_url": "https://raw.githubusercontent.com/leanprover-community/mathlib4/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/Combinatorics/SetFamily/FourFunctions.lean",
+    "declarations": [
+      "Finset.card_le_card_diffs"
+    ],
+    "verification_method": "Primary paper claim inspected; pinned declaration signature inspected. This is not a kernel-verification receipt."
+  },
+  "source_files": [
+    {
+      "path": "papers/a.pdf",
+      "url": "https://www.math.uni-bielefeld.de/ahlswede/homepage/public/33.pdf",
+      "sha256": "e7c26e11166a06a6e81ddb1913c010058b7a61e0426725f98b694817fae7a7e5",
+      "license": "Copyright retained by the authors/publisher. Publicly accessible primary-host copy; no redistribution permission inferred. PDF is a local, private research input, not covered by the repository MIT license. Publish the link/hash manifest only.",
+      "paper_id": "ahlswede-daykin1979",
+      "title": "Inequalities for a Pair of Maps S x S to S with S a Finite Set",
+      "authors": [
+        "Rudolf Ahlswede",
+        "David E. Daykin"
+      ],
+      "published": "1979",
+      "publication": "Mathematische Zeitschrift 165, 267-289",
+      "bytes": 824260,
+      "pages": 23,
+      "accessed_at": "2026-09-17",
+      "extraction_notes": "PDF text; inspect formulas against the page image when necessary",
+      "redistribution": "private-input-only"
+    },
+    {
+      "path": "papers/b.pdf",
+      "url": "https://www.math.uni-bielefeld.de/ahlswede/homepage/public/30.pdf",
+      "sha256": "28d88f7037ae68f5663b48b669f534474a62f901864c384008a8b6fbeafe022b",
+      "license": "Copyright retained by the authors/publisher. Publicly accessible primary-host copy; no redistribution permission inferred. PDF is a local, private research input, not covered by the repository MIT license. Publish the link/hash manifest only.",
+      "paper_id": "ahlswede-daykin1978",
+      "title": "An Inequality for the Weights of Two Families of Sets, Their Unions and Intersections",
+      "authors": [
+        "Rudolf Ahlswede",
+        "David E. Daykin"
+      ],
+      "published": "1978",
+      "publication": "Z. Wahrscheinlichkeitstheorie verw. Gebiete 43, 183-185",
+      "bytes": 116919,
+      "pages": 3,
+      "accessed_at": "2026-09-17",
+      "extraction_notes": "PDF text; inspect formulas against the page image when necessary",
+      "redistribution": "private-input-only"
+    }
+  ],
+  "difficulty_review": {
+    "actor": "AI curator",
+    "empirical": false,
+    "tier": "xhigh",
+    "verdict": "provisional-paper-scope-admission",
+    "rationale": "Full difference-family extremal inequality, not a numerical example or a fixed-size check.",
+    "calibration": "Not measured. Research provenance is not evidence of solver difficulty.",
+    "proof_regime": "library-assisted",
+    "whole_theorem_retrieval_allowed": true,
+    "reference_shortcut_disclosed": true,
+    "paper_family": "ahlswede-daykin1978-1979",
+    "reviewed_at": "2026-09-17"
+  },
+  "tags": [
+    "paper-backed",
+    "research-paper",
+    "calibration:provisional",
+    "proof-regime:library-assisted",
+    "reference-shortcut:disclosed",
+    "paperfamily:ahlswede-daykin1978-1979"
+  ],
+  "baseline": {
+    "lean": "v4.33.1",
+    "mathlib_commit": "0df444a360eaa60ab8c11dca51a86af692955474",
+    "external_dependencies": [],
+    "execution": "not-run",
+    "axiom_audit": "not-run"
+  },
+  "formalization_status": "closed-target-and-reference-await-pinned-compilation",
+  "readiness_notes": "Full-eligible means nominated for the full-run quota, not ready/passed. Requires pinned kernel elaboration, allowlisted-axiom audit and independent admission review. Read every source file in this folder; do not silently truncate or accept an image-only PDF as empty text.",
+  "origin": "curated",
+  "lean_project": "mathlib",
+  "import_profile": "pinned-path-and-proof-v1"
+}

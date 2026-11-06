@@ -155,7 +155,9 @@ def create_app(data_dir: Path | None = None, title_dir: Path | None = None, veri
     async def validate(task):
         if not task["formal_statement"] or not task["reference_proof"]:
             raise ValueError("No executable target/reference pair; use explicit target curation")
-        result = await checker.check(task["formal_statement"], task["reference_proof"])
+        result = await checker.check(
+            task["formal_statement"], task["reference_proof"], task.get("imports", ["Mathlib"])
+        )
         task["verification"] = result
         if result["passed"] and task["tier"] in ("low", "medium", "high"):
             task["status"] = "ready"
@@ -182,17 +184,23 @@ def create_app(data_dir: Path | None = None, title_dir: Path | None = None, veri
     @app.post("/api/tasks/{task_id}/curate")
     async def curate(task_id: str, payload: CurateRequest):
         task = get_task(task_id)
+        if task.get("source_files") and (
+            (task.get("source_bundle") or {}).get("complete") is not True or task.get("bundle_error")
+        ):
+            raise ValueError("Fetch the complete declared source bundle and restart before curating this task")
         validate_fragment(payload.formal_statement)
         task.update(formal_statement=payload.formal_statement, reference_proof=payload.reference_proof)
         if payload.reference_proof:
-            result = await checker.check(payload.formal_statement, payload.reference_proof)
+            result = await checker.check(
+                payload.formal_statement, payload.reference_proof, task.get("imports", ["Mathlib"])
+            )
             if not result["passed"]:
                 raise ValueError("Reference failed: " + result["output"][-4000:])
         else:
             if task["tier"] not in ("xhigh", "max", "impossible"):
                 raise ValueError("Lower tiers require a kernel-checked reference proof")
             # Typecheck Prop without asserting any proof or adding an axiom.
-            result = await check_target(checker, payload.formal_statement)
+            result = await check_target(checker, payload.formal_statement, task.get("imports", ["Mathlib"]))
             if not result["passed"]:
                 raise ValueError("Target is not a well-formed Prop: " + result["output"][-4000:])
             result["target_only"] = True
@@ -224,7 +232,7 @@ def create_app(data_dir: Path | None = None, title_dir: Path | None = None, veri
                             license: str = Form("user-provided; redistribution not authorized")):
         content = await file.read(MAX_UPLOAD + 1)
         try:
-            text = await asyncio.to_thread(extract_document, file.filename or "source.txt", content)
+            text = await asyncio.to_thread(extract_document, file.filename or "source.txt", content, max_text=None)
         except Exception as exc:
             raise HTTPException(400, str(exc) if isinstance(exc, ValueError) else "Cannot parse this document") from exc
         source = {
@@ -234,7 +242,7 @@ def create_app(data_dir: Path | None = None, title_dir: Path | None = None, veri
             "content_sha256": digest(text), "byte_length": len(content),
             "raw_file_sha256": hashlib.sha256(content).hexdigest(),
             "text_sha256": hashlib.sha256(text.encode("utf8")).hexdigest(),
-            "extraction_truncated": len(text) >= 300_000,
+            "extraction_truncated": False,
         }
         store.put("sources", source)
         return {k: v for k, v in source.items() if k != "text"}
@@ -327,9 +335,11 @@ def create_app(data_dir: Path | None = None, title_dir: Path | None = None, veri
     return app
 
 
-async def check_target(checker, statement):
+async def check_target(checker, statement, imports=None):
     # A theorem P -> P checks that P is a Prop; this is NOT a proof of P.
-    result = await checker.check(f"({statement}) -> ({statement})", "by\n  intro h\n  exact h")
+    result = await checker.check(
+        f"({statement}) -> ({statement})", "by\n  intro h\n  exact h", imports or ["Mathlib"]
+    )
     return result
 
 

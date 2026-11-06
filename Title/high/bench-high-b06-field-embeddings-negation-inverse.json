@@ -1,0 +1,56 @@
+{
+  "id": "bench-high-b06-field-embeddings-negation-inverse",
+  "tier": "high",
+  "title": "A raw field embedding preserves negatives and inverses",
+  "statement": "For fields K,L and an additive, multiplicative f:K->L with f(1)=1, prove for every nonzero x that f(-x)=-f(x) and f(x inverse)=(f(x)) inverse.",
+  "formal_statement": "forall (K L : Type) [Field K] [Field L] (f : K -> L),\n          (forall x y, f (x+y) = f x + f y) ->\n          (forall x y, f (x*y) = f x * f y) -> f 1 = 1 ->\n          forall x : K, x ≠ 0 -> f (-x) = -f x ∧ f (x ⁻¹) = (f x) ⁻¹",
+  "reference_proof": "by\n          intro K L ik il f ha hm ho x hx\n          have hz : f 0 = 0 := by\n            have hh := ha 0 0\n            simp only [add_zero] at hh\n            linear_combination -hh\n          have hp : f x * f (x ⁻¹) = 1 := by\n            rw [← hm, mul_inv_cancel₀ hx, ho]\n          have hn : f x ≠ 0 := by\n            intro hh\n            rw [hh, zero_mul] at hp\n            exact zero_ne_one hp\n          constructor\n          · have hh := ha x (-x)\n            rw [add_neg_cancel, hz] at hh\n            linear_combination -hh\n          · calc\n              f (x ⁻¹) = (f x) ⁻¹ * (f x * f (x ⁻¹)) := by\n                rw [← mul_assoc, inv_mul_cancel₀ hn, one_mul]\n              _ = (f x) ⁻¹ := by rw [hp, mul_one]",
+  "imports": [
+    "Mathlib.Algebra.Field.Basic",
+    "Mathlib.Tactic.LinearCombination"
+  ],
+  "status": "candidate",
+  "full_eligible": true,
+  "origin": "original",
+  "lean_project": "mathlib",
+  "family_id": "high-b06-field-embeddings",
+  "variant": 3,
+  "source": {
+    "title": "Original graduate-entrance proof exercise; pinned API references",
+    "url": "https://raw.githubusercontent.com/leanprover-community/mathlib4/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/Algebra/Field/Basic.lean",
+    "api_references": [
+      "https://raw.githubusercontent.com/leanprover-community/mathlib4/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/Algebra/Field/Basic.lean"
+    ],
+    "license": "Original exercise and reference wrapper: repository MIT; Mathlib: Apache-2.0.",
+    "attribution": "AI-authored original formulation and proof wrapper; no examination provenance claimed.",
+    "accessed_at": "2026-09-17"
+  },
+  "tags": [
+    "original-exam-style",
+    "abstract-algebra",
+    "family:high-b06-field-embeddings",
+    "split-group:high-b06-field-embeddings",
+    "variant:03",
+    "related-variants-not-independent",
+    "proof-regime:library-assisted",
+    "difficulty:graduate-entrance-provisional",
+    "calibration:non-empirical",
+    "lean:4.33.1",
+    "mathlib:0df444a360eaa60ab8c11dca51a86af692955474"
+  ],
+  "difficulty_review": {
+    "actor": "AI",
+    "empirical": false,
+    "tier": "high",
+    "reason": "Derives unity, injectivity, or preservation of inverses from raw additive and multiplicative laws, using field inverses and nontriviality."
+  },
+  "reference_validation": {
+    "status": "pending",
+    "live_compiled": false,
+    "responsible": "main",
+    "lean_version": "4.33.1",
+    "mathlib_commit": "0df444a360eaa60ab8c11dca51a86af692955474"
+  },
+  "readiness_notes": "Closed-Prop target with explicit type and instance binders; prose describes exactly that target. AI topic-level difficulty judgment only, not empirical calibration or examination authentication. Full eligibility is a requested curation flag, not a compile receipt. Main must live-compile this exact target and tactic proof and audit dependencies on the pinned environment before status=ready or model sampling. Family variants are related and must share a split; 90 records do not mean 90 independent families.",
+  "import_profile": "pinned-path-and-proof-v1"
+}

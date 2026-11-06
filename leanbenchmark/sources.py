@@ -8,10 +8,10 @@ from pypdf import PdfReader
 
 MAX_UPLOAD = 20 * 1024 * 1024
 MAX_TEXT = 300_000
-TEXT_SUFFIXES = {".txt", ".md", ".tex", ".json", ".csv"}
+TEXT_SUFFIXES = {".txt", ".md", ".tex", ".json", ".csv", ".toml", ".yaml", ".yml"}
 
 
-def extract_document(filename: str, content: bytes) -> str:
+def extract_document(filename: str, content: bytes, *, max_text: int | None = MAX_TEXT) -> str:
     if len(content) > MAX_UPLOAD:
         raise ValueError("Upload exceeds the 20 MiB limit")
     suffix = Path(filename).suffix.lower()
@@ -26,7 +26,7 @@ def extract_document(filename: str, content: bytes) -> str:
             text = page.extract_text() or ""
             chunks.append(text)
             size += len(text)
-            if size >= MAX_TEXT:
+            if max_text is not None and size >= max_text:
                 break
         text = "\n\n".join(chunks)
     elif suffix in TEXT_SUFFIXES:
@@ -42,12 +42,11 @@ def extract_document(filename: str, content: bytes) -> str:
                     continue
                 # Never extract paths onto the filesystem.
                 parts.append(f"DOCUMENT: {Path(entry.filename).name}\n"
-                             + extract_document(entry.filename, archive.read(entry)))
+                             + extract_document(entry.filename, archive.read(entry), max_text=max_text))
             text = "\n\n".join(parts)
     else:
         raise ValueError("Supported sources: PDF, TXT, Markdown, TeX, JSON, CSV, ZIP collection")
     text = text.strip()
     if not text:
         raise ValueError("No readable text found. Scanned PDFs need OCR before upload.")
-    return text[:MAX_TEXT]
-
+    return text if max_text is None else text[:max_text]

@@ -6,7 +6,9 @@
   "formal_statement": "forall u : Nat -> Real, CauchySeq u -> exists l : Real, Filter.Tendsto u Filter.atTop (nhds l)",
   "reference_proof": "by\n  intro u hu\n  exact cauchySeq_tendsto_of_complete hu",
   "imports": [
-    "Mathlib"
+    "Mathlib.Topology.MetricSpace.Cauchy",
+    "Mathlib.Data.Nat.Basic",
+    "Mathlib.Data.Real.Basic"
   ],
   "status": "candidate",
   "full_eligible": false,
@@ -24,5 +26,6 @@
   ],
   "readiness_notes": "A foundational analysis completeness theorem, not boundedness alone or a chosen convergent subsequence. Reference term is not claimed kernel-verified until a live receipt exists.",
   "origin": "seed",
-  "lean_project": "mathlib"
+  "lean_project": "mathlib",
+  "import_profile": "pinned-path-and-proof-v1"
 }

@@ -6,7 +6,7 @@
   "formal_statement": "forall (X Y : Type) [PseudoMetricSpace X] [PseudoMetricSpace Y] [CompactSpace X] (f : X -> Y), Continuous f -> UniformContinuous f",
   "reference_proof": "by\n  intro X Y instX instY instCompact f hf\n  exact hf.uniformContinuous",
   "imports": [
-    "Mathlib"
+    "Mathlib.Topology.UniformSpace.HeineCantor"
   ],
   "status": "candidate",
   "full_eligible": false,
@@ -24,5 +24,6 @@
   ],
   "readiness_notes": "Global compactness argument from mathematical analysis; the more general pseudometric formulation is explicit. Reference term is not claimed kernel-verified until a live receipt exists.",
   "origin": "seed",
-  "lean_project": "mathlib"
+  "lean_project": "mathlib",
+  "import_profile": "pinned-path-and-proof-v1"
 }

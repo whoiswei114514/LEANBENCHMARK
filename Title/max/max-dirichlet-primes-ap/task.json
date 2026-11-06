@@ -1,0 +1,87 @@
+{
+  "id": "max-dirichlet-primes-ap",
+  "catalogue_classification": "mathlib-landmark-not-a-modern-conjecture-completion",
+  "tier": "max",
+  "title": "Dirichlet's theorem on primes in arithmetic progressions",
+  "statement": "For every positive natural modulus q and every invertible residue a modulo q, infinitely many natural primes have residue a modulo q. This is the full infinitude theorem for all reduced residue classes, not just primes congruent to one or a single numerical progression.",
+  "formal_statement": "forall (q : Nat) (a : ZMod q), q ≠ 0 -> IsUnit a -> Set.Infinite {p : Nat | Nat.Prime p ∧ (p : ZMod q) = a}",
+  "reference_proof": "by\n  intro q a hq ha\n  letI : NeZero q := ⟨hq⟩\n  exact Nat.setOf_prime_and_eq_mod_infinite ha",
+  "imports": [
+    "Mathlib.NumberTheory.LSeries.PrimesInAP",
+    "Mathlib.Data.Nat.Basic",
+    "Mathlib.Data.Set.Basic"
+  ],
+  "status": "candidate",
+  "full_eligible": false,
+  "source": {
+    "title": "Mathlib: Dirichlet's Theorem on primes in arithmetic progression",
+    "url": "https://github.com/leanprover-community/mathlib4/blob/f897ebcf72cd16f89ab4577d0c826cd14afaafc7/Mathlib/NumberTheory/LSeries/PrimesInAP.lean",
+    "raw_url": "https://raw.githubusercontent.com/leanprover-community/mathlib4/f897ebcf72cd16f89ab4577d0c826cd14afaafc7/Mathlib/NumberTheory/LSeries/PrimesInAP.lean",
+    "declaration": "Nat.setOf_prime_and_eq_mod_infinite",
+    "revision": "f897ebcf72cd16f89ab4577d0c826cd14afaafc7",
+    "license": "Primary formalization: Apache-2.0, mathlib contributors. Original benchmark paraphrase and wrapper: repository MIT license. No paper or upstream proof body redistributed.",
+    "attribution": "Michael Stoll and mathlib contributors; classical theorem of Dirichlet. Benchmark summary and wrapper authored by AI at the human requester's direction.",
+    "accessed_at": "2026-09-14",
+    "verification_method": "Fetched the immutable GitHub raw source and inspected the complete declaration and proof."
+  },
+  "tags": [
+    "calibration:policy-selected",
+    "fixed-catalogue",
+    "landmark-theorem",
+    "lean:v4.24.0",
+    "number-theory",
+    "paper-bundle",
+    "proof-regime:library-assisted",
+    "reference-shortcut:disclosed",
+    "scope:complete",
+    "whole-folder-input"
+  ],
+  "mathematical_status": "proved",
+  "formalization_status": "complete-declaration-in-pinned-mathlib",
+  "baseline": {
+    "lean": "v4.24.0",
+    "mathlib_commit": "f897ebcf72cd16f89ab4577d0c826cd14afaafc7",
+    "required_imports": [
+      "Mathlib"
+    ],
+    "external_dependencies": [],
+    "execution": "not-run"
+  },
+  "difficulty_rationale": "The max assignment is a historical-landmark policy choice, not an empirical claim about Lean search difficulty. In this library-assisted regime the entire theorem is already imported and the reference explicitly retrieves it.",
+  "readiness_notes": "Source-audited, nonempty closed target and reference term. Candidate until the exact wrapper compiles and passes an axiom audit in the pinned runner, followed by independent semantic and human admission review. The positive-modulus and invertibility hypotheses are essential. full_eligible remains false; no live verification result is fabricated. Full MAX source bundle is declared and must be downloaded and hash-checked before semantic or human admission; paper completeness is separate from Lean proof readiness. Full MAX source bundle is declared and must be downloaded and hash-checked before semantic or human admission; paper completeness is separate from Lean proof readiness. Full MAX source bundle is declared and must be downloaded and hash-checked before semantic or human admission; paper completeness is separate from Lean proof readiness.",
+  "origin": "curated",
+  "lean_project": "mathlib",
+  "source_files": [
+    {
+      "path": "papers/mathlib-formalization.lean",
+      "url": "https://raw.githubusercontent.com/leanprover-community/mathlib4/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/NumberTheory/LSeries/PrimesInAP.lean",
+      "license": "Mathlib Apache-2.0; local reading copy is private input until rights are audited.",
+      "role": "Pinned Lean formalization source for the declared theorem",
+      "sha256": "0c976af9b5952a76c80c69a7b8281ff089e4f91d7da425205ba17f8b8643e734",
+      "bytes": 25537,
+      "retrieved_at": "2026-09-21T04:49:44.646708+00:00"
+    },
+    {
+      "path": "papers/dirichlet-translation.pdf",
+      "url": "https://sites.math.rutgers.edu/~sg1108/Dirichlet.pdf",
+      "license": "Public translation/reading copy; redistribution rights not inferred.",
+      "role": "Complete translated Dirichlet memoir",
+      "sha256": "11ad87a3f1dc617d1229d9727bdde5dfd29670b01dc1648c1f0432b9257edad2",
+      "bytes": 170246,
+      "retrieved_at": "2026-09-21T04:49:44.649619+00:00",
+      "pages": 22
+    },
+    {
+      "path": "papers/dirichlet-lecture-notes.pdf",
+      "url": "https://math.mit.edu/classes/18.785/2025/LectureNotes18.pdf",
+      "license": "Institutional lecture notes; redistribution rights not inferred.",
+      "role": "Complete modern proof exposition",
+      "sha256": "8e6d1de3b87d9111d0b84a416c7e6525f1a06563c5ae3e00ab52860232d4b1a0",
+      "bytes": 478507,
+      "retrieved_at": "2026-09-21T04:49:44.664973+00:00",
+      "pages": 13
+    }
+  ],
+  "source_set_scope": "Complete declared core set: pinned formalization source plus every paper, formal artifact and background document listed in source_files. Historical prerequisites outside this set are not silently claimed.",
+  "import_profile": "pinned-path-and-proof-v1"
+}

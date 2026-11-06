@@ -1,0 +1,161 @@
+{
+  "id": "bench-medium-f14-sum-of-geometric-series-v02",
+  "tier": "medium",
+  "title": "Adding the series -3r^n and s^n",
+  "statement": "For all real r,s with |r|<1 and |s|<1, prove that the infinite series with nth term (-3)*r^n+s^n, starting at n=0, has sum (-3)/(1-r)+1/(1-s).",
+  "formal_statement": "forall r s : Real, abs r < 1 -> abs s < 1 -> HasSum (fun n : Nat => (-3)*r^n+s^n) ((-3)/(1-r)+1/(1-s))",
+  "reference_proof": "by\n  intro r s hr hs\n  simpa [div_eq_mul_inv] using\n    ((hasSum_geometric_of_abs_lt_one hr).mul_left (-3 : Real)).add\n      (hasSum_geometric_of_abs_lt_one hs)",
+  "imports": [
+    "Mathlib.Analysis.SpecificLimits.Normed",
+    "Mathlib.Data.Nat.Basic",
+    "Mathlib.Data.Real.Basic"
+  ],
+  "status": "candidate",
+  "full_eligible": true,
+  "source": {
+    "title": "Original undergraduate LEANBENCHMARK exercise; pinned primary Mathlib APIs",
+    "url": "https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/Analysis/SpecificLimits/Normed.lean",
+    "license": "Original prose, proof wrapper, and generator: MIT. Mathlib: Apache-2.0.",
+    "original_license": "MIT",
+    "upstream_license": "Apache-2.0",
+    "attribution": "Original AI-authored exercise and reference wrapper for the user's benchmark. No external exam or textbook exercise is copied. API authors retain their upstream attribution; API reuse is not a claim of original mathematics.",
+    "kind": "original",
+    "api_reference_scope": "Explicit domain theorem applications and finite-sum proof infrastructure. Tactic internals, typeclass search, and the ambient simp database are not an exhaustively enumerated dependency graph.",
+    "api_references": [
+      {
+        "symbols": [
+          "hasSum_geometric_of_abs_lt_one"
+        ],
+        "path": "Mathlib/Analysis/SpecificLimits/Normed.lean",
+        "url": "https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/Analysis/SpecificLimits/Normed.lean#L375",
+        "raw_url": "https://raw.githubusercontent.com/leanprover-community/mathlib4/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/Analysis/SpecificLimits/Normed.lean",
+        "commit": "0df444a360eaa60ab8c11dca51a86af692955474",
+        "source_sha256": "113aaf52a8970f3d5731b3bef38b5eb29be69585d68fdd5fc22f4868fa9f35e6",
+        "source_line": 375,
+        "source_anchor": "theorem hasSum_geometric_of_abs_lt_one",
+        "anchor_kind": "declaration",
+        "primary_source_inspected": true,
+        "checked_at": "2026-09-17T02:02:21.520234+00:00",
+        "verification_scope": "Pinned primary-source anchor fetched and matched; signature/source inspected by AI. Not a Lean compilation or transitive axiom audit."
+      },
+      {
+        "symbols": [
+          "HasSum.mul_left"
+        ],
+        "path": "Mathlib/Topology/Algebra/InfiniteSum/Ring.lean",
+        "url": "https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/Topology/Algebra/InfiniteSum/Ring.lean#L39",
+        "raw_url": "https://raw.githubusercontent.com/leanprover-community/mathlib4/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/Topology/Algebra/InfiniteSum/Ring.lean",
+        "commit": "0df444a360eaa60ab8c11dca51a86af692955474",
+        "source_sha256": "3bdb814ce6121ad34c4a8cb0ced54fe8b3ba0106be30e346c9ed3fe2e490ec6b",
+        "source_line": 39,
+        "source_anchor": "theorem HasSum.mul_left ",
+        "anchor_kind": "declaration",
+        "primary_source_inspected": true,
+        "checked_at": "2026-09-17T02:02:21.520234+00:00",
+        "verification_scope": "Pinned primary-source anchor fetched and matched; signature/source inspected by AI. Not a Lean compilation or transitive axiom audit."
+      },
+      {
+        "symbols": [
+          "HasSum.add"
+        ],
+        "path": "Mathlib/Topology/Algebra/InfiniteSum/Basic.lean",
+        "url": "https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/Topology/Algebra/InfiniteSum/Basic.lean#L323",
+        "raw_url": "https://raw.githubusercontent.com/leanprover-community/mathlib4/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/Topology/Algebra/InfiniteSum/Basic.lean",
+        "commit": "0df444a360eaa60ab8c11dca51a86af692955474",
+        "source_sha256": "5a98237ab97275683e0c0f2489fbc7b3597879ab983883eb1e49a5fb272b0631",
+        "source_line": 323,
+        "source_anchor": "theorem HasProd.mul ",
+        "anchor_kind": "to_additive-generated from HasProd.mul",
+        "primary_source_inspected": true,
+        "checked_at": "2026-09-17T02:02:21.520234+00:00",
+        "verification_scope": "Pinned primary-source anchor fetched and matched; signature/source inspected by AI. Not a Lean compilation or transitive axiom audit."
+      },
+      {
+        "symbols": [
+          "div_eq_mul_inv"
+        ],
+        "path": "Mathlib/Algebra/Group/Defs.lean",
+        "url": "https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/Algebra/Group/Defs.lean#L1110",
+        "raw_url": "https://raw.githubusercontent.com/leanprover-community/mathlib4/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/Algebra/Group/Defs.lean",
+        "commit": "0df444a360eaa60ab8c11dca51a86af692955474",
+        "source_sha256": "15119bf00cbb5e31beee450c4ee72967250387fd1532652041c971b304753def",
+        "source_line": 1110,
+        "source_anchor": "theorem div_eq_mul_inv ",
+        "anchor_kind": "declaration",
+        "primary_source_inspected": true,
+        "checked_at": "2026-09-17T02:02:21.520234+00:00",
+        "verification_scope": "Pinned primary-source anchor fetched and matched; signature/source inspected by AI. Not a Lean compilation or transitive axiom audit."
+      }
+    ],
+    "accessed_at": "2026-09-17",
+    "toolchain_reference": {
+      "url": "https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/lean-toolchain",
+      "observed_content": "leanprover/lean4:v4.33.1",
+      "source_sha256": "3aac669c7a910ec2389f4e4f921b605adf6ebf2d1e0c9b9cd0be4d33f3f5db71",
+      "checked_at": "2026-09-17T02:02:21.520234+00:00"
+    }
+  },
+  "tags": [
+    "original",
+    "nonmath-major-undergraduate",
+    "topic:series",
+    "family:medium-f14-sum-of-geometric-series",
+    "structural-family:geometric-series",
+    "variant:02",
+    "parameterized-or-related-original",
+    "not-independent-diversity",
+    "split:group-by-structural-family",
+    "proof-regime:library-assisted",
+    "calibration:ai-scope-review-not-empirical",
+    "verification:pending-main-runner",
+    "lean:v4.33.1",
+    "mathlib:0df444a360eaa60ab8c11dca51a86af692955474"
+  ],
+  "readiness_notes": "Combines two convergent infinite series and tracks both limits; the ratios are independent parameters. Library reuse: Retrieves geometric sums and the sum rule; conservatively grouped with scaled geometric series. MEDIUM is an AI review of mathematical scope for non-mathematics undergraduates, not empirical solver difficulty and not a claim about Lean proof length. full_eligible=true records this requested scope review only; status remains candidate. No Lean elaboration, kernel acceptance, or axiom audit is claimed. The main runner must check this exact statement and proof on the pinned toolchain. Related variants and conservative structural groups must remain in one split.",
+  "origin": "original",
+  "lean_project": "mathlib",
+  "family": "medium-f14-sum-of-geometric-series",
+  "structural_family": "geometric-series",
+  "variant": 2,
+  "parameters": {
+    "first_coefficient": -3
+  },
+  "difficulty_review": {
+    "reviewer": "AI (Codex)",
+    "review_type": "mathematical-scope-only",
+    "tier": "medium",
+    "audience": "undergraduate non-mathematics majors",
+    "decision": "eligible-subject-to-main-runner",
+    "rationale": "Combines two convergent infinite series and tracks both limits; the ratios are independent parameters.",
+    "empirically_calibrated": false,
+    "human_reviewed": false,
+    "lean_length_is_difficulty_proxy": false,
+    "library_reuse_disclosure": "Retrieves geometric sums and the sum rule; conservatively grouped with scaled geometric series.",
+    "reviewed_at": "2026-09-17T02:02:21.520234+00:00"
+  },
+  "proof_metadata": {
+    "regime": "library-assisted",
+    "direct_main_result_retrieval": true,
+    "retrieval_disclosure": "Retrieves geometric sums and the sum rule; conservatively grouped with scaled geometric series.",
+    "automation": "Ordinary kernel-producing Mathlib tactics only; the runner still must elaborate the term and inspect its actual axiom dependencies."
+  },
+  "verification": {
+    "status": "pending",
+    "lean_version": "4.33.1",
+    "mathlib_commit": "0df444a360eaa60ab8c11dca51a86af692955474",
+    "elaborated": false,
+    "kernel_checked": false,
+    "axiom_audit": "pending-main-runner",
+    "responsibility": "main benchmark runner"
+  },
+  "diversity": {
+    "family_variant_count": 3,
+    "corpus_records": 90,
+    "named_task_families": 30,
+    "conservative_structural_groups": 25,
+    "independent_task_count_claimed": false,
+    "split_group": "medium-structure-geometric-series",
+    "warning": "Parameter substitutions are related tasks, not independent discoveries. Some named families are additionally merged into broader structural groups."
+  },
+  "import_profile": "pinned-path-and-proof-v1"
+}

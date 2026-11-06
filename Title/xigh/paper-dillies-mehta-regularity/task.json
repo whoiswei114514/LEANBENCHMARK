@@ -1,0 +1,100 @@
+{
+  "id": "paper-dillies-mehta-regularity",
+  "tier": "xhigh",
+  "title": "Equitable Szemeredi regularity with a graph-independent bound",
+  "statement": "For every positive epsilon and minimum number l of parts, find M independently of the graph. Every finite simple graph with at least l vertices has an epsilon-uniform equipartition with between l and M parts. Equitability is required, not discarded.",
+  "formal_statement": "forall e : Real, 0 < e -> forall l : Nat, exists M : Nat,\n  forall (V : Type) [Fintype V] [DecidableEq V] (G : SimpleGraph V) [DecidableRel G.Adj],\n  l <= Fintype.card V ->\n  exists P : Finpartition (Finset.univ : Finset V),\n    P.IsEquipartition ∧ l <= P.parts.card ∧ P.parts.card <= M ∧ P.IsUniform G e",
+  "reference_proof": "by\n  intro e he l\n  refine ⟨SzemerediRegularity.bound e l, ?_⟩\n  intro V instFin instDec G instAdj hl\n  exact szemeredi_regularity G he hl",
+  "imports": [
+    "Mathlib.Combinatorics.SimpleGraph.Regularity.Lemma",
+    "Mathlib.Data.Nat.Basic",
+    "Mathlib.Data.Real.Basic",
+    "Mathlib.Algebra.BigOperators.Group.Finset.Basic"
+  ],
+  "status": "candidate",
+  "full_eligible": true,
+  "source": {
+    "title": "Formalising Szemeredi's Regularity Lemma in Lean",
+    "url": "https://drops.dagstuhl.de/storage/00lipics/lipics-vol237-itp2022/LIPIcs.ITP.2022.9/LIPIcs.ITP.2022.9.pdf",
+    "primary_paper_urls": [
+      "https://drops.dagstuhl.de/storage/00lipics/lipics-vol237-itp2022/LIPIcs.ITP.2022.9/LIPIcs.ITP.2022.9.pdf"
+    ],
+    "authors": [
+      "Yael Dillies",
+      "Bhavik Mehta"
+    ],
+    "published": "2022",
+    "publication": "ITP 2022, LIPIcs 237, 9:1-9:19; DOI 10.4230/LIPIcs.ITP.2022.9",
+    "locator": "Theorem 1, p. 9:3; effective formal statement, Section 3.5, p. 9:10",
+    "claim_scope": "Complete stated claim, with all quantifiers and hypotheses retained.",
+    "license": "Original task summary/wrapper: repository MIT. Mathlib: Apache-2.0. Paper rights are separate; see each source_files entry.",
+    "attribution": "Research authors listed per source; mathlib contributors; original benchmark paraphrase and wrapper by AI curator.",
+    "accessed_at": "2026-09-17",
+    "paper_family": "dillies-mehta2022",
+    "references": [
+      {
+        "title": "Pinned mathlib declaration source",
+        "url": "https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/Combinatorics/SimpleGraph/Regularity/Lemma.lean"
+      }
+    ],
+    "raw_url": "https://raw.githubusercontent.com/leanprover-community/mathlib4/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/Combinatorics/SimpleGraph/Regularity/Lemma.lean",
+    "declarations": [
+      "szemeredi_regularity"
+    ],
+    "verification_method": "Primary paper claim inspected; pinned declaration signature inspected. This is not a kernel-verification receipt."
+  },
+  "source_files": [
+    {
+      "path": "papers/a.pdf",
+      "url": "https://drops.dagstuhl.de/storage/00lipics/lipics-vol237-itp2022/LIPIcs.ITP.2022.9/LIPIcs.ITP.2022.9.pdf",
+      "sha256": "9907f0304a3c19a019fb199c189c196d28567fd0b19a79a2d698c27616295e72",
+      "license": "CC-BY-4.0, as stated on PDF page 1. Attribution: Yael Dillies and Bhavik Mehta.",
+      "paper_id": "dillies-mehta2022",
+      "title": "Formalising Szemeredi's Regularity Lemma in Lean",
+      "authors": [
+        "Yael Dillies",
+        "Bhavik Mehta"
+      ],
+      "published": "2022",
+      "publication": "ITP 2022, LIPIcs 237, 9:1-9:19; DOI 10.4230/LIPIcs.ITP.2022.9",
+      "bytes": 771321,
+      "pages": 19,
+      "accessed_at": "2026-09-17",
+      "extraction_notes": "PDF text; inspect formulas against the page image when necessary",
+      "redistribution": "CC-BY-4.0"
+    }
+  ],
+  "difficulty_review": {
+    "actor": "AI curator",
+    "empirical": false,
+    "tier": "xhigh",
+    "verdict": "provisional-paper-scope-admission",
+    "rationale": "Full equitable regularity theorem with graph-independent quantifier order and both part bounds.",
+    "calibration": "Not measured. Research provenance is not evidence of solver difficulty.",
+    "proof_regime": "library-assisted",
+    "whole_theorem_retrieval_allowed": true,
+    "reference_shortcut_disclosed": true,
+    "paper_family": "dillies-mehta2022",
+    "reviewed_at": "2026-09-17"
+  },
+  "tags": [
+    "paper-backed",
+    "research-paper",
+    "calibration:provisional",
+    "proof-regime:library-assisted",
+    "reference-shortcut:disclosed",
+    "paperfamily:dillies-mehta2022"
+  ],
+  "baseline": {
+    "lean": "v4.33.1",
+    "mathlib_commit": "0df444a360eaa60ab8c11dca51a86af692955474",
+    "external_dependencies": [],
+    "execution": "not-run",
+    "axiom_audit": "not-run"
+  },
+  "formalization_status": "closed-target-and-reference-await-pinned-compilation",
+  "readiness_notes": "Full-eligible means nominated for the full-run quota, not ready/passed. Requires pinned kernel elaboration, allowlisted-axiom audit and independent admission review. Read every source file in this folder; do not silently truncate or accept an image-only PDF as empty text.",
+  "origin": "curated",
+  "lean_project": "mathlib",
+  "import_profile": "pinned-path-and-proof-v1"
+}

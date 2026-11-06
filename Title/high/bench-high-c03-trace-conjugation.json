@@ -1,0 +1,56 @@
+{
+  "id": "bench-high-c03-trace-conjugation",
+  "tier": "high",
+  "title": "A two-sided-coordinate trace invariant",
+  "statement": "For finite square real matrices A,P,Q with Q*P=I, prove trace(P*A*Q)=trace(A).",
+  "formal_statement": "forall (n : Type) [Fintype n] [DecidableEq n] (A P Q : Matrix n n Real),\n          Q*P = 1 -> Matrix.trace (P*A*Q) = Matrix.trace A",
+  "reference_proof": "by\n          intro n ifin idec A P Q h\n          have hc := Matrix.trace_mul_cycle P A Q\n          calc\n            Matrix.trace (P*A*Q) = Matrix.trace (Q*P*A) := hc\n            _ = Matrix.trace A := by rw [h, one_mul]",
+  "imports": [
+    "Mathlib.LinearAlgebra.Matrix.Trace",
+    "Mathlib.Data.Real.Basic"
+  ],
+  "status": "candidate",
+  "full_eligible": true,
+  "origin": "original",
+  "lean_project": "mathlib",
+  "family_id": "high-c03-trace",
+  "variant": 3,
+  "source": {
+    "title": "Original graduate-entrance proof exercise; pinned API references",
+    "url": "https://raw.githubusercontent.com/leanprover-community/mathlib4/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/LinearAlgebra/Matrix/Trace.lean",
+    "api_references": [
+      "https://raw.githubusercontent.com/leanprover-community/mathlib4/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/LinearAlgebra/Matrix/Trace.lean"
+    ],
+    "license": "Original exercise and reference wrapper: repository MIT; Mathlib: Apache-2.0.",
+    "attribution": "AI-authored original formulation and proof wrapper; no examination provenance claimed.",
+    "accessed_at": "2026-09-17"
+  },
+  "tags": [
+    "original-exam-style",
+    "linear-algebra",
+    "family:high-c03-trace",
+    "split-group:high-c03-trace",
+    "variant:03",
+    "related-variants-not-independent",
+    "proof-regime:library-assisted",
+    "difficulty:graduate-entrance-provisional",
+    "calibration:non-empirical",
+    "lean:4.33.1",
+    "mathlib:0df444a360eaa60ab8c11dca51a86af692955474"
+  ],
+  "difficulty_review": {
+    "actor": "AI",
+    "empirical": false,
+    "tier": "high",
+    "reason": "Uses trace cyclicity to prove invariance and rule out a scalar commutator in positive dimension; quantified matrix results, not numerical traces."
+  },
+  "reference_validation": {
+    "status": "pending",
+    "live_compiled": false,
+    "responsible": "main",
+    "lean_version": "4.33.1",
+    "mathlib_commit": "0df444a360eaa60ab8c11dca51a86af692955474"
+  },
+  "readiness_notes": "Closed-Prop target with explicit type and instance binders; prose describes exactly that target. AI topic-level difficulty judgment only, not empirical calibration or examination authentication. Full eligibility is a requested curation flag, not a compile receipt. Main must live-compile this exact target and tactic proof and audit dependencies on the pinned environment before status=ready or model sampling. Family variants are related and must share a split; 90 records do not mean 90 independent families.",
+  "import_profile": "pinned-path-and-proof-v1"
+}

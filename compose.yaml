@@ -6,15 +6,21 @@ services:
       context: .
       dockerfile: Dockerfile
     ports:
-      - "127.0.0.1:${PORT:-8765}:8080"
+      - "127.0.0.1:${PORT:-18765}:18765"
     environment:
       DATA_DIR: /data
-      LEAN_RUNNER_URL: http://runner:8081
+      LEAN_RUNNER_URL: http://runner:18081
       RUNNER_TOKEN: ${RUNNER_TOKEN:?Run the setup script to create .env}
       ADMIN_TOKEN: ${ADMIN_TOKEN:-}
       ALLOWED_HOSTS: ${ALLOWED_HOSTS:-localhost,127.0.0.1,web}
     volumes:
       - benchmark-data:/data
+      - ./Title:/app/Title:ro
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:18765/health')"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
     depends_on:
       - runner
     restart: unless-stopped

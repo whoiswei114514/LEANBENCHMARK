@@ -1,0 +1,162 @@
+{
+  "id": "bench-medium-f08-integral-upper-bound-v02",
+  "tier": "medium",
+  "title": "Bounding an integral by 2 times interval length",
+  "statement": "For every real function f and real a,b with a<=b, assume f is continuous on the whole real line and f(x)<=2 for every x in [a,b]. Prove that its Lebesgue interval integral from a to b is at most (b-a)*2. No lower bound on f is assumed.",
+  "formal_statement": "forall (f : Real -> Real) (a b : Real), a <= b -> Continuous f -> (forall x : Real, x ∈ Set.Icc a b -> f x <= 2) -> (intervalIntegral (fun x : Real => f x) a b MeasureTheory.volume) <= (b-a)*2",
+  "reference_proof": "by\n  intro f a b hab hf hbound\n  have h := intervalIntegral.integral_mono_on (μ := MeasureTheory.volume) hab\n    (hf.intervalIntegrable a b)\n    ((continuous_const : Continuous (fun _ : Real => (2 : Real))).intervalIntegrable a b)\n    hbound\n  simpa using h",
+  "imports": [
+    "Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic",
+    "Mathlib.Data.Int.Basic",
+    "Mathlib.Data.Real.Basic",
+    "Mathlib.Data.Set.Basic"
+  ],
+  "status": "candidate",
+  "full_eligible": true,
+  "source": {
+    "title": "Original undergraduate LEANBENCHMARK exercise; pinned primary Mathlib APIs",
+    "url": "https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/MeasureTheory/Integral/IntervalIntegral/Basic.lean",
+    "license": "Original prose, proof wrapper, and generator: MIT. Mathlib: Apache-2.0.",
+    "original_license": "MIT",
+    "upstream_license": "Apache-2.0",
+    "attribution": "Original AI-authored exercise and reference wrapper for the user's benchmark. No external exam or textbook exercise is copied. API authors retain their upstream attribution; API reuse is not a claim of original mathematics.",
+    "kind": "original",
+    "api_reference_scope": "Explicit domain theorem applications and finite-sum proof infrastructure. Tactic internals, typeclass search, and the ambient simp database are not an exhaustively enumerated dependency graph.",
+    "api_references": [
+      {
+        "symbols": [
+          "intervalIntegral.integral_mono_on"
+        ],
+        "path": "Mathlib/MeasureTheory/Integral/IntervalIntegral/Basic.lean",
+        "url": "https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/MeasureTheory/Integral/IntervalIntegral/Basic.lean#L1432",
+        "raw_url": "https://raw.githubusercontent.com/leanprover-community/mathlib4/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/MeasureTheory/Integral/IntervalIntegral/Basic.lean",
+        "commit": "0df444a360eaa60ab8c11dca51a86af692955474",
+        "source_sha256": "93908eb0c771ba8edcb47537dfe1a40e98a1545be9d427c1eb9823d44decdcd5",
+        "source_line": 1432,
+        "source_anchor": "theorem integral_mono_on (",
+        "anchor_kind": "declaration",
+        "primary_source_inspected": true,
+        "checked_at": "2026-09-17T02:02:21.520234+00:00",
+        "verification_scope": "Pinned primary-source anchor fetched and matched; signature/source inspected by AI. Not a Lean compilation or transitive axiom audit."
+      },
+      {
+        "symbols": [
+          "Continuous.intervalIntegrable"
+        ],
+        "path": "Mathlib/MeasureTheory/Integral/IntervalIntegral/Basic.lean",
+        "url": "https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/MeasureTheory/Integral/IntervalIntegral/Basic.lean#L512",
+        "raw_url": "https://raw.githubusercontent.com/leanprover-community/mathlib4/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/MeasureTheory/Integral/IntervalIntegral/Basic.lean",
+        "commit": "0df444a360eaa60ab8c11dca51a86af692955474",
+        "source_sha256": "93908eb0c771ba8edcb47537dfe1a40e98a1545be9d427c1eb9823d44decdcd5",
+        "source_line": 512,
+        "source_anchor": "theorem Continuous.intervalIntegrable",
+        "anchor_kind": "declaration",
+        "primary_source_inspected": true,
+        "checked_at": "2026-09-17T02:02:21.520234+00:00",
+        "verification_scope": "Pinned primary-source anchor fetched and matched; signature/source inspected by AI. Not a Lean compilation or transitive axiom audit."
+      },
+      {
+        "symbols": [
+          "intervalIntegral.integral_const"
+        ],
+        "path": "Mathlib/MeasureTheory/Integral/IntervalIntegral/Basic.lean",
+        "url": "https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/MeasureTheory/Integral/IntervalIntegral/Basic.lean#L836",
+        "raw_url": "https://raw.githubusercontent.com/leanprover-community/mathlib4/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/MeasureTheory/Integral/IntervalIntegral/Basic.lean",
+        "commit": "0df444a360eaa60ab8c11dca51a86af692955474",
+        "source_sha256": "93908eb0c771ba8edcb47537dfe1a40e98a1545be9d427c1eb9823d44decdcd5",
+        "source_line": 836,
+        "source_anchor": "theorem integral_const [",
+        "anchor_kind": "declaration",
+        "primary_source_inspected": true,
+        "checked_at": "2026-09-17T02:02:21.520234+00:00",
+        "verification_scope": "Pinned primary-source anchor fetched and matched; signature/source inspected by AI. Not a Lean compilation or transitive axiom audit."
+      },
+      {
+        "symbols": [
+          "continuous_const"
+        ],
+        "path": "Mathlib/Topology/Continuous.lean",
+        "url": "https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/Topology/Continuous.lean#L161",
+        "raw_url": "https://raw.githubusercontent.com/leanprover-community/mathlib4/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/Topology/Continuous.lean",
+        "commit": "0df444a360eaa60ab8c11dca51a86af692955474",
+        "source_sha256": "acdd22d18aeba26bc6fba020d03f1c1377455cc24847dfc176cabbb1b81156a9",
+        "source_line": 161,
+        "source_anchor": "theorem continuous_const ",
+        "anchor_kind": "declaration",
+        "primary_source_inspected": true,
+        "checked_at": "2026-09-17T02:02:21.520234+00:00",
+        "verification_scope": "Pinned primary-source anchor fetched and matched; signature/source inspected by AI. Not a Lean compilation or transitive axiom audit."
+      }
+    ],
+    "accessed_at": "2026-09-17",
+    "toolchain_reference": {
+      "url": "https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/lean-toolchain",
+      "observed_content": "leanprover/lean4:v4.33.1",
+      "source_sha256": "3aac669c7a910ec2389f4e4f921b605adf6ebf2d1e0c9b9cd0be4d33f3f5db71",
+      "checked_at": "2026-09-17T02:02:21.520234+00:00"
+    }
+  },
+  "tags": [
+    "original",
+    "nonmath-major-undergraduate",
+    "topic:integration",
+    "family:medium-f08-integral-upper-bound",
+    "structural-family:integral-order-comparison",
+    "variant:02",
+    "parameterized-or-related-original",
+    "not-independent-diversity",
+    "split:group-by-structural-family",
+    "proof-regime:library-assisted",
+    "calibration:ai-scope-review-not-empirical",
+    "verification:pending-main-runner",
+    "lean:v4.33.1",
+    "mathlib:0df444a360eaa60ab8c11dca51a86af692955474"
+  ],
+  "readiness_notes": "Transfers a pointwise bound to an integral using interval order and continuity. Library reuse: Direct monotonicity and constant-integral retrieval, with all sign and domain hypotheses stated. MEDIUM is an AI review of mathematical scope for non-mathematics undergraduates, not empirical solver difficulty and not a claim about Lean proof length. full_eligible=true records this requested scope review only; status remains candidate. No Lean elaboration, kernel acceptance, or axiom audit is claimed. The main runner must check this exact statement and proof on the pinned toolchain. Related variants and conservative structural groups must remain in one split.",
+  "origin": "original",
+  "lean_project": "mathlib",
+  "family": "medium-f08-integral-upper-bound",
+  "structural_family": "integral-order-comparison",
+  "variant": 2,
+  "parameters": {
+    "upper_bound": 2
+  },
+  "difficulty_review": {
+    "reviewer": "AI (Codex)",
+    "review_type": "mathematical-scope-only",
+    "tier": "medium",
+    "audience": "undergraduate non-mathematics majors",
+    "decision": "eligible-subject-to-main-runner",
+    "rationale": "Transfers a pointwise bound to an integral using interval order and continuity.",
+    "empirically_calibrated": false,
+    "human_reviewed": false,
+    "lean_length_is_difficulty_proxy": false,
+    "library_reuse_disclosure": "Direct monotonicity and constant-integral retrieval, with all sign and domain hypotheses stated.",
+    "reviewed_at": "2026-09-17T02:02:21.520234+00:00"
+  },
+  "proof_metadata": {
+    "regime": "library-assisted",
+    "direct_main_result_retrieval": true,
+    "retrieval_disclosure": "Direct monotonicity and constant-integral retrieval, with all sign and domain hypotheses stated.",
+    "automation": "Ordinary kernel-producing Mathlib tactics only; the runner still must elaborate the term and inspect its actual axiom dependencies."
+  },
+  "verification": {
+    "status": "pending",
+    "lean_version": "4.33.1",
+    "mathlib_commit": "0df444a360eaa60ab8c11dca51a86af692955474",
+    "elaborated": false,
+    "kernel_checked": false,
+    "axiom_audit": "pending-main-runner",
+    "responsibility": "main benchmark runner"
+  },
+  "diversity": {
+    "family_variant_count": 3,
+    "corpus_records": 90,
+    "named_task_families": 30,
+    "conservative_structural_groups": 25,
+    "independent_task_count_claimed": false,
+    "split_group": "medium-structure-integral-order-comparison",
+    "warning": "Parameter substitutions are related tasks, not independent discoveries. Some named families are additionally merged into broader structural groups."
+  },
+  "import_profile": "pinned-path-and-proof-v1"
+}

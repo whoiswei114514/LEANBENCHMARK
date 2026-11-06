@@ -22,4 +22,7 @@ frontend/playwright-report/
 paper/*.aux
 paper/*.out
 paper/*.toc
-
+# Third-party reading copies stay local unless individually cleared for redistribution.
+Title/**/papers/
+Title/**/review/
+Title/**/bundle-receipt.json

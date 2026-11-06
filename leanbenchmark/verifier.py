@@ -5,8 +5,9 @@ import re
 
 import httpx
 
-POLICY_VERSION = "lean-term-v2"
+POLICY_VERSION = "lean-term-v3-imports"
 ALLOWED_AXIOMS = {"propext", "Classical.choice", "Quot.sound"}
+IMPORT_RE = re.compile(r"^[A-Za-z][A-Za-z0-9_.]*$")
 FORBIDDEN = re.compile(
     r"\b(sorry|admit|axiom|opaque|unsafe|partial|native_decide|run_tac|run_elab|"
     r"elab|macro|syntax|initialize|builtin_initialize|implemented_by|extern|"
@@ -63,13 +64,26 @@ def validate_fragment(text: str, *, proof: bool = False):
         raise ValueError("Return a tactic proof beginning with 'by'")
 
 
-def make_source(statement: str, proof: str) -> str:
+def validate_imports(imports: list[str] | tuple[str, ...] | None) -> list[str]:
+    values = ["Mathlib"] if imports is None else list(imports)
+    if not values or len(values) > 32 or len(set(values)) != len(values):
+        raise ValueError("Imports must contain 1-32 distinct pinned modules")
+    for module in values:
+        if not isinstance(module, str) or len(module) > 180 or not IMPORT_RE.fullmatch(module):
+            raise ValueError("Invalid pinned import name")
+        if module != "Mathlib" and not module.startswith(("Mathlib.", "Batteries.", "Std.", "Init.")):
+            raise ValueError("Only pinned Mathlib/Lean support imports are allowed")
+    return values
+
+
+def make_source(statement: str, proof: str, imports: list[str] | None = None) -> str:
     validate_fragment(statement)
     validate_fragment(proof, proof=True)
+    import_lines = "\n".join(f"import {module}" for module in validate_imports(imports))
     target = "\n".join("  " + line for line in statement.splitlines())
     body = "\n".join("  " + line for line in proof.splitlines())
     return (
-        "import Mathlib\n"
+        f"{import_lines}\n"
         "set_option autoImplicit false\n"
         "set_option maxHeartbeats 800000\n"
         "theorem benchmark_target :\n"
@@ -105,7 +119,7 @@ def parse_kernel(exit_code: int, output: str) -> dict:
 
 class Verifier:
     def __init__(self):
-        self.url = os.getenv("LEAN_RUNNER_URL", "http://127.0.0.1:8081").rstrip("/")
+        self.url = os.getenv("LEAN_RUNNER_URL", "http://127.0.0.1:18081").rstrip("/")
         self.token = os.getenv("RUNNER_TOKEN", "")
 
     async def health(self) -> dict:
@@ -118,15 +132,15 @@ class Verifier:
         except (httpx.HTTPError, ValueError):
             return {"available": False, "reason": "Lean runner unavailable"}
 
-    async def check(self, statement: str, proof: str) -> dict:
+    async def check(self, statement: str, proof: str, imports: list[str] | None = None) -> dict:
         try:
-            source = make_source(statement, proof)
+            source = make_source(statement, proof, imports)
         except ValueError as exc:
             return {"passed": False, "output": str(exc), "axioms": [], "policy": POLICY_VERSION}
         async with httpx.AsyncClient(timeout=150) as client:
             response = await client.post(
                 self.url + "/verify", headers={"X-Runner-Token": self.token},
-                json={"statement": statement, "proof": proof},
+                json={"statement": statement, "proof": proof, "imports": imports or ["Mathlib"]},
             )
             response.raise_for_status()
             result = response.json()

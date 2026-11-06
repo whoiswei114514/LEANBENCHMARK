@@ -1,0 +1,146 @@
+{
+  "id": "bench-medium-f12-squeezed-sequence-v01",
+  "tier": "medium",
+  "title": "A sequence squeezed below (1/2)^n",
+  "statement": "For every real sequence u with 0<=u(n)<=(1/2)^n for every natural n, prove that u tends to zero.",
+  "formal_statement": "forall u : Nat -> Real, (forall n : Nat, 0 <= u n) -> (forall n : Nat, u n <= ((1 : Real) / 2)^n) -> Filter.Tendsto u Filter.atTop (nhds (0 : Real))",
+  "reference_proof": "by\n  intro u hnonneg hbound\n  have hg : Filter.Tendsto (fun n : Nat => ((1 : Real) / 2)^n) Filter.atTop (nhds (0 : Real)) :=\n    tendsto_pow_atTop_nhds_zero_of_abs_lt_one (by norm_num)\n  exact tendsto_of_tendsto_of_tendsto_of_le_of_le tendsto_const_nhds hg hnonneg hbound",
+  "imports": [
+    "Mathlib.Topology.Order.Basic",
+    "Mathlib.Data.Nat.Basic",
+    "Mathlib.Data.Real.Basic",
+    "Mathlib.Tactic.NormNum"
+  ],
+  "status": "candidate",
+  "full_eligible": true,
+  "source": {
+    "title": "Original undergraduate LEANBENCHMARK exercise; pinned primary Mathlib APIs",
+    "url": "https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/Topology/Order/Basic.lean",
+    "license": "Original prose, proof wrapper, and generator: MIT. Mathlib: Apache-2.0.",
+    "original_license": "MIT",
+    "upstream_license": "Apache-2.0",
+    "attribution": "Original AI-authored exercise and reference wrapper for the user's benchmark. No external exam or textbook exercise is copied. API authors retain their upstream attribution; API reuse is not a claim of original mathematics.",
+    "kind": "original",
+    "api_reference_scope": "Explicit domain theorem applications and finite-sum proof infrastructure. Tactic internals, typeclass search, and the ambient simp database are not an exhaustively enumerated dependency graph.",
+    "api_references": [
+      {
+        "symbols": [
+          "tendsto_of_tendsto_of_tendsto_of_le_of_le"
+        ],
+        "path": "Mathlib/Topology/Order/Basic.lean",
+        "url": "https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/Topology/Order/Basic.lean#L236",
+        "raw_url": "https://raw.githubusercontent.com/leanprover-community/mathlib4/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/Topology/Order/Basic.lean",
+        "commit": "0df444a360eaa60ab8c11dca51a86af692955474",
+        "source_sha256": "3a847f1d21ae37df97ac9e7b1d9d6f36fa4db474e4d2dc5b692114882c4d3561",
+        "source_line": 236,
+        "source_anchor": "theorem tendsto_of_tendsto_of_tendsto_of_le_of_le ",
+        "anchor_kind": "declaration",
+        "primary_source_inspected": true,
+        "checked_at": "2026-09-17T02:02:21.520234+00:00",
+        "verification_scope": "Pinned primary-source anchor fetched and matched; signature/source inspected by AI. Not a Lean compilation or transitive axiom audit."
+      },
+      {
+        "symbols": [
+          "tendsto_pow_atTop_nhds_zero_of_abs_lt_one"
+        ],
+        "path": "Mathlib/Analysis/SpecificLimits/Normed.lean",
+        "url": "https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/Analysis/SpecificLimits/Normed.lean#L227",
+        "raw_url": "https://raw.githubusercontent.com/leanprover-community/mathlib4/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/Analysis/SpecificLimits/Normed.lean",
+        "commit": "0df444a360eaa60ab8c11dca51a86af692955474",
+        "source_sha256": "113aaf52a8970f3d5731b3bef38b5eb29be69585d68fdd5fc22f4868fa9f35e6",
+        "source_line": 227,
+        "source_anchor": "theorem tendsto_pow_atTop_nhds_zero_of_abs_lt_one",
+        "anchor_kind": "declaration",
+        "primary_source_inspected": true,
+        "checked_at": "2026-09-17T02:02:21.520234+00:00",
+        "verification_scope": "Pinned primary-source anchor fetched and matched; signature/source inspected by AI. Not a Lean compilation or transitive axiom audit."
+      },
+      {
+        "symbols": [
+          "tendsto_const_nhds"
+        ],
+        "path": "Mathlib/Topology/Neighborhoods.lean",
+        "url": "https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/Topology/Neighborhoods.lean#L191",
+        "raw_url": "https://raw.githubusercontent.com/leanprover-community/mathlib4/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/Topology/Neighborhoods.lean",
+        "commit": "0df444a360eaa60ab8c11dca51a86af692955474",
+        "source_sha256": "5acc297829b67f35cf8f9e14017da23e9dd864be8ac9d92af8198a69c1dff9e5",
+        "source_line": 191,
+        "source_anchor": "theorem tendsto_const_nhds ",
+        "anchor_kind": "declaration",
+        "primary_source_inspected": true,
+        "checked_at": "2026-09-17T02:02:21.520234+00:00",
+        "verification_scope": "Pinned primary-source anchor fetched and matched; signature/source inspected by AI. Not a Lean compilation or transitive axiom audit."
+      }
+    ],
+    "accessed_at": "2026-09-17",
+    "toolchain_reference": {
+      "url": "https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/lean-toolchain",
+      "observed_content": "leanprover/lean4:v4.33.1",
+      "source_sha256": "3aac669c7a910ec2389f4e4f921b605adf6ebf2d1e0c9b9cd0be4d33f3f5db71",
+      "checked_at": "2026-09-17T02:02:21.520234+00:00"
+    }
+  },
+  "tags": [
+    "original",
+    "nonmath-major-undergraduate",
+    "topic:limits",
+    "family:medium-f12-squeezed-sequence",
+    "structural-family:squeeze-theorem",
+    "variant:01",
+    "parameterized-or-related-original",
+    "not-independent-diversity",
+    "split:group-by-structural-family",
+    "proof-regime:library-assisted",
+    "calibration:ai-scope-review-not-empirical",
+    "verification:pending-main-runner",
+    "lean:v4.33.1",
+    "mathlib:0df444a360eaa60ab8c11dca51a86af692955474"
+  ],
+  "readiness_notes": "Uses the squeeze theorem to establish convergence of an otherwise unspecified sequence. Library reuse: Combines a geometric limit with the general squeeze API; this is not an explicit-sequence rewrite. MEDIUM is an AI review of mathematical scope for non-mathematics undergraduates, not empirical solver difficulty and not a claim about Lean proof length. full_eligible=true records this requested scope review only; status remains candidate. No Lean elaboration, kernel acceptance, or axiom audit is claimed. The main runner must check this exact statement and proof on the pinned toolchain. Related variants and conservative structural groups must remain in one split.",
+  "origin": "original",
+  "lean_project": "mathlib",
+  "family": "medium-f12-squeezed-sequence",
+  "structural_family": "squeeze-theorem",
+  "variant": 1,
+  "parameters": {
+    "geometric_denominator": 2
+  },
+  "difficulty_review": {
+    "reviewer": "AI (Codex)",
+    "review_type": "mathematical-scope-only",
+    "tier": "medium",
+    "audience": "undergraduate non-mathematics majors",
+    "decision": "eligible-subject-to-main-runner",
+    "rationale": "Uses the squeeze theorem to establish convergence of an otherwise unspecified sequence.",
+    "empirically_calibrated": false,
+    "human_reviewed": false,
+    "lean_length_is_difficulty_proxy": false,
+    "library_reuse_disclosure": "Combines a geometric limit with the general squeeze API; this is not an explicit-sequence rewrite.",
+    "reviewed_at": "2026-09-17T02:02:21.520234+00:00"
+  },
+  "proof_metadata": {
+    "regime": "library-assisted",
+    "direct_main_result_retrieval": true,
+    "retrieval_disclosure": "Combines a geometric limit with the general squeeze API; this is not an explicit-sequence rewrite.",
+    "automation": "Ordinary kernel-producing Mathlib tactics only; the runner still must elaborate the term and inspect its actual axiom dependencies."
+  },
+  "verification": {
+    "status": "pending",
+    "lean_version": "4.33.1",
+    "mathlib_commit": "0df444a360eaa60ab8c11dca51a86af692955474",
+    "elaborated": false,
+    "kernel_checked": false,
+    "axiom_audit": "pending-main-runner",
+    "responsibility": "main benchmark runner"
+  },
+  "diversity": {
+    "family_variant_count": 3,
+    "corpus_records": 90,
+    "named_task_families": 30,
+    "conservative_structural_groups": 25,
+    "independent_task_count_claimed": false,
+    "split_group": "medium-structure-squeeze-theorem",
+    "warning": "Parameter substitutions are related tasks, not independent discoveries. Some named families are additionally merged into broader structural groups."
+  },
+  "import_profile": "pinned-path-and-proof-v1"
+}

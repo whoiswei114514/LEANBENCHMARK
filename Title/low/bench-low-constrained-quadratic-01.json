@@ -1,0 +1,81 @@
+{
+  "id": "bench-low-constrained-quadratic-01",
+  "tier": "low",
+  "title": "Sharp quadratic minimum on a line (weight=2)",
+  "statement": "For all real x,y,s with x+y=s, prove 2*s^2 <= 3*(x^2+2*y^2). Prove equality holds if and only if x=2*y. No sign condition is imposed on x,y,s.",
+  "formal_statement": "forall x y s : Real, x + y = s ->\n  2*s^2 <= 3*(x^2+2*y^2) ∧\n  (2*s^2 = 3*(x^2+2*y^2) ↔ x = 2*y)",
+  "reference_proof": "by\n  intro x y s hs\n  subst s\n  constructor\n  · nlinarith only [sq_nonneg (x-2*y)]\n  · constructor\n    · intro he\n      have hz : (x-2*y)*(x-2*y) = 0 := by nlinarith only [he]\n      rcases mul_eq_zero.mp hz with h | h <;> linarith only [h]\n    · intro he\n      rw [he]\n      ring",
+  "imports": [
+    "Mathlib.Data.Real.Basic",
+    "Mathlib.Tactic.Ring",
+    "Mathlib.Tactic.Linarith"
+  ],
+  "status": "candidate",
+  "full_eligible": true,
+  "family": "low-constrained-quadratic",
+  "variant": 1,
+  "parameters": {
+    "weight": 2
+  },
+  "shared_proof_structure": {
+    "description": "Eliminate the linear constraint, expose (x-k*y)^2, and prove both equality directions.",
+    "variants_in_family": 5,
+    "method_group": "quadratic-sos-equality",
+    "independent_instances": false,
+    "split_group": "low-constrained-quadratic",
+    "split_policy": "Keep every variant of this family in the same split.",
+    "disclosure": "Deterministic parameter expansion of one mathematical family. Related families can also use the same algebraic or induction methods; neither distinct files nor distinct titles imply independent reasoning."
+  },
+  "difficulty_review": {
+    "actor": "AI curator",
+    "rationale": "Requires a sharp constrained bound and its necessary-and-sufficient equality condition. Accepted as a low-tier Gaokao-final-proof-style component by AI rubric judgment, not as an authenticated full exam question. No empirical solver difficulty measurement has been performed.",
+    "empirical": false,
+    "date": "2026-09-17"
+  },
+  "source": {
+    "kind": "original",
+    "title": "Original LEANBENCHMARK elementary proof task and reference term",
+    "license": "MIT",
+    "attribution": "AI curator: original task wording, formalization, reference term, and generator under the user's benchmark rubric. Standard mathematical identities are not claimed as novel discoveries. No exam text was copied.",
+    "created_at": "2026-09-17",
+    "upstream_notice": "Imported Mathlib is a separate Apache-2.0 dependency; MIT applies to the original benchmark contribution."
+  },
+  "tags": [
+    "inequality-equality",
+    "family:low-constrained-quadratic",
+    "variant:01",
+    "shared-proof-structure:low-constrained-quadratic",
+    "method-group:quadratic-sos-equality",
+    "parameterized-original",
+    "not-independent-diversity",
+    "gaokao-final-proof-style-component",
+    "difficulty:ai-rubric-only",
+    "proof-regime:library-assisted",
+    "live-compile:pending",
+    "lean:v4.33.1",
+    "mathlib:0df444a360eaa60ab8c11dca51a86af692955474"
+  ],
+  "readiness_notes": "The formal statement is intended as a closed Prop and is the exact prose target, including all boundary and equality claims. Candidate only: no live Lean elaboration or axiom audit is claimed. full_eligible records AI difficulty acceptance only and does not bypass status=ready. The main curator must compile the unchanged statement and reference proof on the pinned environment and retain a real receipt before readiness or Astra use.",
+  "verification": {
+    "state": "not_run",
+    "live_proof_pass": null,
+    "required_before_ready": [
+      "closed Prop elaboration with autoImplicit=false",
+      "exact reference_proof kernel compilation",
+      "allowlisted-axiom audit with live receipt"
+    ]
+  },
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.33.1",
+    "mathlib_revision": "0df444a360eaa60ab8c11dca51a86af692955474"
+  },
+  "reference_lemmas": [
+    "sq_nonneg",
+    "mul_eq_zero"
+  ],
+  "api_references": [],
+  "origin": "original",
+  "lean_project": "mathlib",
+  "generator": "Title/build_low.py",
+  "import_profile": "pinned-path-and-proof-v1"
+}

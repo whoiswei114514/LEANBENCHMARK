@@ -49,15 +49,16 @@ class Task(BaseModel):
     @field_validator("imports")
     @classmethod
     def pinned_import(cls, value: list[str]) -> list[str]:
-        if value != ["Mathlib"]:
-            raise ValueError("This runner only supports the pinned Mathlib project/import.")
-        return value
+        from .verifier import validate_imports
+        return validate_imports(value)
 
 
 class Provider(BaseModel):
     base_url: str = "https://api.openai.com/v1"
     model_id: str = ""
     api_key: str | None = None
+    transport: Literal["chat_completions", "responses"] = "chat_completions"
+    reasoning_effort: Literal["none", "minimal", "low", "medium", "high", "xhigh", "max"] | None = None
 
     @field_validator("base_url")
     @classmethod

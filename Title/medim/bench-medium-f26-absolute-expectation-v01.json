@@ -1,0 +1,161 @@
+{
+  "id": "bench-medium-f26-absolute-expectation-v01",
+  "tier": "medium",
+  "title": "Absolute mean bounded by mean absolute value on 3 outcomes",
+  "statement": "On the sample space {0,...,2}, let p be arbitrary real weights with p(i)>=0 for every outcome and sum_i p(i)=1. For every real random variable X, prove |sum_i p(i)X(i)|<=sum_i p(i)|X(i)|.",
+  "formal_statement": "forall (p X : Fin 3 -> Real), (forall i, 0 <= p i) -> (Finset.univ : Finset (Fin 3)).sum (fun i => p i) = 1 -> abs ((Finset.univ : Finset (Fin 3)).sum (fun i => p i * X i)) <= (Finset.univ : Finset (Fin 3)).sum (fun i => p i * abs (X i))",
+  "reference_proof": "by\n  intro p X hp htotal\n  calc\n    abs ((Finset.univ : Finset (Fin 3)).sum (fun i => p i * X i)) <= (Finset.univ : Finset (Fin 3)).sum (fun i => abs (p i * X i)) :=\n      Finset.abs_sum_le_sum_abs _ _\n    _ = (Finset.univ : Finset (Fin 3)).sum (fun i => p i * abs (X i)) := by\n      apply Finset.sum_congr rfl\n      intro i hi\n      rw [abs_mul, abs_of_nonneg (hp i)]",
+  "imports": [
+    "Mathlib.Algebra.Order.BigOperators.Group.Finset",
+    "Mathlib.Data.Real.Basic",
+    "Mathlib.Algebra.BigOperators.Group.Finset.Basic"
+  ],
+  "status": "candidate",
+  "full_eligible": true,
+  "source": {
+    "title": "Original undergraduate LEANBENCHMARK exercise; pinned primary Mathlib APIs",
+    "url": "https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/Algebra/Order/BigOperators/Group/Finset.lean",
+    "license": "Original prose, proof wrapper, and generator: MIT. Mathlib: Apache-2.0.",
+    "original_license": "MIT",
+    "upstream_license": "Apache-2.0",
+    "attribution": "Original AI-authored exercise and reference wrapper for the user's benchmark. No external exam or textbook exercise is copied. API authors retain their upstream attribution; API reuse is not a claim of original mathematics.",
+    "kind": "original",
+    "api_reference_scope": "Explicit domain theorem applications and finite-sum proof infrastructure. Tactic internals, typeclass search, and the ambient simp database are not an exhaustively enumerated dependency graph.",
+    "api_references": [
+      {
+        "symbols": [
+          "Finset.abs_sum_le_sum_abs"
+        ],
+        "path": "Mathlib/Algebra/Order/BigOperators/Group/Finset.lean",
+        "url": "https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/Algebra/Order/BigOperators/Group/Finset.lean#L315",
+        "raw_url": "https://raw.githubusercontent.com/leanprover-community/mathlib4/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/Algebra/Order/BigOperators/Group/Finset.lean",
+        "commit": "0df444a360eaa60ab8c11dca51a86af692955474",
+        "source_sha256": "6a8daafb9e3b8b6ac48a696661c99a2d10dce57f48907ae18280914bf0ac639f",
+        "source_line": 315,
+        "source_anchor": "theorem abs_sum_le_sum_abs ",
+        "anchor_kind": "declaration",
+        "primary_source_inspected": true,
+        "checked_at": "2026-09-17T02:02:21.520234+00:00",
+        "verification_scope": "Pinned primary-source anchor fetched and matched; signature/source inspected by AI. Not a Lean compilation or transitive axiom audit."
+      },
+      {
+        "symbols": [
+          "Finset.sum_congr"
+        ],
+        "path": "Mathlib/Algebra/BigOperators/Group/Finset/Basic.lean",
+        "url": "https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/Algebra/BigOperators/Group/Finset/Basic.lean#L104",
+        "raw_url": "https://raw.githubusercontent.com/leanprover-community/mathlib4/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/Algebra/BigOperators/Group/Finset/Basic.lean",
+        "commit": "0df444a360eaa60ab8c11dca51a86af692955474",
+        "source_sha256": "1305c143ee5528281992dc083faa3c881c2e7c0f3d09b127de4f58987182d1f2",
+        "source_line": 104,
+        "source_anchor": "theorem prod_congr ",
+        "anchor_kind": "to_additive-generated from Finset.prod_congr",
+        "primary_source_inspected": true,
+        "checked_at": "2026-09-17T02:02:21.520234+00:00",
+        "verification_scope": "Pinned primary-source anchor fetched and matched; signature/source inspected by AI. Not a Lean compilation or transitive axiom audit."
+      },
+      {
+        "symbols": [
+          "abs_mul"
+        ],
+        "path": "Mathlib/Algebra/Order/Ring/Abs.lean",
+        "url": "https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/Algebra/Order/Ring/Abs.lean#L49",
+        "raw_url": "https://raw.githubusercontent.com/leanprover-community/mathlib4/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/Algebra/Order/Ring/Abs.lean",
+        "commit": "0df444a360eaa60ab8c11dca51a86af692955474",
+        "source_sha256": "2d76883de1b832557bb342945af172261f17b536cce4194ae4fabf4234619d40",
+        "source_line": 49,
+        "source_anchor": "lemma abs_mul (",
+        "anchor_kind": "declaration",
+        "primary_source_inspected": true,
+        "checked_at": "2026-09-17T02:02:21.520234+00:00",
+        "verification_scope": "Pinned primary-source anchor fetched and matched; signature/source inspected by AI. Not a Lean compilation or transitive axiom audit."
+      },
+      {
+        "symbols": [
+          "abs_of_nonneg"
+        ],
+        "path": "Mathlib/Algebra/Order/Group/Abs.lean",
+        "url": "https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/Algebra/Order/Group/Abs.lean#L255",
+        "raw_url": "https://raw.githubusercontent.com/leanprover-community/mathlib4/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/Algebra/Order/Group/Abs.lean",
+        "commit": "0df444a360eaa60ab8c11dca51a86af692955474",
+        "source_sha256": "8202da6c6bf6f5e4f82af7f19398fb9f1e06adf241edc664ecc42806867778d3",
+        "source_line": 255,
+        "source_anchor": "(abs_of_nonneg ha).symm",
+        "anchor_kind": "explicit upstream application",
+        "primary_source_inspected": true,
+        "checked_at": "2026-09-17T02:02:21.520234+00:00",
+        "verification_scope": "Pinned primary-source anchor fetched and matched; signature/source inspected by AI. Not a Lean compilation or transitive axiom audit."
+      }
+    ],
+    "accessed_at": "2026-09-17",
+    "toolchain_reference": {
+      "url": "https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/lean-toolchain",
+      "observed_content": "leanprover/lean4:v4.33.1",
+      "source_sha256": "3aac669c7a910ec2389f4e4f921b605adf6ebf2d1e0c9b9cd0be4d33f3f5db71",
+      "checked_at": "2026-09-17T02:02:21.520234+00:00"
+    }
+  },
+  "tags": [
+    "original",
+    "nonmath-major-undergraduate",
+    "topic:probability",
+    "family:medium-f26-absolute-expectation",
+    "structural-family:expectation-triangle-inequality",
+    "variant:01",
+    "parameterized-or-related-original",
+    "not-independent-diversity",
+    "split:group-by-structural-family",
+    "proof-regime:library-assisted",
+    "calibration:ai-scope-review-not-empirical",
+    "verification:pending-main-runner",
+    "lean:v4.33.1",
+    "mathlib:0df444a360eaa60ab8c11dca51a86af692955474"
+  ],
+  "readiness_notes": "Relates the expectation of a signed random variable to its absolute first moment. Library reuse: Retrieves the finite triangle inequality, then uses nonnegative weights; not a measure-theory shortcut. MEDIUM is an AI review of mathematical scope for non-mathematics undergraduates, not empirical solver difficulty and not a claim about Lean proof length. full_eligible=true records this requested scope review only; status remains candidate. No Lean elaboration, kernel acceptance, or axiom audit is claimed. The main runner must check this exact statement and proof on the pinned toolchain. Related variants and conservative structural groups must remain in one split.",
+  "origin": "original",
+  "lean_project": "mathlib",
+  "family": "medium-f26-absolute-expectation",
+  "structural_family": "expectation-triangle-inequality",
+  "variant": 1,
+  "parameters": {
+    "outcomes": 3
+  },
+  "difficulty_review": {
+    "reviewer": "AI (Codex)",
+    "review_type": "mathematical-scope-only",
+    "tier": "medium",
+    "audience": "undergraduate non-mathematics majors",
+    "decision": "eligible-subject-to-main-runner",
+    "rationale": "Relates the expectation of a signed random variable to its absolute first moment.",
+    "empirically_calibrated": false,
+    "human_reviewed": false,
+    "lean_length_is_difficulty_proxy": false,
+    "library_reuse_disclosure": "Retrieves the finite triangle inequality, then uses nonnegative weights; not a measure-theory shortcut.",
+    "reviewed_at": "2026-09-17T02:02:21.520234+00:00"
+  },
+  "proof_metadata": {
+    "regime": "library-assisted",
+    "direct_main_result_retrieval": false,
+    "retrieval_disclosure": "Retrieves the finite triangle inequality, then uses nonnegative weights; not a measure-theory shortcut.",
+    "automation": "Ordinary kernel-producing Mathlib tactics only; the runner still must elaborate the term and inspect its actual axiom dependencies."
+  },
+  "verification": {
+    "status": "pending",
+    "lean_version": "4.33.1",
+    "mathlib_commit": "0df444a360eaa60ab8c11dca51a86af692955474",
+    "elaborated": false,
+    "kernel_checked": false,
+    "axiom_audit": "pending-main-runner",
+    "responsibility": "main benchmark runner"
+  },
+  "diversity": {
+    "family_variant_count": 3,
+    "corpus_records": 90,
+    "named_task_families": 30,
+    "conservative_structural_groups": 25,
+    "independent_task_count_claimed": false,
+    "split_group": "medium-structure-expectation-triangle-inequality",
+    "warning": "Parameter substitutions are related tasks, not independent discoveries. Some named families are additionally merged into broader structural groups."
+  },
+  "import_profile": "pinned-path-and-proof-v1"
+}

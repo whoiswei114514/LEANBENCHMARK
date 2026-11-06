@@ -1,0 +1,57 @@
+{
+  "id": "bench-high-b05-field-involutions-trace-norm",
+  "tier": "high",
+  "title": "Trace and norm are fixed by a field involution",
+  "statement": "Let K be a field and s:K->K a ring homomorphism with s(s(x))=x for every x. Prove that x+s(x) and x*s(x) are fixed by s.",
+  "formal_statement": "forall (K : Type) [Field K] (s : K →+* K),\n          (forall x, s (s x) = x) ->\n          forall x, s (x+s x) = x+s x ∧ s (x*s x) = x*s x",
+  "reference_proof": "by\n          intro K inst s hs x\n          have hi := hs x\n          constructor\n          · simp [hi, add_comm]\n          · simp [hi, mul_comm]",
+  "imports": [
+    "Mathlib.Algebra.Field.Basic",
+    "Mathlib.Algebra.Ring.Hom.Defs"
+  ],
+  "status": "candidate",
+  "full_eligible": true,
+  "origin": "original",
+  "lean_project": "mathlib",
+  "family_id": "high-b05-field-involutions",
+  "variant": 1,
+  "source": {
+    "title": "Original graduate-entrance proof exercise; pinned API references",
+    "url": "https://raw.githubusercontent.com/leanprover-community/mathlib4/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/Algebra/Field/Basic.lean",
+    "api_references": [
+      "https://raw.githubusercontent.com/leanprover-community/mathlib4/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/Algebra/Field/Basic.lean",
+      "https://raw.githubusercontent.com/leanprover-community/mathlib4/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/Algebra/Ring/Hom/Defs.lean"
+    ],
+    "license": "Original exercise and reference wrapper: repository MIT; Mathlib: Apache-2.0.",
+    "attribution": "AI-authored original formulation and proof wrapper; no examination provenance claimed.",
+    "accessed_at": "2026-09-17"
+  },
+  "tags": [
+    "original-exam-style",
+    "abstract-algebra",
+    "family:high-b05-field-involutions",
+    "split-group:high-b05-field-involutions",
+    "variant:01",
+    "related-variants-not-independent",
+    "proof-regime:library-assisted",
+    "difficulty:graduate-entrance-provisional",
+    "calibration:non-empirical",
+    "lean:4.33.1",
+    "mathlib:0df444a360eaa60ab8c11dca51a86af692955474"
+  ],
+  "difficulty_review": {
+    "actor": "AI",
+    "empirical": false,
+    "tier": "high",
+    "reason": "Studies an involutive field endomorphism through fixed elements, multiplicative norms and a characteristic-sensitive decomposition."
+  },
+  "reference_validation": {
+    "status": "pending",
+    "live_compiled": false,
+    "responsible": "main",
+    "lean_version": "4.33.1",
+    "mathlib_commit": "0df444a360eaa60ab8c11dca51a86af692955474"
+  },
+  "readiness_notes": "Closed-Prop target with explicit type and instance binders; prose describes exactly that target. AI topic-level difficulty judgment only, not empirical calibration or examination authentication. Full eligibility is a requested curation flag, not a compile receipt. Main must live-compile this exact target and tactic proof and audit dependencies on the pinned environment before status=ready or model sampling. Family variants are related and must share a split; 90 records do not mean 90 independent families.",
+  "import_profile": "pinned-path-and-proof-v1"
+}

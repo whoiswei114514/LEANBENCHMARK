@@ -4,9 +4,13 @@
   "title": "Constructive divisibility witness for powers of four",
   "statement": "For every natural n, construct an integer k such that 4^n=3k+1, establishing the power congruence by induction.",
   "formal_statement": "forall n : Nat, exists k : Int, (4 : Int)^n = 3*k+1",
-  "reference_proof": "by\n  intro n\n  induction n with\n  | zero => exact \u27e80, by norm_num\u27e9\n  | succ n ih =>\n    obtain \u27e8k, hk\u27e9 := ih\n    refine \u27e84*k+1, ?_\u27e9\n    rw [pow_succ, hk]\n    ring",
+  "reference_proof": "by\n  intro n\n  induction n with\n  | zero => exact ⟨0, by norm_num⟩\n  | succ n ih =>\n    obtain ⟨k, hk⟩ := ih\n    refine ⟨4*k+1, ?_⟩\n    rw [pow_succ, hk]\n    ring",
   "imports": [
-    "Mathlib"
+    "Mathlib.Algebra.GroupPower.Basic",
+    "Mathlib.Data.Nat.Basic",
+    "Mathlib.Data.Int.Basic",
+    "Mathlib.Tactic.Ring",
+    "Mathlib.Tactic.NormNum"
   ],
   "status": "candidate",
   "full_eligible": false,
@@ -24,5 +28,6 @@
   ],
   "readiness_notes": "A constructed induction witness, not a finite numerical congruence check. Reference term is not claimed kernel-verified until a live receipt exists.",
   "origin": "seed",
-  "lean_project": "mathlib"
+  "lean_project": "mathlib",
+  "import_profile": "pinned-path-and-proof-v1"
 }

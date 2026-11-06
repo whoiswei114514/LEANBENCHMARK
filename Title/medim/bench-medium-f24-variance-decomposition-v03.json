@@ -1,0 +1,211 @@
+{
+  "id": "bench-medium-f24-variance-decomposition-v03",
+  "tier": "medium",
+  "title": "Variance identity and second-moment bound on 8 outcomes",
+  "statement": "On the sample space {0,...,7}, let p be arbitrary real weights with p(i)>=0 for every outcome and sum_i p(i)=1. For every real random variable X and real m with sum_i p(i)X(i)=m, prove both sum_i p(i)(X(i)-m)^2=sum_i p(i)X(i)^2-m^2 and m^2<=sum_i p(i)X(i)^2.",
+  "formal_statement": "forall (p X : Fin 8 -> Real), (forall i, 0 <= p i) -> (Finset.univ : Finset (Fin 8)).sum (fun i => p i) = 1 -> forall m : Real, (Finset.univ : Finset (Fin 8)).sum (fun i => p i * X i) = m -> ((Finset.univ : Finset (Fin 8)).sum (fun i => p i * (X i - m)^2) = (Finset.univ : Finset (Fin 8)).sum (fun i => p i * (X i)^2) - m^2) ∧ (m^2 <= (Finset.univ : Finset (Fin 8)).sum (fun i => p i * (X i)^2))",
+  "reference_proof": "by\n  intro p X hp htotal m hmean\n  have he : (Finset.univ : Finset (Fin 8)).sum (fun i => p i * (X i - m)^2) = (Finset.univ : Finset (Fin 8)).sum (fun i => p i * (X i)^2) - m^2 := by\n    calc\n      (Finset.univ : Finset (Fin 8)).sum (fun i => p i * (X i - m)^2) =\n          (Finset.univ : Finset (Fin 8)).sum (fun i => p i * (X i)^2 - (2*m)*(p i*X i) + m^2*p i) := by\n        apply Finset.sum_congr rfl\n        intro i hi\n        ring\n      _ = (Finset.univ : Finset (Fin 8)).sum (fun i => p i * (X i)^2) - m^2 := by\n        rw [Finset.sum_add_distrib, Finset.sum_sub_distrib,\n          ← Finset.mul_sum, ← Finset.mul_sum, hmean, htotal]\n        ring\n  have hn : 0 <= (Finset.univ : Finset (Fin 8)).sum (fun i => p i * (X i - m)^2) :=\n    Finset.sum_nonneg (fun i hi => mul_nonneg (hp i) (sq_nonneg (X i-m)))\n  constructor\n  · exact he\n  · rw [he] at hn\n    linarith",
+  "imports": [
+    "Mathlib.Algebra.Order.BigOperators.Group.Finset",
+    "Mathlib.Data.Real.Basic",
+    "Mathlib.Algebra.BigOperators.Group.Finset.Basic",
+    "Mathlib.Tactic.Ring",
+    "Mathlib.Tactic.Linarith"
+  ],
+  "status": "candidate",
+  "full_eligible": true,
+  "source": {
+    "title": "Original undergraduate LEANBENCHMARK exercise; pinned primary Mathlib APIs",
+    "url": "https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/Algebra/Order/BigOperators/Group/Finset.lean",
+    "license": "Original prose, proof wrapper, and generator: MIT. Mathlib: Apache-2.0.",
+    "original_license": "MIT",
+    "upstream_license": "Apache-2.0",
+    "attribution": "Original AI-authored exercise and reference wrapper for the user's benchmark. No external exam or textbook exercise is copied. API authors retain their upstream attribution; API reuse is not a claim of original mathematics.",
+    "kind": "original",
+    "api_reference_scope": "Explicit domain theorem applications and finite-sum proof infrastructure. Tactic internals, typeclass search, and the ambient simp database are not an exhaustively enumerated dependency graph.",
+    "api_references": [
+      {
+        "symbols": [
+          "Finset.sum_nonneg"
+        ],
+        "path": "Mathlib/Algebra/Order/BigOperators/Group/Finset.lean",
+        "url": "https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/Algebra/Order/BigOperators/Group/Finset.lean#L147",
+        "raw_url": "https://raw.githubusercontent.com/leanprover-community/mathlib4/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/Algebra/Order/BigOperators/Group/Finset.lean",
+        "commit": "0df444a360eaa60ab8c11dca51a86af692955474",
+        "source_sha256": "6a8daafb9e3b8b6ac48a696661c99a2d10dce57f48907ae18280914bf0ac639f",
+        "source_line": 147,
+        "source_anchor": "@[to_additive sum_nonneg]",
+        "anchor_kind": "explicit to_additive alias",
+        "primary_source_inspected": true,
+        "checked_at": "2026-09-17T02:02:21.520234+00:00",
+        "verification_scope": "Pinned primary-source anchor fetched and matched; signature/source inspected by AI. Not a Lean compilation or transitive axiom audit."
+      },
+      {
+        "symbols": [
+          "Finset.mul_sum"
+        ],
+        "path": "Mathlib/Algebra/BigOperators/Ring/Finset.lean",
+        "url": "https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/Algebra/BigOperators/Ring/Finset.lean#L59",
+        "raw_url": "https://raw.githubusercontent.com/leanprover-community/mathlib4/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/Algebra/BigOperators/Ring/Finset.lean",
+        "commit": "0df444a360eaa60ab8c11dca51a86af692955474",
+        "source_sha256": "472cd5000412d8ec35c8b9ee919b2aeedbf0a830033a55009aad436595923809",
+        "source_line": 59,
+        "source_anchor": "lemma mul_sum ",
+        "anchor_kind": "declaration",
+        "primary_source_inspected": true,
+        "checked_at": "2026-09-17T02:02:21.520234+00:00",
+        "verification_scope": "Pinned primary-source anchor fetched and matched; signature/source inspected by AI. Not a Lean compilation or transitive axiom audit."
+      },
+      {
+        "symbols": [
+          "Finset.sum_sub_distrib"
+        ],
+        "path": "Mathlib/Algebra/BigOperators/Group/Finset/Defs.lean",
+        "url": "https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/Algebra/BigOperators/Group/Finset/Defs.lean#L679",
+        "raw_url": "https://raw.githubusercontent.com/leanprover-community/mathlib4/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/Algebra/BigOperators/Group/Finset/Defs.lean",
+        "commit": "0df444a360eaa60ab8c11dca51a86af692955474",
+        "source_sha256": "2f39541f66288cb9ae9f77d97fd3656825a1dd1a4b5ca6a156f938d8fa1678a8",
+        "source_line": 679,
+        "source_anchor": "theorem prod_div_distrib ",
+        "anchor_kind": "to_additive-generated from Finset.prod_div_distrib",
+        "primary_source_inspected": true,
+        "checked_at": "2026-09-17T02:02:21.520234+00:00",
+        "verification_scope": "Pinned primary-source anchor fetched and matched; signature/source inspected by AI. Not a Lean compilation or transitive axiom audit."
+      },
+      {
+        "symbols": [
+          "Finset.sum_add_distrib"
+        ],
+        "path": "Mathlib/Algebra/BigOperators/Group/Finset/Basic.lean",
+        "url": "https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/Algebra/BigOperators/Group/Finset/Basic.lean#L302",
+        "raw_url": "https://raw.githubusercontent.com/leanprover-community/mathlib4/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/Algebra/BigOperators/Group/Finset/Basic.lean",
+        "commit": "0df444a360eaa60ab8c11dca51a86af692955474",
+        "source_sha256": "1305c143ee5528281992dc083faa3c881c2e7c0f3d09b127de4f58987182d1f2",
+        "source_line": 302,
+        "source_anchor": "theorem prod_mul_distrib ",
+        "anchor_kind": "to_additive-generated from Finset.prod_mul_distrib",
+        "primary_source_inspected": true,
+        "checked_at": "2026-09-17T02:02:21.520234+00:00",
+        "verification_scope": "Pinned primary-source anchor fetched and matched; signature/source inspected by AI. Not a Lean compilation or transitive axiom audit."
+      },
+      {
+        "symbols": [
+          "Finset.sum_congr"
+        ],
+        "path": "Mathlib/Algebra/BigOperators/Group/Finset/Basic.lean",
+        "url": "https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/Algebra/BigOperators/Group/Finset/Basic.lean#L104",
+        "raw_url": "https://raw.githubusercontent.com/leanprover-community/mathlib4/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/Algebra/BigOperators/Group/Finset/Basic.lean",
+        "commit": "0df444a360eaa60ab8c11dca51a86af692955474",
+        "source_sha256": "1305c143ee5528281992dc083faa3c881c2e7c0f3d09b127de4f58987182d1f2",
+        "source_line": 104,
+        "source_anchor": "theorem prod_congr ",
+        "anchor_kind": "to_additive-generated from Finset.prod_congr",
+        "primary_source_inspected": true,
+        "checked_at": "2026-09-17T02:02:21.520234+00:00",
+        "verification_scope": "Pinned primary-source anchor fetched and matched; signature/source inspected by AI. Not a Lean compilation or transitive axiom audit."
+      },
+      {
+        "symbols": [
+          "sq_nonneg"
+        ],
+        "path": "Mathlib/Algebra/Order/Ring/Unbundled/Basic.lean",
+        "url": "https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/Algebra/Order/Ring/Unbundled/Basic.lean#L606",
+        "raw_url": "https://raw.githubusercontent.com/leanprover-community/mathlib4/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/Algebra/Order/Ring/Unbundled/Basic.lean",
+        "commit": "0df444a360eaa60ab8c11dca51a86af692955474",
+        "source_sha256": "85232d08ea50e7fb03dbcdb4738d9ed47ae3671c045fb9cd3bc377576cd4ea60",
+        "source_line": 606,
+        "source_anchor": "lemma sq_nonneg ",
+        "anchor_kind": "declaration",
+        "primary_source_inspected": true,
+        "checked_at": "2026-09-17T02:02:21.520234+00:00",
+        "verification_scope": "Pinned primary-source anchor fetched and matched; signature/source inspected by AI. Not a Lean compilation or transitive axiom audit."
+      },
+      {
+        "symbols": [
+          "mul_nonneg"
+        ],
+        "path": "Mathlib/Algebra/Order/GroupWithZero/Basic.lean",
+        "url": "https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/Algebra/Order/GroupWithZero/Basic.lean#L68",
+        "raw_url": "https://raw.githubusercontent.com/leanprover-community/mathlib4/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/Algebra/Order/GroupWithZero/Basic.lean",
+        "commit": "0df444a360eaa60ab8c11dca51a86af692955474",
+        "source_sha256": "5ae904bb6c2caab184fbeb514e648544f96ad657860f307d43bbc2217ce535cb",
+        "source_line": 68,
+        "source_anchor": "alias mul_nonneg := Left.mul_nonneg",
+        "anchor_kind": "alias",
+        "primary_source_inspected": true,
+        "checked_at": "2026-09-17T02:02:21.520234+00:00",
+        "verification_scope": "Pinned primary-source anchor fetched and matched; signature/source inspected by AI. Not a Lean compilation or transitive axiom audit."
+      }
+    ],
+    "accessed_at": "2026-09-17",
+    "toolchain_reference": {
+      "url": "https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/lean-toolchain",
+      "observed_content": "leanprover/lean4:v4.33.1",
+      "source_sha256": "3aac669c7a910ec2389f4e4f921b605adf6ebf2d1e0c9b9cd0be4d33f3f5db71",
+      "checked_at": "2026-09-17T02:02:21.520234+00:00"
+    }
+  },
+  "tags": [
+    "original",
+    "nonmath-major-undergraduate",
+    "topic:probability",
+    "family:medium-f24-variance-decomposition",
+    "structural-family:variance-and-second-moment",
+    "variant:03",
+    "parameterized-or-related-original",
+    "not-independent-diversity",
+    "split:group-by-structural-family",
+    "proof-regime:library-assisted",
+    "calibration:ai-scope-review-not-empirical",
+    "verification:pending-main-runner",
+    "lean:v4.33.1",
+    "mathlib:0df444a360eaa60ab8c11dca51a86af692955474"
+  ],
+  "readiness_notes": "Derives a variance decomposition using normalization and the mean, then proves the second-moment inequality. Library reuse: Finite-sum distribution and nonnegative-square reasoning, not a retrieved variance identity. MEDIUM is an AI review of mathematical scope for non-mathematics undergraduates, not empirical solver difficulty and not a claim about Lean proof length. full_eligible=true records this requested scope review only; status remains candidate. No Lean elaboration, kernel acceptance, or axiom audit is claimed. The main runner must check this exact statement and proof on the pinned toolchain. Related variants and conservative structural groups must remain in one split.",
+  "origin": "original",
+  "lean_project": "mathlib",
+  "family": "medium-f24-variance-decomposition",
+  "structural_family": "variance-and-second-moment",
+  "variant": 3,
+  "parameters": {
+    "outcomes": 8
+  },
+  "difficulty_review": {
+    "reviewer": "AI (Codex)",
+    "review_type": "mathematical-scope-only",
+    "tier": "medium",
+    "audience": "undergraduate non-mathematics majors",
+    "decision": "eligible-subject-to-main-runner",
+    "rationale": "Derives a variance decomposition using normalization and the mean, then proves the second-moment inequality.",
+    "empirically_calibrated": false,
+    "human_reviewed": false,
+    "lean_length_is_difficulty_proxy": false,
+    "library_reuse_disclosure": "Finite-sum distribution and nonnegative-square reasoning, not a retrieved variance identity.",
+    "reviewed_at": "2026-09-17T02:02:21.520234+00:00"
+  },
+  "proof_metadata": {
+    "regime": "library-assisted",
+    "direct_main_result_retrieval": false,
+    "retrieval_disclosure": "Finite-sum distribution and nonnegative-square reasoning, not a retrieved variance identity.",
+    "automation": "Ordinary kernel-producing Mathlib tactics only; the runner still must elaborate the term and inspect its actual axiom dependencies."
+  },
+  "verification": {
+    "status": "pending",
+    "lean_version": "4.33.1",
+    "mathlib_commit": "0df444a360eaa60ab8c11dca51a86af692955474",
+    "elaborated": false,
+    "kernel_checked": false,
+    "axiom_audit": "pending-main-runner",
+    "responsibility": "main benchmark runner"
+  },
+  "diversity": {
+    "family_variant_count": 3,
+    "corpus_records": 90,
+    "named_task_families": 30,
+    "conservative_structural_groups": 25,
+    "independent_task_count_claimed": false,
+    "split_group": "medium-structure-variance-and-second-moment",
+    "warning": "Parameter substitutions are related tasks, not independent discoveries. Some named families are additionally merged into broader structural groups."
+  },
+  "import_profile": "pinned-path-and-proof-v1"
+}

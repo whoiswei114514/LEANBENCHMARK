@@ -6,7 +6,7 @@
   "formal_statement": "forall A B : Matrix (Fin 3) (Fin 3) Real, Matrix.det (A * B) = Matrix.det A * Matrix.det B",
   "reference_proof": "by\n  intro A B\n  exact Matrix.det_mul A B",
   "imports": [
-    "Mathlib"
+    "Mathlib.Data.Real.Basic"
   ],
   "status": "candidate",
   "source": {
@@ -29,5 +29,6 @@
   ],
   "readiness_notes": "Formal statement is a closed Prop and is the immutable target; the prose is an original description of that target. Candidate until the exact reference term is compiled and its axioms are checked on Lean/mathlib v4.24.0. Tier is an aspirational topic bucket, NOT validated Gaokao, undergraduate, or postgraduate-exam difficulty. Some tasks are intentionally easy infrastructure smoke tests. Parameter variants within a family share proof structure and must remain in one split.",
   "origin": "seed",
-  "lean_project": "mathlib"
+  "lean_project": "mathlib",
+  "import_profile": "pinned-path-and-proof-v1"
 }

@@ -1,0 +1,59 @@
+{
+  "id": "bench-high-a10-compact-constraints-equalizer",
+  "tier": "high",
+  "title": "A compact equality-constrained feasible set",
+  "statement": "For a topological space X, compact s contained in X and continuous f,g:X->R, prove that the set of x in s satisfying f(x)=g(x) is compact.",
+  "formal_statement": "forall (X : Type) [TopologicalSpace X] (s : Set X)\n              (f g : X -> Real), IsCompact s -> Continuous f -> Continuous g ->\n              IsCompact (s ∩ {x | f x = g x})",
+  "reference_proof": "by\n              intro X inst s f g hs hf hg\n              have hc : IsClosed {x | f x = g x} := isClosed_eq hf hg\n              exact hs.inter_right hc",
+  "imports": [
+    "Mathlib.Topology.Order.OrderClosed",
+    "Mathlib.Topology.Compactness.Compact",
+    "Mathlib.Data.Real.Basic",
+    "Mathlib.Data.Set.Basic"
+  ],
+  "status": "candidate",
+  "full_eligible": true,
+  "origin": "original",
+  "lean_project": "mathlib",
+  "family_id": "high-a10-compact-constraints",
+  "variant": 1,
+  "source": {
+    "title": "Original graduate-entrance proof exercise; pinned API references",
+    "url": "https://raw.githubusercontent.com/leanprover-community/mathlib4/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/Topology/Order/OrderClosed.lean",
+    "api_references": [
+      "https://raw.githubusercontent.com/leanprover-community/mathlib4/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/Topology/Order/OrderClosed.lean",
+      "https://raw.githubusercontent.com/leanprover-community/mathlib4/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/Topology/Compactness/Compact.lean"
+    ],
+    "license": "Original exercise and reference wrapper: repository MIT; Mathlib: Apache-2.0.",
+    "attribution": "AI-authored original formulation and proof wrapper; no examination provenance claimed.",
+    "accessed_at": "2026-09-17"
+  },
+  "tags": [
+    "original-exam-style",
+    "analysis",
+    "family:high-a10-compact-constraints",
+    "split-group:high-a10-compact-constraints",
+    "variant:01",
+    "related-variants-not-independent",
+    "proof-regime:library-assisted",
+    "difficulty:graduate-entrance-provisional",
+    "calibration:non-empirical",
+    "lean:4.33.1",
+    "mathlib:0df444a360eaa60ab8c11dca51a86af692955474"
+  ],
+  "difficulty_review": {
+    "actor": "AI",
+    "empirical": false,
+    "tier": "high",
+    "reason": "Constructs closed nonlinear equality or inequality constraints and combines them with a compact feasible domain; distinct from just pointwise continuity."
+  },
+  "reference_validation": {
+    "status": "pending",
+    "live_compiled": false,
+    "responsible": "main",
+    "lean_version": "4.33.1",
+    "mathlib_commit": "0df444a360eaa60ab8c11dca51a86af692955474"
+  },
+  "readiness_notes": "Closed-Prop target with explicit type and instance binders; prose describes exactly that target. AI topic-level difficulty judgment only, not empirical calibration or examination authentication. Full eligibility is a requested curation flag, not a compile receipt. Main must live-compile this exact target and tactic proof and audit dependencies on the pinned environment before status=ready or model sampling. Family variants are related and must share a split; 90 records do not mean 90 independent families.",
+  "import_profile": "pinned-path-and-proof-v1"
+}

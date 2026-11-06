@@ -6,7 +6,8 @@
   "formal_statement": "forall n : Int, (10 * n + 11) % 10 = 1",
   "reference_proof": "by\n  intro n\n  omega",
   "imports": [
-    "Mathlib"
+    "Mathlib.Data.Nat.Basic",
+    "Mathlib.Data.Int.Basic"
   ],
   "status": "candidate",
   "source": {
@@ -29,5 +30,6 @@
   ],
   "readiness_notes": "Formal statement is a closed Prop and is the immutable target; the prose is an original description of that target. Candidate until the exact reference term is compiled and its axioms are checked on Lean/mathlib v4.24.0. Tier is an aspirational topic bucket, NOT validated Gaokao, undergraduate, or postgraduate-exam difficulty. Some tasks are intentionally easy infrastructure smoke tests. Parameter variants within a family share proof structure and must remain in one split.",
   "origin": "seed",
-  "lean_project": "mathlib"
+  "lean_project": "mathlib",
+  "import_profile": "pinned-path-and-proof-v1"
 }

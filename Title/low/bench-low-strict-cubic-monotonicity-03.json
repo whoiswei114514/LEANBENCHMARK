@@ -1,0 +1,81 @@
+{
+  "id": "bench-low-strict-cubic-monotonicity-03",
+  "tier": "low",
+  "title": "Strict global monotonicity of a cubic perturbation (linear_coefficient=4)",
+  "statement": "Prove that the real function f(x)=x^3+4*x is strictly increasing on the whole real line: for every real x<y, x^3+4*x < y^3+4*y.",
+  "formal_statement": "StrictMono (fun x : Real => x^3+4*x)",
+  "reference_proof": "by\n  intro x y hxy\n  have hq : 0 < x^2+x*y+y^2+4 := by\n    nlinarith only [sq_nonneg (x+y), sq_nonneg x, sq_nonneg y]\n  have hp := mul_pos (sub_pos.mpr hxy) hq\n  dsimp only\n  nlinarith only [hp]",
+  "imports": [
+    "Mathlib.Data.Real.Basic",
+    "Mathlib.Tactic.Linarith"
+  ],
+  "status": "candidate",
+  "full_eligible": true,
+  "family": "low-strict-cubic-monotonicity",
+  "variant": 3,
+  "parameters": {
+    "linear_coefficient": 4
+  },
+  "shared_proof_structure": {
+    "description": "Factor a two-point difference and prove its quadratic factor strictly positive via squares.",
+    "variants_in_family": 5,
+    "method_group": "positive-factor-monotonicity",
+    "independent_instances": false,
+    "split_group": "low-strict-cubic-monotonicity",
+    "split_policy": "Keep every variant of this family in the same split.",
+    "disclosure": "Deterministic parameter expansion of one mathematical family. Related families can also use the same algebraic or induction methods; neither distinct files nor distinct titles imply independent reasoning."
+  },
+  "difficulty_review": {
+    "actor": "AI curator",
+    "rationale": "A global strict comparison for all real pairs is required, not a derivative value at one point. Accepted as a low-tier Gaokao-final-proof-style component by AI rubric judgment, not as an authenticated full exam question. No empirical solver difficulty measurement has been performed.",
+    "empirical": false,
+    "date": "2026-09-17"
+  },
+  "source": {
+    "kind": "original",
+    "title": "Original LEANBENCHMARK elementary proof task and reference term",
+    "license": "MIT",
+    "attribution": "AI curator: original task wording, formalization, reference term, and generator under the user's benchmark rubric. Standard mathematical identities are not claimed as novel discoveries. No exam text was copied.",
+    "created_at": "2026-09-17",
+    "upstream_notice": "Imported Mathlib is a separate Apache-2.0 dependency; MIT applies to the original benchmark contribution."
+  },
+  "tags": [
+    "elementary-analytic",
+    "family:low-strict-cubic-monotonicity",
+    "variant:03",
+    "shared-proof-structure:low-strict-cubic-monotonicity",
+    "method-group:positive-factor-monotonicity",
+    "parameterized-original",
+    "not-independent-diversity",
+    "gaokao-final-proof-style-component",
+    "difficulty:ai-rubric-only",
+    "proof-regime:library-assisted",
+    "live-compile:pending",
+    "lean:v4.33.1",
+    "mathlib:0df444a360eaa60ab8c11dca51a86af692955474"
+  ],
+  "readiness_notes": "The formal statement is intended as a closed Prop and is the exact prose target, including all boundary and equality claims. Candidate only: no live Lean elaboration or axiom audit is claimed. full_eligible records AI difficulty acceptance only and does not bypass status=ready. The main curator must compile the unchanged statement and reference proof on the pinned environment and retain a real receipt before readiness or Astra use.",
+  "verification": {
+    "state": "not_run",
+    "live_proof_pass": null,
+    "required_before_ready": [
+      "closed Prop elaboration with autoImplicit=false",
+      "exact reference_proof kernel compilation",
+      "allowlisted-axiom audit with live receipt"
+    ]
+  },
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.33.1",
+    "mathlib_revision": "0df444a360eaa60ab8c11dca51a86af692955474"
+  },
+  "reference_lemmas": [
+    "sq_nonneg",
+    "mul_pos",
+    "sub_pos"
+  ],
+  "api_references": [],
+  "origin": "original",
+  "lean_project": "mathlib",
+  "generator": "Title/build_low.py",
+  "import_profile": "pinned-path-and-proof-v1"
+}

@@ -1,0 +1,56 @@
+{
+  "id": "bench-high-b08-quadratic-roots-coefficients",
+  "tier": "high",
+  "title": "Two distinct roots determine monic quadratic coefficients",
+  "statement": "In a field K, if distinct r,s are roots of x^2+b*x+c, prove b=-(r+s) and c=r*s.",
+  "formal_statement": "forall (K : Type) [Field K] (b c r s : K),\n          r ≠ s -> r^2+b*r+c = 0 -> s^2+b*s+c = 0 ->\n          b = -(r+s) ∧ c = r*s",
+  "reference_proof": "by\n          intro K inst b c r s hrs hr hs\n\n          have hp : (r-s)*(r+s+b) = 0 := by linear_combination hr - hs\n          have he : r+s+b = 0 :=\n            (mul_eq_zero.mp hp).resolve_left (sub_ne_zero.mpr hrs)\n          have hb : b = -(r+s) := by linear_combination he\n          have hc : c = r*s := by linear_combination hr - r*he\n\n          exact ⟨hb, hc⟩",
+  "imports": [
+    "Mathlib.Algebra.Field.Basic",
+    "Mathlib.Tactic.LinearCombination"
+  ],
+  "status": "candidate",
+  "full_eligible": true,
+  "origin": "original",
+  "lean_project": "mathlib",
+  "family_id": "high-b08-quadratic-roots",
+  "variant": 1,
+  "source": {
+    "title": "Original graduate-entrance proof exercise; pinned API references",
+    "url": "https://raw.githubusercontent.com/leanprover-community/mathlib4/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/Algebra/Field/Basic.lean",
+    "api_references": [
+      "https://raw.githubusercontent.com/leanprover-community/mathlib4/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/Algebra/Field/Basic.lean"
+    ],
+    "license": "Original exercise and reference wrapper: repository MIT; Mathlib: Apache-2.0.",
+    "attribution": "AI-authored original formulation and proof wrapper; no examination provenance claimed.",
+    "accessed_at": "2026-09-17"
+  },
+  "tags": [
+    "original-exam-style",
+    "abstract-algebra",
+    "family:high-b08-quadratic-roots",
+    "split-group:high-b08-quadratic-roots",
+    "variant:01",
+    "related-variants-not-independent",
+    "proof-regime:library-assisted",
+    "difficulty:graduate-entrance-provisional",
+    "calibration:non-empirical",
+    "lean:4.33.1",
+    "mathlib:0df444a360eaa60ab8c11dca51a86af692955474"
+  ],
+  "difficulty_review": {
+    "actor": "AI",
+    "empirical": false,
+    "tier": "high",
+    "reason": "Uses zero divisors, cancellation and polynomial elimination over an arbitrary field to prove root-count and coefficient-rigidity statements."
+  },
+  "reference_validation": {
+    "status": "pending",
+    "live_compiled": false,
+    "responsible": "main",
+    "lean_version": "4.33.1",
+    "mathlib_commit": "0df444a360eaa60ab8c11dca51a86af692955474"
+  },
+  "readiness_notes": "Closed-Prop target with explicit type and instance binders; prose describes exactly that target. AI topic-level difficulty judgment only, not empirical calibration or examination authentication. Full eligibility is a requested curation flag, not a compile receipt. Main must live-compile this exact target and tactic proof and audit dependencies on the pinned environment before status=ready or model sampling. Family variants are related and must share a split; 90 records do not mean 90 independent families.",
+  "import_profile": "pinned-path-and-proof-v1"
+}

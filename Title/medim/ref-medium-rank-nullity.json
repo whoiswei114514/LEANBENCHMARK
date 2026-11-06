@@ -3,10 +3,11 @@
   "tier": "medium",
   "title": "Rank-nullity for a linear map from R cubed",
   "statement": "For any real linear map from R^3 to R^2, prove dimension(image)+dimension(kernel)=3.",
-  "formal_statement": "forall f : (Fin 3 -> Real) \u2192\u2097[Real] (Fin 2 -> Real), Module.finrank Real f.range + Module.finrank Real f.ker = 3",
+  "formal_statement": "forall f : (Fin 3 -> Real) →ₗ[Real] (Fin 2 -> Real), Module.finrank Real f.range + Module.finrank Real f.ker = 3",
   "reference_proof": "by\n  intro f\n  simpa using f.finrank_range_add_finrank_ker",
   "imports": [
-    "Mathlib"
+    "Mathlib.LinearAlgebra.Dimension.RankNullity",
+    "Mathlib.Data.Real.Basic"
   ],
   "status": "candidate",
   "full_eligible": false,
@@ -24,5 +25,6 @@
   ],
   "readiness_notes": "A complete rank-nullity statement with explicit domain and codomain; library-assisted. Reference term is not claimed kernel-verified until a live receipt exists.",
   "origin": "seed",
-  "lean_project": "mathlib"
+  "lean_project": "mathlib",
+  "import_profile": "pinned-path-and-proof-v1"
 }

@@ -1,0 +1,57 @@
+{
+  "id": "bench-high-c02-similarity-shifted-determinants",
+  "tier": "high",
+  "title": "Intertwining preserves every shifted determinant",
+  "statement": "For finite square real matrices A,B,P with A*P=P*B and det(P) nonzero, prove for every real t that det(t*I-A)=det(t*I-B).",
+  "formal_statement": "forall (n : Type) [Fintype n] [DecidableEq n] (A B P : Matrix n n Real),\n          A*P = P*B -> Matrix.det P ≠ 0 ->\n          forall t : Real, Matrix.det (t • (1 : Matrix n n Real) - A) =\n            Matrix.det (t • (1 : Matrix n n Real) - B)",
+  "reference_proof": "by\n          intro n ifin idec A B P h hp t\n          have hs : (t • (1 : Matrix n n Real)-A)*P =\n              P*(t • (1 : Matrix n n Real)-B) := by\n            simp only [sub_mul, mul_sub, smul_mul_assoc, mul_smul_comm, one_mul, mul_one, h]\n          have hd := congrArg Matrix.det hs\n          simp only [Matrix.det_mul] at hd\n          have hz : (Matrix.det (t • (1 : Matrix n n Real)-A) -\n              Matrix.det (t • (1 : Matrix n n Real)-B)) * Matrix.det P = 0 := by\n            nlinarith\n          exact sub_eq_zero.mp ((mul_eq_zero.mp hz).resolve_right hp)",
+  "imports": [
+    "Mathlib.LinearAlgebra.Matrix.Determinant.Basic",
+    "Mathlib.Data.Real.Basic",
+    "Mathlib.Tactic.Linarith"
+  ],
+  "status": "candidate",
+  "full_eligible": true,
+  "origin": "original",
+  "lean_project": "mathlib",
+  "family_id": "high-c02-similarity",
+  "variant": 3,
+  "source": {
+    "title": "Original graduate-entrance proof exercise; pinned API references",
+    "url": "https://raw.githubusercontent.com/leanprover-community/mathlib4/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/LinearAlgebra/Matrix/Determinant/Basic.lean",
+    "api_references": [
+      "https://raw.githubusercontent.com/leanprover-community/mathlib4/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/LinearAlgebra/Matrix/Determinant/Basic.lean"
+    ],
+    "license": "Original exercise and reference wrapper: repository MIT; Mathlib: Apache-2.0.",
+    "attribution": "AI-authored original formulation and proof wrapper; no examination provenance claimed.",
+    "accessed_at": "2026-09-17"
+  },
+  "tags": [
+    "original-exam-style",
+    "linear-algebra",
+    "family:high-c02-similarity",
+    "split-group:high-c02-similarity",
+    "variant:03",
+    "related-variants-not-independent",
+    "proof-regime:library-assisted",
+    "difficulty:graduate-entrance-provisional",
+    "calibration:non-empirical",
+    "lean:4.33.1",
+    "mathlib:0df444a360eaa60ab8c11dca51a86af692955474"
+  ],
+  "difficulty_review": {
+    "actor": "AI",
+    "empirical": false,
+    "tier": "high",
+    "reason": "Uses nonsingular change-of-coordinates and determinant cancellation, including all scalar shifts rather than only a fixed matrix value."
+  },
+  "reference_validation": {
+    "status": "pending",
+    "live_compiled": false,
+    "responsible": "main",
+    "lean_version": "4.33.1",
+    "mathlib_commit": "0df444a360eaa60ab8c11dca51a86af692955474"
+  },
+  "readiness_notes": "Closed-Prop target with explicit type and instance binders; prose describes exactly that target. AI topic-level difficulty judgment only, not empirical calibration or examination authentication. Full eligibility is a requested curation flag, not a compile receipt. Main must live-compile this exact target and tactic proof and audit dependencies on the pinned environment before status=ready or model sampling. Family variants are related and must share a split; 90 records do not mean 90 independent families.",
+  "import_profile": "pinned-path-and-proof-v1"
+}

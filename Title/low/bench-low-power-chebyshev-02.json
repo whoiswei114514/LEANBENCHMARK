@@ -1,0 +1,83 @@
+{
+  "id": "bench-low-power-chebyshev-02",
+  "tier": "low",
+  "title": "Three-variable power correlation inequality (power=3)",
+  "statement": "For all nonnegative real x,y,z, prove (x+y+z)*(x^3+y^3+z^3) <= 3*(x^4+y^4+z^4).",
+  "formal_statement": "forall x y z : Real, 0 <= x -> 0 <= y -> 0 <= z ->\n  (x+y+z)*(x^3+y^3+z^3) <= 3*(x^4+y^4+z^4)",
+  "reference_proof": "by\n  intro x y z hx hy hz\n  have hp : forall (a b : Real), 0 <= a -> a <= b ->\n      forall m : Nat, a^m <= b^m := by\n    intro a b ha hab m\n    have hb : 0 <= b := le_trans ha hab\n    induction m with\n    | zero => simp\n    | succ m ih =>\n      rw [pow_succ, pow_succ]\n      exact mul_le_mul ih hab ha (pow_nonneg hb m)\n  have hd : forall a b : Real, 0 <= a -> 0 <= b ->\n      0 <= (a-b)*(a^3-b^3) := by\n    intro a b ha hb\n    rcases le_total a b with hab | hba\n    · exact mul_nonneg_of_nonpos_of_nonpos\n        (sub_nonpos.mpr hab) (sub_nonpos.mpr (hp a b ha hab 3))\n    · exact mul_nonneg\n        (sub_nonneg.mpr hba) (sub_nonneg.mpr (hp b a hb hba 3))\n  nlinarith only [hd x y hx hy, hd y z hy hz, hd z x hz hx]",
+  "imports": [
+    "Mathlib.Data.Nat.Basic",
+    "Mathlib.Data.Real.Basic",
+    "Mathlib.Tactic.Linarith"
+  ],
+  "status": "candidate",
+  "full_eligible": true,
+  "family": "low-power-chebyshev",
+  "variant": 2,
+  "parameters": {
+    "power": 3
+  },
+  "shared_proof_structure": {
+    "description": "Establish pairwise power monotonicity, then sum nonnegative difference products.",
+    "variants_in_family": 5,
+    "method_group": "power-order-and-pairwise-products",
+    "independent_instances": false,
+    "split_group": "low-power-chebyshev",
+    "split_policy": "Keep every variant of this family in the same split.",
+    "disclosure": "Deterministic parameter expansion of one mathematical family. Related families can also use the same algebraic or induction methods; neither distinct files nor distinct titles imply independent reasoning."
+  },
+  "difficulty_review": {
+    "actor": "AI curator",
+    "rationale": "Requires an auxiliary monotonicity argument and a symmetric power inequality, not one square. Accepted as a low-tier Gaokao-final-proof-style component by AI rubric judgment, not as an authenticated full exam question. No empirical solver difficulty measurement has been performed.",
+    "empirical": false,
+    "date": "2026-09-17"
+  },
+  "source": {
+    "kind": "original",
+    "title": "Original LEANBENCHMARK elementary proof task and reference term",
+    "license": "MIT",
+    "attribution": "AI curator: original task wording, formalization, reference term, and generator under the user's benchmark rubric. Standard mathematical identities are not claimed as novel discoveries. No exam text was copied.",
+    "created_at": "2026-09-17",
+    "upstream_notice": "Imported Mathlib is a separate Apache-2.0 dependency; MIT applies to the original benchmark contribution."
+  },
+  "tags": [
+    "symmetric-inequality",
+    "family:low-power-chebyshev",
+    "variant:02",
+    "shared-proof-structure:low-power-chebyshev",
+    "method-group:power-order-and-pairwise-products",
+    "parameterized-original",
+    "not-independent-diversity",
+    "gaokao-final-proof-style-component",
+    "difficulty:ai-rubric-only",
+    "proof-regime:library-assisted",
+    "live-compile:pending",
+    "lean:v4.33.1",
+    "mathlib:0df444a360eaa60ab8c11dca51a86af692955474"
+  ],
+  "readiness_notes": "The formal statement is intended as a closed Prop and is the exact prose target, including all boundary and equality claims. Candidate only: no live Lean elaboration or axiom audit is claimed. full_eligible records AI difficulty acceptance only and does not bypass status=ready. The main curator must compile the unchanged statement and reference proof on the pinned environment and retain a real receipt before readiness or Astra use.",
+  "verification": {
+    "state": "not_run",
+    "live_proof_pass": null,
+    "required_before_ready": [
+      "closed Prop elaboration with autoImplicit=false",
+      "exact reference_proof kernel compilation",
+      "allowlisted-axiom audit with live receipt"
+    ]
+  },
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.33.1",
+    "mathlib_revision": "0df444a360eaa60ab8c11dca51a86af692955474"
+  },
+  "reference_lemmas": [
+    "mul_le_mul",
+    "mul_nonneg",
+    "mul_nonneg_of_nonpos_of_nonpos",
+    "pow_succ"
+  ],
+  "api_references": [],
+  "origin": "original",
+  "lean_project": "mathlib",
+  "generator": "Title/build_low.py",
+  "import_profile": "pinned-path-and-proof-v1"
+}

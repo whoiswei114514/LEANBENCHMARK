@@ -1,0 +1,59 @@
+{
+  "id": "bench-high-a07-squeeze-nonnegative-square",
+  "tier": "high",
+  "title": "Vanishing domination forces squared convergence",
+  "statement": "Let real sequences u,e satisfy 0<=u(n)<=e(n) for every n and e->0. Prove both u->0 and u(n)^2->0.",
+  "formal_statement": "forall u e : Nat -> Real,\n          Filter.Tendsto e Filter.atTop (nhds 0) ->\n          (forall n, 0 <= u n ∧ u n <= e n) ->\n          Filter.Tendsto u Filter.atTop (nhds 0) ∧\n          Filter.Tendsto (fun n => (u n)^2) Filter.atTop (nhds 0)",
+  "reference_proof": "by\n          intro u e he h\n          have hu : Filter.Tendsto u Filter.atTop (nhds 0) :=\n            tendsto_of_tendsto_of_tendsto_of_le_of_le tendsto_const_nhds he\n              (fun n => (h n).1) (fun n => (h n).2)\n          exact ⟨hu, by simpa using hu.pow 2⟩",
+  "imports": [
+    "Mathlib.Topology.Order.Basic",
+    "Mathlib.Topology.Order.OrderClosed",
+    "Mathlib.Data.Nat.Basic",
+    "Mathlib.Data.Real.Basic"
+  ],
+  "status": "candidate",
+  "full_eligible": true,
+  "origin": "original",
+  "lean_project": "mathlib",
+  "family_id": "high-a07-squeeze",
+  "variant": 3,
+  "source": {
+    "title": "Original graduate-entrance proof exercise; pinned API references",
+    "url": "https://raw.githubusercontent.com/leanprover-community/mathlib4/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/Topology/Order/Basic.lean",
+    "api_references": [
+      "https://raw.githubusercontent.com/leanprover-community/mathlib4/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/Topology/Order/Basic.lean",
+      "https://raw.githubusercontent.com/leanprover-community/mathlib4/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/Topology/Order/OrderClosed.lean"
+    ],
+    "license": "Original exercise and reference wrapper: repository MIT; Mathlib: Apache-2.0.",
+    "attribution": "AI-authored original formulation and proof wrapper; no examination provenance claimed.",
+    "accessed_at": "2026-09-17"
+  },
+  "tags": [
+    "original-exam-style",
+    "analysis",
+    "family:high-a07-squeeze",
+    "split-group:high-a07-squeeze",
+    "variant:03",
+    "related-variants-not-independent",
+    "proof-regime:library-assisted",
+    "difficulty:graduate-entrance-provisional",
+    "calibration:non-empirical",
+    "lean:4.33.1",
+    "mathlib:0df444a360eaa60ab8c11dca51a86af692955474"
+  ],
+  "difficulty_review": {
+    "actor": "AI",
+    "empirical": false,
+    "tier": "high",
+    "reason": "Uses a genuine sequence convergence argument with quantified error controls, including perturbations and nonlinear consequences."
+  },
+  "reference_validation": {
+    "status": "pending",
+    "live_compiled": false,
+    "responsible": "main",
+    "lean_version": "4.33.1",
+    "mathlib_commit": "0df444a360eaa60ab8c11dca51a86af692955474"
+  },
+  "readiness_notes": "Closed-Prop target with explicit type and instance binders; prose describes exactly that target. AI topic-level difficulty judgment only, not empirical calibration or examination authentication. Full eligibility is a requested curation flag, not a compile receipt. Main must live-compile this exact target and tactic proof and audit dependencies on the pinned environment before status=ready or model sampling. Family variants are related and must share a split; 90 records do not mean 90 independent families.",
+  "import_profile": "pinned-path-and-proof-v1"
+}

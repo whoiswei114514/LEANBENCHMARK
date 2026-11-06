@@ -1,0 +1,58 @@
+{
+  "id": "bench-high-a01-extrema-strict-comparison",
+  "tier": "high",
+  "title": "Pointwise strict comparison has a uniform margin",
+  "statement": "Let f,g:X->R be continuous on a topological space and s a nonempty compact subset. If f(x)<g(x) for every x in s, prove there exists d>0 with f(x)+d<=g(x) for every x in s.",
+  "formal_statement": "forall (X : Type) [TopologicalSpace X] (s : Set X) (f g : X -> Real),\n          IsCompact s -> s.Nonempty -> Continuous f -> Continuous g ->\n          (forall x ∈ s, f x < g x) ->\n          exists d : Real, 0 < d ∧ forall x ∈ s, f x + d <= g x",
+  "reference_proof": "by\n          intro X inst s f g hs hn hf hg hp\n          have hc : Continuous (fun x => g x - f x) := hg.sub hf\n          obtain ⟨x, hx, hm⟩ := hs.exists_isMinOn hn hc.continuousOn\n          refine ⟨g x - f x, sub_pos.mpr (hp x hx), ?_⟩\n          intro y hy\n          have hb := hm hy\n          dsimp at hb\n          linarith",
+  "imports": [
+    "Mathlib.Topology.Order.Compact",
+    "Mathlib.Data.Real.Basic",
+    "Mathlib.Data.Set.Basic",
+    "Mathlib.Tactic.Linarith"
+  ],
+  "status": "candidate",
+  "full_eligible": true,
+  "origin": "original",
+  "lean_project": "mathlib",
+  "family_id": "high-a01-extrema",
+  "variant": 3,
+  "source": {
+    "title": "Original graduate-entrance proof exercise; pinned API references",
+    "url": "https://raw.githubusercontent.com/leanprover-community/mathlib4/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/Topology/Order/Compact.lean",
+    "api_references": [
+      "https://raw.githubusercontent.com/leanprover-community/mathlib4/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/Topology/Order/Compact.lean"
+    ],
+    "license": "Original exercise and reference wrapper: repository MIT; Mathlib: Apache-2.0.",
+    "attribution": "AI-authored original formulation and proof wrapper; no examination provenance claimed.",
+    "accessed_at": "2026-09-17"
+  },
+  "tags": [
+    "original-exam-style",
+    "analysis",
+    "family:high-a01-extrema",
+    "split-group:high-a01-extrema",
+    "variant:03",
+    "related-variants-not-independent",
+    "proof-regime:library-assisted",
+    "difficulty:graduate-entrance-provisional",
+    "calibration:non-empirical",
+    "lean:4.33.1",
+    "mathlib:0df444a360eaa60ab8c11dca51a86af692955474"
+  ],
+  "difficulty_review": {
+    "actor": "AI",
+    "empirical": false,
+    "tier": "high",
+    "reason": "Requires compactness, continuity of a derived function, attainment, and a global bound or strict uniform gap; graduate-entrance analysis scope."
+  },
+  "reference_validation": {
+    "status": "pending",
+    "live_compiled": false,
+    "responsible": "main",
+    "lean_version": "4.33.1",
+    "mathlib_commit": "0df444a360eaa60ab8c11dca51a86af692955474"
+  },
+  "readiness_notes": "Closed-Prop target with explicit type and instance binders; prose describes exactly that target. AI topic-level difficulty judgment only, not empirical calibration or examination authentication. Full eligibility is a requested curation flag, not a compile receipt. Main must live-compile this exact target and tactic proof and audit dependencies on the pinned environment before status=ready or model sampling. Family variants are related and must share a split; 90 records do not mean 90 independent families.",
+  "import_profile": "pinned-path-and-proof-v1"
+}

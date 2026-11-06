@@ -1,0 +1,115 @@
+{
+  "id": "paper-tao-ruzsa-triangle",
+  "tier": "xhigh",
+  "title": "Noncommutative Ruzsa triangle inequality",
+  "statement": "For finite subsets A,B,C of any group, prove |AC^(-1)| |B| <= |AB^(-1)| |CB^(-1)|. This is the discrete cardinality form of the triangle inequality, valid without commutativity.",
+  "formal_statement": "forall (G : Type) [Group G] [DecidableEq G],\n  letI : Div (Finset G) := Finset.div\n  forall A B C : Finset G, (A / C).card * B.card <= (A / B).card * (C / B).card",
+  "reference_proof": "by\n  intro G instGroup instDec\n  letI : Div (Finset G) := Finset.div\n  dsimp only\n  intro A B C\n  exact Finset.ruzsa_triangle_inequality_div_div_div A B C",
+  "imports": [
+    "Mathlib.Combinatorics.Additive.PluenneckeRuzsa",
+    "Mathlib.Algebra.BigOperators.Group.Finset.Basic"
+  ],
+  "status": "candidate",
+  "full_eligible": true,
+  "source": {
+    "title": "Product set estimates for non-commutative groups",
+    "url": "https://arxiv.org/pdf/math/0601431",
+    "primary_paper_urls": [
+      "https://arxiv.org/pdf/math/0601431",
+      "https://arxiv.org/pdf/1101.3507"
+    ],
+    "authors": [
+      "Terence Tao"
+    ],
+    "published": "2008",
+    "publication": "Combinatorica 28, 547-594; arXiv:math/0601431v3, 26 October 2011",
+    "locator": "Tao Lemma 3.2, p. 5, displayed measure inequality and Example 2.3, p. 4; Petridis Lemma 4.2, p. 8",
+    "claim_scope": "Complete discrete triangle inequality, not the paper's full Haar-measure framework. Inversion equates |CB^(-1)| with |BC^(-1)|; empty sets are included.",
+    "license": "Original task summary/wrapper: repository MIT. Mathlib: Apache-2.0. Paper rights are separate; see each source_files entry.",
+    "attribution": "Research authors listed per source; mathlib contributors; original benchmark paraphrase and wrapper by AI curator.",
+    "accessed_at": "2026-09-17",
+    "paper_family": "tao2008",
+    "references": [
+      {
+        "title": "Pinned mathlib declaration source",
+        "url": "https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/Combinatorics/Additive/PluenneckeRuzsa.lean"
+      }
+    ],
+    "raw_url": "https://raw.githubusercontent.com/leanprover-community/mathlib4/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/Combinatorics/Additive/PluenneckeRuzsa.lean",
+    "declarations": [
+      "Finset.ruzsa_triangle_inequality_div_div_div"
+    ],
+    "verification_method": "Primary paper claim inspected; pinned declaration signature inspected. This is not a kernel-verification receipt."
+  },
+  "source_files": [
+    {
+      "path": "papers/a.pdf",
+      "url": "https://arxiv.org/pdf/math/0601431",
+      "sha256": "83391838b6bf3165f5f7addfc3821ff412d6fa3d5fc11eb1f3d7fa8a7c39ef9d",
+      "license": "Author-submitted arXiv preprint; no blanket redistribution permission inferred. Keep the downloaded PDF private and publish its link/hash manifest only.",
+      "paper_id": "tao2008",
+      "title": "Product set estimates for non-commutative groups",
+      "authors": [
+        "Terence Tao"
+      ],
+      "published": "2008",
+      "publication": "Combinatorica 28, 547-594; arXiv:math/0601431v3, 26 October 2011",
+      "bytes": 346916,
+      "pages": 38,
+      "accessed_at": "2026-09-17",
+      "extraction_notes": "PDF text; inspect formulas against the page image when necessary",
+      "redistribution": "private-input-only"
+    },
+    {
+      "path": "papers/b.pdf",
+      "url": "https://arxiv.org/pdf/1101.3507",
+      "sha256": "f1f886a3780f2722ce9ba2e45589d32dd7374047f2136caae6978672ed0aa872",
+      "license": "Author-submitted arXiv preprint; no blanket redistribution permission inferred. Keep the downloaded PDF private and publish its link/hash manifest only.",
+      "paper_id": "petridis2011",
+      "title": "New Proofs of Plunnecke-type Estimates for Product Sets in Groups",
+      "authors": [
+        "Giorgis Petridis"
+      ],
+      "published": "2011",
+      "publication": "arXiv:1101.3507v3, 24 June 2011; Mathematika 58 (2012), 31-44",
+      "bytes": 160637,
+      "pages": 15,
+      "accessed_at": "2026-09-17",
+      "extraction_notes": "PDF text; inspect formulas against the page image when necessary",
+      "redistribution": "private-input-only"
+    }
+  ],
+  "difficulty_review": {
+    "actor": "AI curator",
+    "empirical": false,
+    "tier": "xhigh",
+    "verdict": "provisional-paper-scope-admission",
+    "rationale": "Three arbitrary finite subsets in a noncommutative group; a substantive counting inequality.",
+    "calibration": "Not measured. Research provenance is not evidence of solver difficulty.",
+    "proof_regime": "library-assisted",
+    "whole_theorem_retrieval_allowed": true,
+    "reference_shortcut_disclosed": true,
+    "paper_family": "tao2008",
+    "reviewed_at": "2026-09-17"
+  },
+  "tags": [
+    "paper-backed",
+    "research-paper",
+    "calibration:provisional",
+    "proof-regime:library-assisted",
+    "reference-shortcut:disclosed",
+    "paperfamily:tao2008"
+  ],
+  "baseline": {
+    "lean": "v4.33.1",
+    "mathlib_commit": "0df444a360eaa60ab8c11dca51a86af692955474",
+    "external_dependencies": [],
+    "execution": "not-run",
+    "axiom_audit": "not-run"
+  },
+  "formalization_status": "closed-target-and-reference-await-pinned-compilation",
+  "readiness_notes": "Full-eligible means nominated for the full-run quota, not ready/passed. Requires pinned kernel elaboration, allowlisted-axiom audit and independent admission review. Read every source file in this folder; do not silently truncate or accept an image-only PDF as empty text.",
+  "origin": "curated",
+  "lean_project": "mathlib",
+  "import_profile": "pinned-path-and-proof-v1"
+}

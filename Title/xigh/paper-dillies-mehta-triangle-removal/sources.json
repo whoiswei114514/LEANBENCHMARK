@@ -1,0 +1,30 @@
+{
+  "schema": "paper-source-manifest-v1",
+  "task_id": "paper-dillies-mehta-triangle-removal",
+  "paper_family": "dillies-mehta2022",
+  "claim_locator": "Theorem 2, p. 9:4; Section 4, triangle_removal, p. 9:13",
+  "claim_scope": "Complete stated claim, with all quantifiers and hypotheses retained.",
+  "source_files": [
+    {
+      "path": "papers/a.pdf",
+      "url": "https://drops.dagstuhl.de/storage/00lipics/lipics-vol237-itp2022/LIPIcs.ITP.2022.9/LIPIcs.ITP.2022.9.pdf",
+      "sha256": "9907f0304a3c19a019fb199c189c196d28567fd0b19a79a2d698c27616295e72",
+      "license": "CC-BY-4.0, as stated on PDF page 1. Attribution: Yael Dillies and Bhavik Mehta.",
+      "paper_id": "dillies-mehta2022",
+      "title": "Formalising Szemeredi's Regularity Lemma in Lean",
+      "authors": [
+        "Yael Dillies",
+        "Bhavik Mehta"
+      ],
+      "published": "2022",
+      "publication": "ITP 2022, LIPIcs 237, 9:1-9:19; DOI 10.4230/LIPIcs.ITP.2022.9",
+      "bytes": 771321,
+      "pages": 19,
+      "accessed_at": "2026-09-17",
+      "extraction_notes": "PDF text; inspect formulas against the page image when necessary",
+      "redistribution": "CC-BY-4.0"
+    }
+  ],
+  "copyright_policy": "The manifest and original summary are public. Do not commit private-input-only PDFs or extracted paper text.",
+  "folder_reading_policy": "Read every listed file completely. Image-only pages require OCR or image rendering. A text-extraction failure is not an empty paper."
+}

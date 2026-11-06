@@ -1,0 +1,56 @@
+{
+  "id": "bench-high-b06-field-embeddings-injective",
+  "tier": "high",
+  "title": "A unital additive multiplicative field map is injective",
+  "statement": "Let K,L be fields and f:K->L preserve addition and multiplication with f(1)=1. Prove f is injective, without assuming it is bundled as a ring homomorphism.",
+  "formal_statement": "forall (K L : Type) [Field K] [Field L] (f : K -> L),\n          (forall x y, f (x+y) = f x + f y) ->\n          (forall x y, f (x*y) = f x * f y) -> f 1 = 1 ->\n          Function.Injective f",
+  "reference_proof": "by\n          intro K L ik il f ha hm ho\n          have hker (x : K) (hx : f x = 0) : x = 0 := by\n            by_contra hn\n            have hh := hm x (x ⁻¹)\n            rw [mul_inv_cancel₀ hn, ho, hx, zero_mul] at hh\n            exact one_ne_zero hh\n          intro x y hxy\n          have hd : f (x-y) = 0 := by\n            have hh := ha (x-y) y\n            rw [sub_add_cancel] at hh\n            linear_combination hxy - hh\n          exact sub_eq_zero.mp (hker (x-y) hd)",
+  "imports": [
+    "Mathlib.Algebra.Field.Basic",
+    "Mathlib.Tactic.LinearCombination"
+  ],
+  "status": "candidate",
+  "full_eligible": true,
+  "origin": "original",
+  "lean_project": "mathlib",
+  "family_id": "high-b06-field-embeddings",
+  "variant": 2,
+  "source": {
+    "title": "Original graduate-entrance proof exercise; pinned API references",
+    "url": "https://raw.githubusercontent.com/leanprover-community/mathlib4/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/Algebra/Field/Basic.lean",
+    "api_references": [
+      "https://raw.githubusercontent.com/leanprover-community/mathlib4/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/Algebra/Field/Basic.lean"
+    ],
+    "license": "Original exercise and reference wrapper: repository MIT; Mathlib: Apache-2.0.",
+    "attribution": "AI-authored original formulation and proof wrapper; no examination provenance claimed.",
+    "accessed_at": "2026-09-17"
+  },
+  "tags": [
+    "original-exam-style",
+    "abstract-algebra",
+    "family:high-b06-field-embeddings",
+    "split-group:high-b06-field-embeddings",
+    "variant:02",
+    "related-variants-not-independent",
+    "proof-regime:library-assisted",
+    "difficulty:graduate-entrance-provisional",
+    "calibration:non-empirical",
+    "lean:4.33.1",
+    "mathlib:0df444a360eaa60ab8c11dca51a86af692955474"
+  ],
+  "difficulty_review": {
+    "actor": "AI",
+    "empirical": false,
+    "tier": "high",
+    "reason": "Derives unity, injectivity, or preservation of inverses from raw additive and multiplicative laws, using field inverses and nontriviality."
+  },
+  "reference_validation": {
+    "status": "pending",
+    "live_compiled": false,
+    "responsible": "main",
+    "lean_version": "4.33.1",
+    "mathlib_commit": "0df444a360eaa60ab8c11dca51a86af692955474"
+  },
+  "readiness_notes": "Closed-Prop target with explicit type and instance binders; prose describes exactly that target. AI topic-level difficulty judgment only, not empirical calibration or examination authentication. Full eligibility is a requested curation flag, not a compile receipt. Main must live-compile this exact target and tactic proof and audit dependencies on the pinned environment before status=ready or model sampling. Family variants are related and must share a split; 90 records do not mean 90 independent families.",
+  "import_profile": "pinned-path-and-proof-v1"
+}

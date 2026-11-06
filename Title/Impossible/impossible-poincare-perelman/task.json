@@ -1,0 +1,125 @@
+{
+  "id": "impossible-poincare-perelman",
+  "tier": "impossible",
+  "title": "Poincare theorem via Perelman's three-dimensional Ricci flow work",
+  "statement": "Every nonempty, compact, connected, simply connected topological three-manifold without boundary (Hausdorff and second countable) is homeomorphic to the three-sphere S^3. The target is the full three-dimensional Poincare theorem. It is not the classification of surfaces, a sphere assumed already homeomorphic to S^3, a statement conditional on Poincare itself, or a smooth four-dimensional Poincare claim.",
+  "formal_statement": "forall (M : Type) [TopologicalSpace M] [T2Space M] [SecondCountableTopology M] [CompactSpace M] [Nonempty M] [ConnectedSpace M] [SimplyConnectedSpace M] [ChartedSpace (EuclideanSpace Real (Fin 3)) M], Nonempty (Homeomorph M {x : EuclideanSpace Real (Fin 4) // norm x = 1})",
+  "reference_proof": "",
+  "imports": [
+    "Mathlib"
+  ],
+  "source_files": [
+    {
+      "path": "papers/perelman-entropy.pdf",
+      "url": "https://arxiv.org/pdf/math/0211159v1",
+      "license": "arXiv reading copy; no redistribution license established.",
+      "role": "First original Perelman paper, complete",
+      "sha256": "945e278613c45ea1ab617b28c3095783d0e68958dc0546dfcfa9b42b9674fbe1",
+      "bytes": 325949,
+      "retrieved_at": "2026-09-17T02:06:08.631113+00:00",
+      "pages": 39
+    },
+    {
+      "path": "papers/perelman-surgery.pdf",
+      "url": "https://arxiv.org/pdf/math/0303109v1",
+      "license": "arXiv reading copy; no redistribution license established.",
+      "role": "Second original Perelman paper, complete",
+      "sha256": "6290421ec45e459a16a5ecad86d1162eecfed9f2c2646c7b2728f0503de8f706",
+      "bytes": 274776,
+      "retrieved_at": "2026-09-17T02:06:13.061524+00:00",
+      "pages": 22
+    },
+    {
+      "path": "papers/perelman-extinction.pdf",
+      "url": "https://arxiv.org/pdf/math/0307245v1",
+      "license": "arXiv reading copy; no redistribution license established.",
+      "role": "Third original Perelman paper, complete",
+      "sha256": "460606386f35a6b719970471a94452ecea7769e8c2caeff8820b8a483aebe0c6",
+      "bytes": 110519,
+      "retrieved_at": "2026-09-17T02:06:17.167945+00:00",
+      "pages": 7
+    },
+    {
+      "path": "papers/kleiner-lott-notes.pdf",
+      "url": "https://arxiv.org/pdf/math/0605667",
+      "license": "arXiv reading copy; no redistribution license established.",
+      "role": "Detailed exposition: Notes on Perelman's papers",
+      "sha256": "4ccd1a86defe89561ecc2067654bc3b5375e4973c8a06c521376cbd13a9121b5",
+      "bytes": 1782146,
+      "retrieved_at": "2026-09-17T02:06:23.129795+00:00",
+      "pages": 216
+    },
+    {
+      "path": "papers/morgan-tian-proof.pdf",
+      "url": "https://arxiv.org/pdf/math/0607607",
+      "license": "arXiv reading copy; no redistribution license established.",
+      "role": "Detailed exposition: Ricci Flow and the Poincare Conjecture",
+      "sha256": "267c8382302f4c73f544a12bd61152a1f45039394ebb1b6fc57083b5375ba1b8",
+      "bytes": 4267770,
+      "retrieved_at": "2026-09-17T02:06:30.814624+00:00",
+      "pages": 492
+    }
+  ],
+  "source_set_scope": "All three original Perelman preprints plus the full Kleiner-Lott and Morgan-Tian expositions. Completeness means this declared core proof set, not all historical Ricci-flow prerequisites.",
+  "status": "candidate",
+  "full_eligible": false,
+  "source": {
+    "title": "Perelman's Ricci flow papers and the Clay Mathematics Institute Poincare account",
+    "url": "https://www.claymath.org/millennium/poincare-conjecture/",
+    "references": [
+      {
+        "title": "The entropy formula for the Ricci flow and its geometric applications",
+        "author": "Grisha Perelman",
+        "url": "https://arxiv.org/abs/math/0211159v1",
+        "published": "2002-11-11",
+        "role": "Original proof programme and estimates"
+      },
+      {
+        "title": "Ricci flow with surgery on three-manifolds",
+        "author": "Grisha Perelman",
+        "url": "https://arxiv.org/abs/math/0303109v1",
+        "published": "2003-03-10",
+        "role": "Original surgery construction"
+      },
+      {
+        "title": "Finite extinction time for the solutions to the Ricci flow on certain three-manifolds",
+        "author": "Grisha Perelman",
+        "url": "https://arxiv.org/abs/math/0307245v1",
+        "published": "2003-07-17",
+        "role": "Original extinction argument"
+      }
+    ],
+    "license": "Original benchmark summary: repository MIT license. Full local reading copies are fetched from source_files URLs and excluded from Git. Third-party papers retain their rights; source manifests and hashes are public.",
+    "attribution": "Grisha Perelman; Clay Mathematics Institute for the mathematical-status account. Benchmark summary authored by AI.",
+    "accessed_at": "2026-09-14",
+    "verification_method": "Retrieved the three arXiv abstract/version records and the Clay institutional account; read the stated scope and completion status."
+  },
+  "tags": [
+    "topology",
+    "ricci-flow",
+    "fixed-catalogue",
+    "mathematics:proved",
+    "lean:unverified",
+    "not-an-open-conjecture",
+    "not-scoreable"
+  ],
+  "mathematical_status": "proved-and-accepted",
+  "formalization_status": "no-complete-Lean-artifact-verified-in-this-audit",
+  "baseline": {
+    "lean": "v4.24.0",
+    "mathlib_commit": "f897ebcf72cd16f89ab4577d0c826cd14afaafc7",
+    "execution": "not-run",
+    "required_work": [
+      "Typecheck the candidate topological manifold and unit-sphere target on the released toolchain",
+      "Audit the ChartedSpace R^3 hypotheses and the S^3 subtype in R^4",
+      "Produce and audit the full proof and dependency closure"
+    ],
+    "external_dependencies": [
+      "No compatible complete proof dependency was verified"
+    ]
+  },
+  "difficulty_rationale": "Impossible is the requested benchmark bucket for an exceptionally difficult formalization, not a claim that the mathematics is unsolved or unprovable.",
+  "readiness_notes": "The candidate target uses arbitrary nonempty compact, connected, simply connected Hausdorff second-countable spaces charted on R^3, and asks for a homeomorphism to the unit sphere in R^4. It needs typechecking and a manifold-definition scope audit before admission. The mathematical theorem is established; no complete Lean proof was verified here. A missing artifact is not evidence that none exists anywhere. No weakened target, assumed theorem, ready status or reference proof is supplied.",
+  "origin": "curated",
+  "lean_project": "mathlib"
+}

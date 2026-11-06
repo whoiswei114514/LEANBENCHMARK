@@ -1,0 +1,55 @@
+{
+  "id": "bench-high-b02-kernel-fibers-composite-kernel",
+  "tier": "high",
+  "title": "A composite kernel criterion on the first image",
+  "statement": "For homomorphisms f:G->H and g:H->K between groups, prove the equivalence: g(f(x))=1 implies f(x)=1 for all x; and equality g(f(a))=g(f(b)) implies f(a)=f(b) for all a,b.",
+  "formal_statement": "forall (G H K : Type) [Group G] [Group H] [Group K]\n          (f : G →* H) (g : H →* K),\n          (forall x, g (f x) = 1 -> f x = 1) ↔\n          (forall a b, g (f a) = g (f b) -> f a = f b)",
+  "reference_proof": "by\n          intro G H K ig ih ik f g\n          constructor\n          · intro h a b hab\n            have hz : g (f (a*b ⁻¹)) = 1 := by simp [hab]\n            have hh := h (a*b ⁻¹) hz\n            have he : f a * (f b) ⁻¹ = 1 := by simpa using hh\n            exact mul_inv_eq_one.mp he\n          · intro h x hx\n            have he : g (f x) = g (f 1) := by simpa using hx\n            simpa using h x 1 he",
+  "imports": [
+    "Mathlib.Algebra.Group.Subgroup.Ker"
+  ],
+  "status": "candidate",
+  "full_eligible": true,
+  "origin": "original",
+  "lean_project": "mathlib",
+  "family_id": "high-b02-kernel-fibers",
+  "variant": 3,
+  "source": {
+    "title": "Original graduate-entrance proof exercise; pinned API references",
+    "url": "https://raw.githubusercontent.com/leanprover-community/mathlib4/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/Algebra/Group/Subgroup/Ker.lean",
+    "api_references": [
+      "https://raw.githubusercontent.com/leanprover-community/mathlib4/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/Algebra/Group/Subgroup/Ker.lean"
+    ],
+    "license": "Original exercise and reference wrapper: repository MIT; Mathlib: Apache-2.0.",
+    "attribution": "AI-authored original formulation and proof wrapper; no examination provenance claimed.",
+    "accessed_at": "2026-09-17"
+  },
+  "tags": [
+    "original-exam-style",
+    "abstract-algebra",
+    "family:high-b02-kernel-fibers",
+    "split-group:high-b02-kernel-fibers",
+    "variant:03",
+    "related-variants-not-independent",
+    "proof-regime:library-assisted",
+    "difficulty:graduate-entrance-provisional",
+    "calibration:non-empirical",
+    "lean:4.33.1",
+    "mathlib:0df444a360eaa60ab8c11dca51a86af692955474"
+  ],
+  "difficulty_review": {
+    "actor": "AI",
+    "empirical": false,
+    "tier": "high",
+    "reason": "Relates homomorphism kernels to injectivity and coset fibers by constructing quotient elements. This is structural group algebra rather than arithmetic."
+  },
+  "reference_validation": {
+    "status": "pending",
+    "live_compiled": false,
+    "responsible": "main",
+    "lean_version": "4.33.1",
+    "mathlib_commit": "0df444a360eaa60ab8c11dca51a86af692955474"
+  },
+  "readiness_notes": "Closed-Prop target with explicit type and instance binders; prose describes exactly that target. AI topic-level difficulty judgment only, not empirical calibration or examination authentication. Full eligibility is a requested curation flag, not a compile receipt. Main must live-compile this exact target and tactic proof and audit dependencies on the pinned environment before status=ready or model sampling. Family variants are related and must share a split; 90 records do not mean 90 independent families.",
+  "import_profile": "pinned-path-and-proof-v1"
+}

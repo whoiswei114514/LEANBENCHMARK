@@ -20,6 +20,7 @@ async def test_generation_requires_independent_semantics_and_difficulty(store, c
         else:
             content = [{"title": "New test", "statement": "Test-only source.",
                         "formal_statement": "forall n : Nat, n + 0 = n",
+                        "imports": ["Mathlib.Data.Nat.Basic"],
                         "reference_proof": "by\n  intro n\n  omega"}]
         return {"content": json.dumps(content), "usage": {}, "model": self.model_id}
 
@@ -32,6 +33,7 @@ async def test_generation_requires_independent_semantics_and_difficulty(store, c
     assert generated["status"] == "ready"
     assert not generated["full_eligible"]
     assert generated["verification"]["passed"]
+    assert generated["imports"] == ["Mathlib.Data.Nat.Basic"]
     assert generated["source_id"] == "test-source"
 
 

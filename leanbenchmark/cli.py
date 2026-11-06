@@ -19,7 +19,7 @@ async def validate_seeds(root: Path):
         for item in raw if isinstance(raw, list) else [raw]:
             task = Task.model_validate(item)
             if task.reference_proof and task.formal_statement:
-                result = await checker.check(task.formal_statement, task.reference_proof)
+                result = await checker.check(task.formal_statement, task.reference_proof, task.imports)
                 print(f"{'PASS' if result['passed'] else 'FAIL'} {task.id}", flush=True)
                 if not result["passed"]:
                     print(result["output"][-2000:])
@@ -32,7 +32,7 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("command", choices=["validate-seeds", "validate-corpus", "daily"])
     parser.add_argument("--title", type=Path, default=Path("Title"))
-    parser.add_argument("--url", default="http://127.0.0.1:8765")
+    parser.add_argument("--url", default="http://127.0.0.1:18765")
     args = parser.parse_args()
     if args.command == "validate-seeds":
         raise SystemExit(asyncio.run(validate_seeds(args.title)))

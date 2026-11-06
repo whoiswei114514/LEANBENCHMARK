@@ -1,0 +1,77 @@
+{
+  "id": "max-fundamental-theorem-algebra",
+  "catalogue_classification": "mathlib-landmark-not-a-modern-conjecture-completion",
+  "tier": "max",
+  "title": "Fundamental theorem of algebra",
+  "statement": "Every nonconstant polynomial with complex coefficients has a complex root. Nonconstancy is expressed as strictly positive polynomial degree (in the extended natural degree type), excluding both constant polynomials and the zero polynomial. The conclusion concerns every such polynomial, not one numerical example.",
+  "formal_statement": "forall f : Polynomial Complex, 0 < f.degree -> exists z : Complex, Polynomial.IsRoot f z",
+  "reference_proof": "by\n  intro f hf\n  exact Complex.exists_root hf",
+  "imports": [
+    "Mathlib.Analysis.Complex.Polynomial.Basic",
+    "Mathlib.Data.Complex.Basic"
+  ],
+  "status": "candidate",
+  "full_eligible": false,
+  "source": {
+    "title": "Mathlib: Fundamental theorem of algebra",
+    "url": "https://github.com/leanprover-community/mathlib4/blob/f897ebcf72cd16f89ab4577d0c826cd14afaafc7/Mathlib/Analysis/Complex/Polynomial/Basic.lean",
+    "raw_url": "https://raw.githubusercontent.com/leanprover-community/mathlib4/f897ebcf72cd16f89ab4577d0c826cd14afaafc7/Mathlib/Analysis/Complex/Polynomial/Basic.lean",
+    "declaration": "Complex.exists_root",
+    "revision": "f897ebcf72cd16f89ab4577d0c826cd14afaafc7",
+    "license": "Primary formalization: Apache-2.0, mathlib contributors. Original benchmark paraphrase and wrapper: repository MIT license. No paper or upstream proof body redistributed.",
+    "attribution": "Mathlib contributors. Benchmark summary and wrapper authored by AI; the upstream proof uses complex analysis and Liouville's theorem.",
+    "accessed_at": "2026-09-14",
+    "verification_method": "Fetched the immutable GitHub raw source and inspected Complex.exists_root, its degree hypothesis, and its completed proof."
+  },
+  "tags": [
+    "algebra",
+    "calibration:policy-selected",
+    "complex-analysis",
+    "fixed-catalogue",
+    "landmark-theorem",
+    "lean:v4.24.0",
+    "paper-bundle",
+    "proof-regime:library-assisted",
+    "reference-shortcut:disclosed",
+    "scope:complete",
+    "whole-folder-input"
+  ],
+  "mathematical_status": "proved",
+  "formalization_status": "complete-declaration-in-pinned-mathlib",
+  "baseline": {
+    "lean": "v4.24.0",
+    "mathlib_commit": "f897ebcf72cd16f89ab4577d0c826cd14afaafc7",
+    "required_imports": [
+      "Mathlib"
+    ],
+    "external_dependencies": [],
+    "execution": "not-run"
+  },
+  "difficulty_rationale": "Historical-landmark max assignment is separate from the undergraduate accessibility of the statement and the very short library-retrieval proof.",
+  "readiness_notes": "Closed, faithful root-existence form of the complete theorem. Source inspection is not runtime evidence. Exact compilation, axiom audit, and semantic/human admission review remain pending. Full MAX source bundle is declared and must be downloaded and hash-checked before semantic or human admission; paper completeness is separate from Lean proof readiness. Full MAX source bundle is declared and must be downloaded and hash-checked before semantic or human admission; paper completeness is separate from Lean proof readiness. Full MAX source bundle is declared and must be downloaded and hash-checked before semantic or human admission; paper completeness is separate from Lean proof readiness.",
+  "origin": "curated",
+  "lean_project": "mathlib",
+  "source_files": [
+    {
+      "path": "papers/mathlib-formalization.lean",
+      "url": "https://raw.githubusercontent.com/leanprover-community/mathlib4/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/Analysis/Complex/Polynomial/Basic.lean",
+      "license": "Mathlib Apache-2.0; local reading copy is private input until rights are audited.",
+      "role": "Pinned Lean formalization source for the declared theorem",
+      "sha256": "754f86ac5a636d76c3e84838057b5a7698eeb597a2ee714f92f8fd249ffe0b69",
+      "bytes": 9444,
+      "retrieved_at": "2026-09-21T04:49:47.844209+00:00"
+    },
+    {
+      "path": "papers/gauss-ft-algebra-dissertation-corrected.pdf",
+      "url": "https://assets.nationbuilder.com/laroucheorganization/pages/7747/attachments/original/1755275954/Gauss_PhD_Dissertation_%28corrected%29.pdf?1755275954=",
+      "license": "Public reading copy; redistribution rights not inferred.",
+      "role": "Complete corrected translated Gauss dissertation reading copy",
+      "sha256": "75fd480f13d6a8b47c6a768d3aa2a06152ee6f64c57716d23f5a7b501801726f",
+      "bytes": 329460,
+      "retrieved_at": "2026-09-21T04:49:47.848699+00:00",
+      "pages": 28
+    }
+  ],
+  "source_set_scope": "Complete declared core set: pinned formalization source plus every paper, formal artifact and background document listed in source_files. Historical prerequisites outside this set are not silently claimed.",
+  "import_profile": "pinned-path-and-proof-v1"
+}

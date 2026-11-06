@@ -1,0 +1,60 @@
+{
+  "id": "bench-high-a08-recurrence-limits-affine",
+  "tier": "high",
+  "title": "The necessary limit equation of an affine recurrence",
+  "statement": "If a real sequence u tends to l and satisfies u(n+1)=a*u(n)+b for all n, prove (1-a)*l=b.",
+  "formal_statement": "forall (u : Nat -> Real) (a b l : Real),\n          Filter.Tendsto u Filter.atTop (nhds l) ->\n          (forall n, u (n+1) = a * u n + b) -> (1-a)*l = b",
+  "reference_proof": "by\n          intro u a b l hu hr\n          have hs : Filter.Tendsto (fun n => u (n+1)) Filter.atTop (nhds l) :=\n            hu.comp (Filter.tendsto_add_atTop_nat 1)\n          have ha : Filter.Tendsto (fun n => a*u n+b) Filter.atTop (nhds (a*l+b)) :=\n            (tendsto_const_nhds.mul hu).add tendsto_const_nhds\n          have he : l = a*l+b := tendsto_nhds_unique (by simpa only [hr] using hs) ha\n          linarith",
+  "imports": [
+    "Mathlib.Topology.UniformSpace.Cauchy",
+    "Mathlib.Order.Filter.AtTopBot.Basic",
+    "Mathlib.Data.Nat.Basic",
+    "Mathlib.Data.Real.Basic",
+    "Mathlib.Tactic.Linarith"
+  ],
+  "status": "candidate",
+  "full_eligible": true,
+  "origin": "original",
+  "lean_project": "mathlib",
+  "family_id": "high-a08-recurrence-limits",
+  "variant": 1,
+  "source": {
+    "title": "Original graduate-entrance proof exercise; pinned API references",
+    "url": "https://raw.githubusercontent.com/leanprover-community/mathlib4/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/Topology/UniformSpace/Cauchy.lean",
+    "api_references": [
+      "https://raw.githubusercontent.com/leanprover-community/mathlib4/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/Topology/UniformSpace/Cauchy.lean",
+      "https://raw.githubusercontent.com/leanprover-community/mathlib4/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/Order/Filter/AtTopBot/Basic.lean"
+    ],
+    "license": "Original exercise and reference wrapper: repository MIT; Mathlib: Apache-2.0.",
+    "attribution": "AI-authored original formulation and proof wrapper; no examination provenance claimed.",
+    "accessed_at": "2026-09-17"
+  },
+  "tags": [
+    "original-exam-style",
+    "analysis",
+    "family:high-a08-recurrence-limits",
+    "split-group:high-a08-recurrence-limits",
+    "variant:01",
+    "related-variants-not-independent",
+    "proof-regime:library-assisted",
+    "difficulty:graduate-entrance-provisional",
+    "calibration:non-empirical",
+    "lean:4.33.1",
+    "mathlib:0df444a360eaa60ab8c11dca51a86af692955474"
+  ],
+  "difficulty_review": {
+    "actor": "AI",
+    "empirical": false,
+    "tier": "high",
+    "reason": "Requires invariance of a limit under index shift, continuity, and uniqueness of limits before deriving an algebraic or fixed-point constraint."
+  },
+  "reference_validation": {
+    "status": "pending",
+    "live_compiled": false,
+    "responsible": "main",
+    "lean_version": "4.33.1",
+    "mathlib_commit": "0df444a360eaa60ab8c11dca51a86af692955474"
+  },
+  "readiness_notes": "Closed-Prop target with explicit type and instance binders; prose describes exactly that target. AI topic-level difficulty judgment only, not empirical calibration or examination authentication. Full eligibility is a requested curation flag, not a compile receipt. Main must live-compile this exact target and tactic proof and audit dependencies on the pinned environment before status=ready or model sampling. Family variants are related and must share a split; 90 records do not mean 90 independent families.",
+  "import_profile": "pinned-path-and-proof-v1"
+}

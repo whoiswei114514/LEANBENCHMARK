@@ -1,0 +1,60 @@
+{
+  "id": "bench-high-a05-closed-completeness-interval",
+  "tier": "high",
+  "title": "Interval constraints survive Cauchy completion",
+  "statement": "If a real Cauchy sequence u satisfies a<=u(n)<=b for every n, prove that u converges to a real l satisfying a<=l<=b.",
+  "formal_statement": "forall (u : Nat -> Real) (a b : Real),\n          CauchySeq u -> (forall n, a <= u n ∧ u n <= b) ->\n          exists l : Real, (a <= l ∧ l <= b) ∧\n          Filter.Tendsto u Filter.atTop (nhds l)",
+  "reference_proof": "by\n          intro u a b hu hm\n          obtain ⟨l, hl⟩ := cauchySeq_tendsto_of_complete hu\n          have hmem : l ∈ Set.Icc a b :=\n            isClosed_Icc.mem_of_tendsto hl (Filter.Eventually.of_forall hm)\n          exact ⟨l, hmem, hl⟩",
+  "imports": [
+    "Mathlib.Topology.UniformSpace.Cauchy",
+    "Mathlib.Topology.Separation.Hausdorff",
+    "Mathlib.Data.Nat.Basic",
+    "Mathlib.Data.Real.Basic",
+    "Mathlib.Data.Set.Basic"
+  ],
+  "status": "candidate",
+  "full_eligible": true,
+  "origin": "original",
+  "lean_project": "mathlib",
+  "family_id": "high-a05-closed-completeness",
+  "variant": 2,
+  "source": {
+    "title": "Original graduate-entrance proof exercise; pinned API references",
+    "url": "https://raw.githubusercontent.com/leanprover-community/mathlib4/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/Topology/UniformSpace/Cauchy.lean",
+    "api_references": [
+      "https://raw.githubusercontent.com/leanprover-community/mathlib4/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/Topology/UniformSpace/Cauchy.lean",
+      "https://raw.githubusercontent.com/leanprover-community/mathlib4/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/Topology/Separation/Hausdorff.lean"
+    ],
+    "license": "Original exercise and reference wrapper: repository MIT; Mathlib: Apache-2.0.",
+    "attribution": "AI-authored original formulation and proof wrapper; no examination provenance claimed.",
+    "accessed_at": "2026-09-17"
+  },
+  "tags": [
+    "original-exam-style",
+    "analysis",
+    "family:high-a05-closed-completeness",
+    "split-group:high-a05-closed-completeness",
+    "variant:02",
+    "related-variants-not-independent",
+    "proof-regime:library-assisted",
+    "difficulty:graduate-entrance-provisional",
+    "calibration:non-empirical",
+    "lean:4.33.1",
+    "mathlib:0df444a360eaa60ab8c11dca51a86af692955474"
+  ],
+  "difficulty_review": {
+    "actor": "AI",
+    "empirical": false,
+    "tier": "high",
+    "reason": "Combines ambient completeness and closed-set limit preservation, with interval and nonlinear equality constraints as related specializations."
+  },
+  "reference_validation": {
+    "status": "pending",
+    "live_compiled": false,
+    "responsible": "main",
+    "lean_version": "4.33.1",
+    "mathlib_commit": "0df444a360eaa60ab8c11dca51a86af692955474"
+  },
+  "readiness_notes": "Closed-Prop target with explicit type and instance binders; prose describes exactly that target. AI topic-level difficulty judgment only, not empirical calibration or examination authentication. Full eligibility is a requested curation flag, not a compile receipt. Main must live-compile this exact target and tactic proof and audit dependencies on the pinned environment before status=ready or model sampling. Family variants are related and must share a split; 90 records do not mean 90 independent families.",
+  "import_profile": "pinned-path-and-proof-v1"
+}

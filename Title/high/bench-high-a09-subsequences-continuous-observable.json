@@ -1,0 +1,60 @@
+{
+  "id": "bench-high-a09-subsequences-continuous-observable",
+  "tier": "high",
+  "title": "A compact subsequence and its continuous observable",
+  "statement": "In a metric space X, let s be compact, all u(n) belong to s, and f:X->R be continuous. Prove there exist l in s and strictly increasing r such that u(r(n))->l and f(u(r(n)))->f(l).",
+  "formal_statement": "forall (X : Type) [MetricSpace X] (s : Set X) (u : Nat -> X)\n          (f : X -> Real), IsCompact s -> (forall n, u n ∈ s) -> Continuous f ->\n          exists l ∈ s, exists r : Nat -> Nat, StrictMono r ∧\n          Filter.Tendsto (fun n => u (r n)) Filter.atTop (nhds l) ∧\n          Filter.Tendsto (fun n => f (u (r n))) Filter.atTop (nhds (f l))",
+  "reference_proof": "by\n          intro X inst s u f hs hm hf\n          obtain ⟨l, hl, r, hr, hu⟩ := hs.tendsto_subseq hm\n          have hv := (hf.tendsto l).comp hu\n          exact ⟨l, hl, r, hr, hu, hv⟩",
+  "imports": [
+    "Mathlib.Topology.Sequences",
+    "Mathlib.Topology.UniformSpace.Cauchy",
+    "Mathlib.Data.Nat.Basic",
+    "Mathlib.Data.Real.Basic",
+    "Mathlib.Data.Set.Basic"
+  ],
+  "status": "candidate",
+  "full_eligible": true,
+  "origin": "original",
+  "lean_project": "mathlib",
+  "family_id": "high-a09-subsequences",
+  "variant": 2,
+  "source": {
+    "title": "Original graduate-entrance proof exercise; pinned API references",
+    "url": "https://raw.githubusercontent.com/leanprover-community/mathlib4/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/Topology/Sequences.lean",
+    "api_references": [
+      "https://raw.githubusercontent.com/leanprover-community/mathlib4/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/Topology/Sequences.lean",
+      "https://raw.githubusercontent.com/leanprover-community/mathlib4/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/Topology/UniformSpace/Cauchy.lean"
+    ],
+    "license": "Original exercise and reference wrapper: repository MIT; Mathlib: Apache-2.0.",
+    "attribution": "AI-authored original formulation and proof wrapper; no examination provenance claimed.",
+    "accessed_at": "2026-09-17"
+  },
+  "tags": [
+    "original-exam-style",
+    "analysis",
+    "family:high-a09-subsequences",
+    "split-group:high-a09-subsequences",
+    "variant:02",
+    "related-variants-not-independent",
+    "proof-regime:library-assisted",
+    "difficulty:graduate-entrance-provisional",
+    "calibration:non-empirical",
+    "lean:4.33.1",
+    "mathlib:0df444a360eaa60ab8c11dca51a86af692955474"
+  ],
+  "difficulty_review": {
+    "actor": "AI",
+    "empirical": false,
+    "tier": "high",
+    "reason": "Extracts strictly increasing subsequences and combines compactness with continuity or the Cauchy property; a Bolzano-Weierstrass proof family."
+  },
+  "reference_validation": {
+    "status": "pending",
+    "live_compiled": false,
+    "responsible": "main",
+    "lean_version": "4.33.1",
+    "mathlib_commit": "0df444a360eaa60ab8c11dca51a86af692955474"
+  },
+  "readiness_notes": "Closed-Prop target with explicit type and instance binders; prose describes exactly that target. AI topic-level difficulty judgment only, not empirical calibration or examination authentication. Full eligibility is a requested curation flag, not a compile receipt. Main must live-compile this exact target and tactic proof and audit dependencies on the pinned environment before status=ready or model sampling. Family variants are related and must share a split; 90 records do not mean 90 independent families.",
+  "import_profile": "pinned-path-and-proof-v1"
+}

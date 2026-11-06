@@ -1,0 +1,57 @@
+{
+  "id": "bench-high-c08-subspace-dimensions-intersection-lower-bound",
+  "tier": "high",
+  "title": "A dimension lower bound for an intersection",
+  "statement": "For subspaces S,T of finite-dimensional real V, prove dim(S)+dim(T)<=dim(V)+dim(S intersect T).",
+  "formal_statement": "forall (V : Type) [AddCommGroup V] [Module Real V]\n          [FiniteDimensional Real V] (S T : Submodule Real V), Module.finrank Real S + Module.finrank Real T <=\n          Module.finrank Real V + Module.finrank Real (S ⊓ T : Submodule Real V)",
+  "reference_proof": "by\n          intro V iv im ifin S T\n          have hd := Submodule.finrank_sup_add_finrank_inf_eq S T\n          have hb : Module.finrank Real (S ⊔ T : Submodule Real V) <=\n              Module.finrank Real V := Submodule.finrank_le _\n          omega",
+  "imports": [
+    "Mathlib.LinearAlgebra.FiniteDimensional.Lemmas",
+    "Mathlib.Data.Nat.Basic",
+    "Mathlib.Data.Real.Basic"
+  ],
+  "status": "candidate",
+  "full_eligible": true,
+  "origin": "original",
+  "lean_project": "mathlib",
+  "family_id": "high-c08-subspace-dimensions",
+  "variant": 3,
+  "source": {
+    "title": "Original graduate-entrance proof exercise; pinned API references",
+    "url": "https://raw.githubusercontent.com/leanprover-community/mathlib4/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/LinearAlgebra/FiniteDimensional/Lemmas.lean",
+    "api_references": [
+      "https://raw.githubusercontent.com/leanprover-community/mathlib4/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/LinearAlgebra/FiniteDimensional/Lemmas.lean"
+    ],
+    "license": "Original exercise and reference wrapper: repository MIT; Mathlib: Apache-2.0.",
+    "attribution": "AI-authored original formulation and proof wrapper; no examination provenance claimed.",
+    "accessed_at": "2026-09-17"
+  },
+  "tags": [
+    "original-exam-style",
+    "linear-algebra",
+    "family:high-c08-subspace-dimensions",
+    "split-group:high-c08-subspace-dimensions",
+    "variant:03",
+    "related-variants-not-independent",
+    "proof-regime:library-assisted",
+    "difficulty:graduate-entrance-provisional",
+    "calibration:non-empirical",
+    "lean:4.33.1",
+    "mathlib:0df444a360eaa60ab8c11dca51a86af692955474"
+  ],
+  "difficulty_review": {
+    "actor": "AI",
+    "empirical": false,
+    "tier": "high",
+    "reason": "Uses the Grassmann dimension formula and ambient dimension bounds to prove nontrivial intersection, spanning, or codimension inequalities."
+  },
+  "reference_validation": {
+    "status": "pending",
+    "live_compiled": false,
+    "responsible": "main",
+    "lean_version": "4.33.1",
+    "mathlib_commit": "0df444a360eaa60ab8c11dca51a86af692955474"
+  },
+  "readiness_notes": "Closed-Prop target with explicit type and instance binders; prose describes exactly that target. AI topic-level difficulty judgment only, not empirical calibration or examination authentication. Full eligibility is a requested curation flag, not a compile receipt. Main must live-compile this exact target and tactic proof and audit dependencies on the pinned environment before status=ready or model sampling. Family variants are related and must share a split; 90 records do not mean 90 independent families.",
+  "import_profile": "pinned-path-and-proof-v1"
+}

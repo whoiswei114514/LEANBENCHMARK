@@ -1,0 +1,59 @@
+{
+  "id": "bench-high-a04-cauchy-algebra-product",
+  "tier": "high",
+  "title": "A product of two real Cauchy sequences has a limit",
+  "statement": "For real Cauchy sequences u and v, prove there exist real limits a of u and b of v such that the sequence u n * v n tends to a * b.",
+  "formal_statement": "forall u v : Nat -> Real, CauchySeq u -> CauchySeq v ->\n              exists a b : Real, Filter.Tendsto u Filter.atTop (nhds a) ∧\n              Filter.Tendsto v Filter.atTop (nhds b) ∧\n              Filter.Tendsto (fun n => u n * v n) Filter.atTop (nhds (a * b))",
+  "reference_proof": "by\n              intro u v hu hv\n              obtain ⟨a, ha⟩ := cauchySeq_tendsto_of_complete hu\n              obtain ⟨b, hb⟩ := cauchySeq_tendsto_of_complete hv\n              have hc := ha.mul hb\n              exact ⟨a, b, ha, hb, hc⟩",
+  "imports": [
+    "Mathlib.Topology.UniformSpace.Cauchy",
+    "Mathlib.Topology.Algebra.Ring.Basic",
+    "Mathlib.Data.Nat.Basic",
+    "Mathlib.Data.Real.Basic"
+  ],
+  "status": "candidate",
+  "full_eligible": true,
+  "origin": "original",
+  "lean_project": "mathlib",
+  "family_id": "high-a04-cauchy-algebra",
+  "variant": 2,
+  "source": {
+    "title": "Original graduate-entrance proof exercise; pinned API references",
+    "url": "https://raw.githubusercontent.com/leanprover-community/mathlib4/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/Topology/UniformSpace/Cauchy.lean",
+    "api_references": [
+      "https://raw.githubusercontent.com/leanprover-community/mathlib4/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/Topology/UniformSpace/Cauchy.lean",
+      "https://raw.githubusercontent.com/leanprover-community/mathlib4/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/Topology/Algebra/Ring/Basic.lean"
+    ],
+    "license": "Original exercise and reference wrapper: repository MIT; Mathlib: Apache-2.0.",
+    "attribution": "AI-authored original formulation and proof wrapper; no examination provenance claimed.",
+    "accessed_at": "2026-09-17"
+  },
+  "tags": [
+    "original-exam-style",
+    "analysis",
+    "family:high-a04-cauchy-algebra",
+    "split-group:high-a04-cauchy-algebra",
+    "variant:02",
+    "related-variants-not-independent",
+    "proof-regime:library-assisted",
+    "difficulty:graduate-entrance-provisional",
+    "calibration:non-empirical",
+    "lean:4.33.1",
+    "mathlib:0df444a360eaa60ab8c11dca51a86af692955474"
+  ],
+  "difficulty_review": {
+    "actor": "AI",
+    "empirical": false,
+    "tier": "high",
+    "reason": "Obtains unknown limits from completeness before combining them through continuous algebraic operations; not merely simplifying an explicit limit."
+  },
+  "reference_validation": {
+    "status": "pending",
+    "live_compiled": false,
+    "responsible": "main",
+    "lean_version": "4.33.1",
+    "mathlib_commit": "0df444a360eaa60ab8c11dca51a86af692955474"
+  },
+  "readiness_notes": "Closed-Prop target with explicit type and instance binders; prose describes exactly that target. AI topic-level difficulty judgment only, not empirical calibration or examination authentication. Full eligibility is a requested curation flag, not a compile receipt. Main must live-compile this exact target and tactic proof and audit dependencies on the pinned environment before status=ready or model sampling. Family variants are related and must share a split; 90 records do not mean 90 independent families.",
+  "import_profile": "pinned-path-and-proof-v1"
+}

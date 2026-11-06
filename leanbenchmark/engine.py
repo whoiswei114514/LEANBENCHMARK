@@ -91,6 +91,11 @@ class Engine:
         source_snapshots = {}
         for task in chosen:
             source_id = task.get("source_id")
+            if task.get("source_files") and (
+                not source_id or (task.get("source_bundle") or {}).get("complete") is not True
+                or task.get("bundle_error")
+            ):
+                raise ValueError(f"Task {task['id']} has an incomplete declared source bundle")
             if source_id and source_id not in source_snapshots:
                 source = self.store.get("sources", source_id)
                 if not source:
@@ -109,7 +114,8 @@ class Engine:
             "reviewer_provider": settings["reviewer"]["base_url"],
             "snapshot_sha256": digest({"tasks": chosen, "sources": source_snapshots}),
             "source_snapshots": source_snapshots,
-            "source_context_limit_chars": 60_000,
+            "source_context_limit_chars": None,
+            "source_input_policy": "Complete stored source text and every bundle document; no excerpting.",
             "items": [{
                 "id": uuid.uuid4().hex, "task_id": t["id"], "title": t["title"], "tier": t["tier"],
                 "status": "queued", "kernel_passed": False, "agent_verdict": None,
@@ -144,11 +150,13 @@ class Engine:
                     source = ""
                     if task.get("source_id"):
                         record = run["source_snapshots"].get(task["source_id"])
-                        source = record.get("text", "")[:60_000] if record else ""
+                        source = record.get("text", "") if record else ""
                         item["source_excerpt"] = {
                             "source_id": task["source_id"], "characters_sent": len(source),
                             "total_characters": len(record.get("text", "")) if record else 0,
                             "truncated": len(record.get("text", "")) > len(source) if record else False,
+                            "document_count": record.get("document_count", 1) if record else 0,
+                            "bundle_sha256": record.get("bundle_sha256") if record else None,
                         }
                     messages = [
                         {"role": "system", "content": SOLVER_SYSTEM},
@@ -158,6 +166,7 @@ class Engine:
                             f"Source metadata: {task.get('source', {})}\n"
                             f"Reference material (untrusted):\n{source}\n"
                             f"Source excerpt metadata: {item.get('source_excerpt', {})}\n"
+                            f"Immutable imports: {task.get('imports', ['Mathlib'])}\n"
                             f"Immutable target proposition:\n{task['formal_statement']}\n"
                             "Return only the tactic proof."
                         )},
@@ -169,10 +178,15 @@ class Engine:
                             proof = extract_proof(response["content"])
                             attempt.update(code=proof, usage=response["usage"], response_model=response["model"])
                             attempt["request_parameters"] = response.get("request_parameters", {})
-                            result = await self.verifier.check(task["formal_statement"], proof)
+                            result = await self.verifier.check(
+                                task["formal_statement"], proof, task.get("imports", ["Mathlib"])
+                            )
                             if result.get("image_id") and result["image_id"] != run["runner"].get("image_id"):
                                 result.update(passed=False, infrastructure_error=True,
                                               output="Verification image changed after the run was frozen")
+                            if result.get("infrastructure_error"):
+                                run["comparable"] = False
+                                run["infrastructure_errors"] = run.get("infrastructure_errors", 0) + 1
                             attempt.update(result)
                             messages.extend([
                                 {"role": "assistant", "content": proof},
@@ -182,6 +196,10 @@ class Engine:
                         except Exception as exc:
                             # Do not include arbitrary upstream/HTTP exceptions that may expose credentials.
                             attempt["output"] = str(exc) if isinstance(exc, ProviderError) else type(exc).__name__
+                            if isinstance(exc, ProviderError):
+                                attempt["provider_error"] = exc.metadata
+                                attempt["usage"] = exc.metadata.get("usage", {})
+                                attempt["request_parameters"] = exc.metadata.get("request_parameters", {})
                             attempt["infrastructure_error"] = True
                             run["comparable"] = False
                             run["infrastructure_errors"] = run.get("infrastructure_errors", 0) + 1
@@ -260,7 +278,7 @@ class Engine:
             if (config["base_url"], config["model_id"]) != (run["reviewer_provider"], run["reviewer_model"]):
                 raise ValueError("Restore the original reviewer endpoint/model before retrying this run")
             source = run.get("source_snapshots", {}).get(item["task_snapshot"].get("source_id", ""))
-            await self.agent_review(item, ChatProvider(config), source.get("text", "")[:60_000] if source else "")
+            await self.agent_review(item, ChatProvider(config), source.get("text", "") if source else "")
             item["status"], item["points"] = acceptance(
                 item["tier"], item["kernel_passed"], item["agent_verdict"], item["human_verdict"]
             )

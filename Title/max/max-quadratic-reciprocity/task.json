@@ -1,0 +1,77 @@
+{
+  "id": "max-quadratic-reciprocity",
+  "catalogue_classification": "mathlib-landmark-not-a-modern-conjecture-completion",
+  "tier": "max",
+  "title": "Gauss's law of quadratic reciprocity",
+  "statement": "For all distinct odd natural primes p and q, the product of the Legendre symbols (p/q) and (q/p) equals (-1)^(((p-1)/2)*((q-1)/2)). The formal exponent uses natural division p/2 and q/2, which equal (p-1)/2 and (q-1)/2 for odd primes. This is the full reciprocity law, not just the special case p or q congruent to one modulo four.",
+  "formal_statement": "forall p q : Nat, Nat.Prime p -> Nat.Prime q -> p ≠ 2 -> q ≠ 2 -> p ≠ q -> legendreSym q (p : Int) * legendreSym p (q : Int) = (-1 : Int) ^ (p / 2 * (q / 2))",
+  "reference_proof": "by\n  intro p q hp hq hp2 hq2 hpq\n  letI : Fact (Nat.Prime p) := ⟨hp⟩\n  letI : Fact (Nat.Prime q) := ⟨hq⟩\n  exact legendreSym.quadratic_reciprocity hp2 hq2 hpq",
+  "imports": [
+    "Mathlib.NumberTheory.LegendreSymbol.QuadraticReciprocity",
+    "Mathlib.Data.Nat.Basic",
+    "Mathlib.Data.Int.Basic"
+  ],
+  "status": "candidate",
+  "full_eligible": false,
+  "source": {
+    "title": "Mathlib: The Law of Quadratic Reciprocity",
+    "url": "https://github.com/leanprover-community/mathlib4/blob/f897ebcf72cd16f89ab4577d0c826cd14afaafc7/Mathlib/NumberTheory/LegendreSymbol/QuadraticReciprocity.lean",
+    "raw_url": "https://raw.githubusercontent.com/leanprover-community/mathlib4/f897ebcf72cd16f89ab4577d0c826cd14afaafc7/Mathlib/NumberTheory/LegendreSymbol/QuadraticReciprocity.lean",
+    "declaration": "legendreSym.quadratic_reciprocity",
+    "revision": "f897ebcf72cd16f89ab4577d0c826cd14afaafc7",
+    "license": "Primary formalization: Apache-2.0, mathlib contributors. Original benchmark paraphrase and wrapper: repository MIT license. No paper or upstream proof body redistributed.",
+    "attribution": "Mathlib contributors; classical reciprocity law proved by Gauss. Benchmark summary and wrapper authored by AI.",
+    "accessed_at": "2026-09-14",
+    "verification_method": "Fetched the immutable GitHub raw source; checked typeclass hypotheses, the exact exponent, and the complete proof."
+  },
+  "tags": [
+    "calibration:policy-selected",
+    "fixed-catalogue",
+    "landmark-theorem",
+    "lean:v4.24.0",
+    "number-theory",
+    "paper-bundle",
+    "proof-regime:library-assisted",
+    "reference-shortcut:disclosed",
+    "scope:complete",
+    "whole-folder-input"
+  ],
+  "mathematical_status": "proved",
+  "formalization_status": "complete-declaration-in-pinned-mathlib",
+  "baseline": {
+    "lean": "v4.24.0",
+    "mathlib_commit": "f897ebcf72cd16f89ab4577d0c826cd14afaafc7",
+    "required_imports": [
+      "Mathlib"
+    ],
+    "external_dependencies": [],
+    "execution": "not-run"
+  },
+  "difficulty_rationale": "Historical-landmark max policy; the disclosed reference is library retrieval, not a reconstruction of Gauss's proof. Difficulty has not been experimentally calibrated.",
+  "readiness_notes": "The statement retains primality, oddness, and distinctness and binds all variables. Exact-wrapper compilation, transitive axiom audit, and semantic/human admission reviews are pending. No points or ready status are claimed. Full MAX source bundle is declared and must be downloaded and hash-checked before semantic or human admission; paper completeness is separate from Lean proof readiness. Full MAX source bundle is declared and must be downloaded and hash-checked before semantic or human admission; paper completeness is separate from Lean proof readiness. Full MAX source bundle is declared and must be downloaded and hash-checked before semantic or human admission; paper completeness is separate from Lean proof readiness.",
+  "origin": "curated",
+  "lean_project": "mathlib",
+  "source_files": [
+    {
+      "path": "papers/mathlib-formalization.lean",
+      "url": "https://raw.githubusercontent.com/leanprover-community/mathlib4/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/NumberTheory/LegendreSymbol/QuadraticReciprocity.lean",
+      "license": "Mathlib Apache-2.0; local reading copy is private input until rights are audited.",
+      "role": "Pinned Lean formalization source for the declared theorem",
+      "sha256": "24ffbf256f6f6f7a2617901323c2d532e2d7871c826a8b11f0580b283e994302",
+      "bytes": 6562,
+      "retrieved_at": "2026-09-21T04:49:55.034448+00:00"
+    },
+    {
+      "path": "papers/gauss-reciprocity-history.pdf",
+      "url": "https://www.numdam.org/item/JMPA_1859_2_4__401_0.pdf",
+      "license": "NUMDAM public scan; rights remain with source/publisher.",
+      "role": "Complete historical analysis of Gauss's first proof",
+      "sha256": "2f60db649eb0d8e69866c8cb1aa003735b45d624e34766604c3ded7aed2b4a90",
+      "bytes": 893971,
+      "retrieved_at": "2026-09-21T04:49:55.039449+00:00",
+      "pages": 21
+    }
+  ],
+  "source_set_scope": "Complete declared core set: pinned formalization source plus every paper, formal artifact and background document listed in source_files. Historical prerequisites outside this set are not silently claimed.",
+  "import_profile": "pinned-path-and-proof-v1"
+}

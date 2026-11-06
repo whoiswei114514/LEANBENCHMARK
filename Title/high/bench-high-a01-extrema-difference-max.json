@@ -1,0 +1,57 @@
+{
+  "id": "bench-high-a01-extrema-difference-max",
+  "tier": "high",
+  "title": "Attaining the largest separation of two functions",
+  "statement": "Let s be a nonempty compact subset of a topological space X, and let f,g:X->R be continuous. Prove that some x in s maximizes |f(y)-g(y)| over all y in s.",
+  "formal_statement": "forall (X : Type) [TopologicalSpace X] (s : Set X) (f g : X -> Real),\n          IsCompact s -> s.Nonempty -> Continuous f -> Continuous g ->\n          exists x ∈ s, forall y ∈ s, |f y - g y| <= |f x - g x|",
+  "reference_proof": "by\n          intro X inst s f g hs hn hf hg\n          have hc : Continuous (fun x => |f x - g x|) := (hf.sub hg).abs\n          obtain ⟨x, hx, hm⟩ := hs.exists_isMaxOn hn hc.continuousOn\n          exact ⟨x, hx, fun y hy => hm hy⟩",
+  "imports": [
+    "Mathlib.Topology.Order.Compact",
+    "Mathlib.Data.Real.Basic",
+    "Mathlib.Data.Set.Basic"
+  ],
+  "status": "candidate",
+  "full_eligible": true,
+  "origin": "original",
+  "lean_project": "mathlib",
+  "family_id": "high-a01-extrema",
+  "variant": 1,
+  "source": {
+    "title": "Original graduate-entrance proof exercise; pinned API references",
+    "url": "https://raw.githubusercontent.com/leanprover-community/mathlib4/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/Topology/Order/Compact.lean",
+    "api_references": [
+      "https://raw.githubusercontent.com/leanprover-community/mathlib4/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/Topology/Order/Compact.lean"
+    ],
+    "license": "Original exercise and reference wrapper: repository MIT; Mathlib: Apache-2.0.",
+    "attribution": "AI-authored original formulation and proof wrapper; no examination provenance claimed.",
+    "accessed_at": "2026-09-17"
+  },
+  "tags": [
+    "original-exam-style",
+    "analysis",
+    "family:high-a01-extrema",
+    "split-group:high-a01-extrema",
+    "variant:01",
+    "related-variants-not-independent",
+    "proof-regime:library-assisted",
+    "difficulty:graduate-entrance-provisional",
+    "calibration:non-empirical",
+    "lean:4.33.1",
+    "mathlib:0df444a360eaa60ab8c11dca51a86af692955474"
+  ],
+  "difficulty_review": {
+    "actor": "AI",
+    "empirical": false,
+    "tier": "high",
+    "reason": "Requires compactness, continuity of a derived function, attainment, and a global bound or strict uniform gap; graduate-entrance analysis scope."
+  },
+  "reference_validation": {
+    "status": "pending",
+    "live_compiled": false,
+    "responsible": "main",
+    "lean_version": "4.33.1",
+    "mathlib_commit": "0df444a360eaa60ab8c11dca51a86af692955474"
+  },
+  "readiness_notes": "Closed-Prop target with explicit type and instance binders; prose describes exactly that target. AI topic-level difficulty judgment only, not empirical calibration or examination authentication. Full eligibility is a requested curation flag, not a compile receipt. Main must live-compile this exact target and tactic proof and audit dependencies on the pinned environment before status=ready or model sampling. Family variants are related and must share a split; 90 records do not mean 90 independent families.",
+  "import_profile": "pinned-path-and-proof-v1"
+}

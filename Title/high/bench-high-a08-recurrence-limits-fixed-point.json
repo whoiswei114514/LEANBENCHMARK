@@ -1,0 +1,59 @@
+{
+  "id": "bench-high-a08-recurrence-limits-fixed-point",
+  "tier": "high",
+  "title": "A convergent continuous iteration ends at a fixed point",
+  "statement": "If continuous f:R->R and a real sequence u satisfy u(n+1)=f(u(n)) and u tends to l, prove f(l)=l.",
+  "formal_statement": "forall (f : Real -> Real) (u : Nat -> Real) (l : Real),\n          Continuous f -> Filter.Tendsto u Filter.atTop (nhds l) ->\n          (forall n, u (n+1) = f (u n)) -> f l = l",
+  "reference_proof": "by\n          intro f u l hf hu hr\n          have hs : Filter.Tendsto (fun n => u (n+1)) Filter.atTop (nhds l) :=\n            hu.comp (Filter.tendsto_add_atTop_nat 1)\n          have hc := (hf.tendsto l).comp hu\n          exact tendsto_nhds_unique hc (by simpa only [hr] using hs)",
+  "imports": [
+    "Mathlib.Topology.UniformSpace.Cauchy",
+    "Mathlib.Order.Filter.AtTopBot.Basic",
+    "Mathlib.Data.Nat.Basic",
+    "Mathlib.Data.Real.Basic"
+  ],
+  "status": "candidate",
+  "full_eligible": true,
+  "origin": "original",
+  "lean_project": "mathlib",
+  "family_id": "high-a08-recurrence-limits",
+  "variant": 2,
+  "source": {
+    "title": "Original graduate-entrance proof exercise; pinned API references",
+    "url": "https://raw.githubusercontent.com/leanprover-community/mathlib4/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/Topology/UniformSpace/Cauchy.lean",
+    "api_references": [
+      "https://raw.githubusercontent.com/leanprover-community/mathlib4/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/Topology/UniformSpace/Cauchy.lean",
+      "https://raw.githubusercontent.com/leanprover-community/mathlib4/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/Order/Filter/AtTopBot/Basic.lean"
+    ],
+    "license": "Original exercise and reference wrapper: repository MIT; Mathlib: Apache-2.0.",
+    "attribution": "AI-authored original formulation and proof wrapper; no examination provenance claimed.",
+    "accessed_at": "2026-09-17"
+  },
+  "tags": [
+    "original-exam-style",
+    "analysis",
+    "family:high-a08-recurrence-limits",
+    "split-group:high-a08-recurrence-limits",
+    "variant:02",
+    "related-variants-not-independent",
+    "proof-regime:library-assisted",
+    "difficulty:graduate-entrance-provisional",
+    "calibration:non-empirical",
+    "lean:4.33.1",
+    "mathlib:0df444a360eaa60ab8c11dca51a86af692955474"
+  ],
+  "difficulty_review": {
+    "actor": "AI",
+    "empirical": false,
+    "tier": "high",
+    "reason": "Requires invariance of a limit under index shift, continuity, and uniqueness of limits before deriving an algebraic or fixed-point constraint."
+  },
+  "reference_validation": {
+    "status": "pending",
+    "live_compiled": false,
+    "responsible": "main",
+    "lean_version": "4.33.1",
+    "mathlib_commit": "0df444a360eaa60ab8c11dca51a86af692955474"
+  },
+  "readiness_notes": "Closed-Prop target with explicit type and instance binders; prose describes exactly that target. AI topic-level difficulty judgment only, not empirical calibration or examination authentication. Full eligibility is a requested curation flag, not a compile receipt. Main must live-compile this exact target and tactic proof and audit dependencies on the pinned environment before status=ready or model sampling. Family variants are related and must share a split; 90 records do not mean 90 independent families.",
+  "import_profile": "pinned-path-and-proof-v1"
+}

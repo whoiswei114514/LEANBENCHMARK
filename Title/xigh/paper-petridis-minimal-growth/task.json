@@ -1,0 +1,96 @@
+{
+  "id": "paper-petridis-minimal-growth",
+  "tier": "xhigh",
+  "title": "Petridis's minimal-growth triple-product inequality",
+  "statement": "Let A be a nonempty finite subset of an arbitrary group, with minimal right-growth by B among its subsets. For every finite C prove |CAB| |A| <= |AB| |CA|. Minimal growth is written with cleared denominators.",
+  "formal_statement": "forall (G : Type) [Group G] [DecidableEq G],\n  letI : Monoid (Finset G) := Finset.monoid\n  forall A B C : Finset G, A.Nonempty ->\n  (forall A' : Finset G, A' ⊆ A -> (A * B).card * A'.card <= (A' * B).card * A.card) ->\n  (C * A * B).card * A.card <= (A * B).card * (C * A).card",
+  "reference_proof": "by\n  intro G instGroup instDec\n  letI : Monoid (Finset G) := Finset.monoid\n  dsimp only\n  intro A B C hA h\n  exact Finset.pluennecke_petridis_inequality_mul C h",
+  "imports": [
+    "Mathlib.Combinatorics.Additive.PluenneckeRuzsa",
+    "Mathlib.Algebra.BigOperators.Group.Finset.Basic"
+  ],
+  "status": "candidate",
+  "full_eligible": true,
+  "source": {
+    "title": "New Proofs of Plunnecke-type Estimates for Product Sets in Groups",
+    "url": "https://arxiv.org/pdf/1101.3507",
+    "primary_paper_urls": [
+      "https://arxiv.org/pdf/1101.3507"
+    ],
+    "authors": [
+      "Giorgis Petridis"
+    ],
+    "published": "2011",
+    "publication": "arXiv:1101.3507v3, 24 June 2011; Mathematika 58 (2012), 31-44",
+    "locator": "Proposition 2.1, pp. 5-6",
+    "claim_scope": "Complete stated claim, with all quantifiers and hypotheses retained.",
+    "license": "Original task summary/wrapper: repository MIT. Mathlib: Apache-2.0. Paper rights are separate; see each source_files entry.",
+    "attribution": "Research authors listed per source; mathlib contributors; original benchmark paraphrase and wrapper by AI curator.",
+    "accessed_at": "2026-09-17",
+    "paper_family": "petridis2011",
+    "references": [
+      {
+        "title": "Pinned mathlib declaration source",
+        "url": "https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/Combinatorics/Additive/PluenneckeRuzsa.lean"
+      }
+    ],
+    "raw_url": "https://raw.githubusercontent.com/leanprover-community/mathlib4/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/Combinatorics/Additive/PluenneckeRuzsa.lean",
+    "declarations": [
+      "Finset.pluennecke_petridis_inequality_mul"
+    ],
+    "verification_method": "Primary paper claim inspected; pinned declaration signature inspected. This is not a kernel-verification receipt."
+  },
+  "source_files": [
+    {
+      "path": "papers/a.pdf",
+      "url": "https://arxiv.org/pdf/1101.3507",
+      "sha256": "f1f886a3780f2722ce9ba2e45589d32dd7374047f2136caae6978672ed0aa872",
+      "license": "Author-submitted arXiv preprint; no blanket redistribution permission inferred. Keep the downloaded PDF private and publish its link/hash manifest only.",
+      "paper_id": "petridis2011",
+      "title": "New Proofs of Plunnecke-type Estimates for Product Sets in Groups",
+      "authors": [
+        "Giorgis Petridis"
+      ],
+      "published": "2011",
+      "publication": "arXiv:1101.3507v3, 24 June 2011; Mathematika 58 (2012), 31-44",
+      "bytes": 160637,
+      "pages": 15,
+      "accessed_at": "2026-09-17",
+      "extraction_notes": "PDF text; inspect formulas against the page image when necessary",
+      "redistribution": "private-input-only"
+    }
+  ],
+  "difficulty_review": {
+    "actor": "AI curator",
+    "empirical": false,
+    "tier": "xhigh",
+    "verdict": "provisional-paper-scope-admission",
+    "rationale": "The paper's central noncommutative minimal-growth proposition, uniformly for all translating sets.",
+    "calibration": "Not measured. Research provenance is not evidence of solver difficulty.",
+    "proof_regime": "library-assisted",
+    "whole_theorem_retrieval_allowed": true,
+    "reference_shortcut_disclosed": true,
+    "paper_family": "petridis2011",
+    "reviewed_at": "2026-09-17"
+  },
+  "tags": [
+    "paper-backed",
+    "research-paper",
+    "calibration:provisional",
+    "proof-regime:library-assisted",
+    "reference-shortcut:disclosed",
+    "paperfamily:petridis2011"
+  ],
+  "baseline": {
+    "lean": "v4.33.1",
+    "mathlib_commit": "0df444a360eaa60ab8c11dca51a86af692955474",
+    "external_dependencies": [],
+    "execution": "not-run",
+    "axiom_audit": "not-run"
+  },
+  "formalization_status": "closed-target-and-reference-await-pinned-compilation",
+  "readiness_notes": "Full-eligible means nominated for the full-run quota, not ready/passed. Requires pinned kernel elaboration, allowlisted-axiom audit and independent admission review. Read every source file in this folder; do not silently truncate or accept an image-only PDF as empty text.",
+  "origin": "curated",
+  "lean_project": "mathlib",
+  "import_profile": "pinned-path-and-proof-v1"
+}

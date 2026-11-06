@@ -17,6 +17,6 @@ COPY Title /app/Title
 COPY --from=frontend /frontend/dist /app/frontend/dist
 ENV DATA_DIR=/data
 USER benchmark
-EXPOSE 8080
-HEALTHCHECK --interval=30s --timeout=5s CMD python -c "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8080/health')"
-CMD ["uvicorn", "leanbenchmark.app:app", "--host", "0.0.0.0", "--port", "8080", "--no-access-log"]
+EXPOSE 18765
+HEALTHCHECK --interval=30s --timeout=5s CMD python -c "import urllib.request; urllib.request.urlopen('http://127.0.0.1:18765/health')"
+CMD ["uvicorn", "leanbenchmark.app:app", "--host", "0.0.0.0", "--port", "18765", "--no-access-log"]

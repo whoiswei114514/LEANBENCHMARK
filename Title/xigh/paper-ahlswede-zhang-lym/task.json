@@ -1,0 +1,99 @@
+{
+  "id": "paper-ahlswede-zhang-lym",
+  "tier": "xhigh",
+  "title": "LYM weighted antichain inequality",
+  "statement": "For every antichain F in the Boolean lattice of an arbitrary finite ground set of size n, the sum of 1/choose(n,|S|) over S in F is at most one. All ranks are allowed; this is not just a single uniform layer.",
+  "formal_statement": "forall (A : Type) [Fintype A] (F : Finset (Finset A)),\n  IsAntichain (fun s t : Finset A => s ⊆ t) (F : Set (Finset A)) ->\n  F.sum (fun s => ((Fintype.card A).choose s.card : Rat)⁻¹) <= 1",
+  "reference_proof": "by\n  intro A instFin F hF\n  exact Finset.lubell_yamamoto_meshalkin_inequality_sum_inv_choose hF",
+  "imports": [
+    "Mathlib.Combinatorics.SetFamily.LYM",
+    "Mathlib.Algebra.BigOperators.Group.Finset.Basic",
+    "Mathlib.Data.Set.Basic"
+  ],
+  "status": "candidate",
+  "full_eligible": true,
+  "source": {
+    "title": "An Identity in Combinatorial Extremal Theory",
+    "url": "https://www.math.uni-bielefeld.de/ahlswede/homepage/public/65.pdf",
+    "primary_paper_urls": [
+      "https://www.math.uni-bielefeld.de/ahlswede/homepage/public/65.pdf"
+    ],
+    "authors": [
+      "Rudolf Ahlswede",
+      "Zhen Zhang"
+    ],
+    "published": "1990",
+    "publication": "Advances in Mathematics 80, 137-151",
+    "locator": "Proof of Theorem 1, printed p. 138, displayed reciprocal-binomial sum; equivalent layer form (2.1), p. 139",
+    "claim_scope": "The empty family and the antichain consisting of the empty set are also handled.",
+    "license": "Original task summary/wrapper: repository MIT. Mathlib: Apache-2.0. Paper rights are separate; see each source_files entry.",
+    "attribution": "Research authors listed per source; mathlib contributors; original benchmark paraphrase and wrapper by AI curator.",
+    "accessed_at": "2026-09-17",
+    "paper_family": "ahlswede-zhang1990",
+    "references": [
+      {
+        "title": "Pinned mathlib declaration source",
+        "url": "https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/Combinatorics/SetFamily/LYM.lean"
+      }
+    ],
+    "raw_url": "https://raw.githubusercontent.com/leanprover-community/mathlib4/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/Combinatorics/SetFamily/LYM.lean",
+    "declarations": [
+      "Finset.lubell_yamamoto_meshalkin_inequality_sum_inv_choose"
+    ],
+    "verification_method": "Primary paper claim inspected; pinned declaration signature inspected. This is not a kernel-verification receipt."
+  },
+  "source_files": [
+    {
+      "path": "papers/a.pdf",
+      "url": "https://www.math.uni-bielefeld.de/ahlswede/homepage/public/65.pdf",
+      "sha256": "ebbc8cbca4cb24c0ba97e4ce3e8dc952b34bf5f0e47915431d08d38be6c26534",
+      "license": "Copyright retained by the authors/publisher. Publicly accessible primary-host copy; no redistribution permission inferred. PDF is a local, private research input, not covered by the repository MIT license. Publish the link/hash manifest only.",
+      "paper_id": "ahlswede-zhang1990",
+      "title": "An Identity in Combinatorial Extremal Theory",
+      "authors": [
+        "Rudolf Ahlswede",
+        "Zhen Zhang"
+      ],
+      "published": "1990",
+      "publication": "Advances in Mathematics 80, 137-151",
+      "bytes": 525156,
+      "pages": 15,
+      "accessed_at": "2026-09-17",
+      "extraction_notes": "Image-only scan: all 15 pages require rendering/OCR, not empty-text acceptance. Claim locators on printed pp. 137-139 checked visually.",
+      "redistribution": "private-input-only"
+    }
+  ],
+  "difficulty_review": {
+    "actor": "AI curator",
+    "empirical": false,
+    "tier": "xhigh",
+    "verdict": "provisional-paper-scope-admission",
+    "rationale": "Complete rank-weighted antichain inequality, strictly more information than a cardinality bound.",
+    "calibration": "Not measured. Research provenance is not evidence of solver difficulty.",
+    "proof_regime": "library-assisted",
+    "whole_theorem_retrieval_allowed": true,
+    "reference_shortcut_disclosed": true,
+    "paper_family": "ahlswede-zhang1990",
+    "reviewed_at": "2026-09-17"
+  },
+  "tags": [
+    "paper-backed",
+    "research-paper",
+    "calibration:provisional",
+    "proof-regime:library-assisted",
+    "reference-shortcut:disclosed",
+    "paperfamily:ahlswede-zhang1990"
+  ],
+  "baseline": {
+    "lean": "v4.33.1",
+    "mathlib_commit": "0df444a360eaa60ab8c11dca51a86af692955474",
+    "external_dependencies": [],
+    "execution": "not-run",
+    "axiom_audit": "not-run"
+  },
+  "formalization_status": "closed-target-and-reference-await-pinned-compilation",
+  "readiness_notes": "Full-eligible means nominated for the full-run quota, not ready/passed. Requires pinned kernel elaboration, allowlisted-axiom audit and independent admission review. Read every source file in this folder; do not silently truncate or accept an image-only PDF as empty text.",
+  "origin": "curated",
+  "lean_project": "mathlib",
+  "import_profile": "pinned-path-and-proof-v1"
+}

@@ -1,0 +1,29 @@
+{
+  "schema": "paper-source-manifest-v1",
+  "task_id": "paper-tao-signed-product-growth",
+  "paper_family": "tao2008",
+  "claim_locator": "Lemma 3.4 and its induction, p. 6, in the discrete setting of Example 2.3",
+  "claim_scope": "Explicit higher-product (m >= 3) form of the paper's K^O_m(1) result. The exponent 3(m-2) comes from pinned mathlib, not a numerical claim printed in Tao. Lengths 1 and 2 and the continuous version are not asserted as this target.",
+  "source_files": [
+    {
+      "path": "papers/a.pdf",
+      "url": "https://arxiv.org/pdf/math/0601431",
+      "sha256": "83391838b6bf3165f5f7addfc3821ff412d6fa3d5fc11eb1f3d7fa8a7c39ef9d",
+      "license": "Author-submitted arXiv preprint; no blanket redistribution permission inferred. Keep the downloaded PDF private and publish its link/hash manifest only.",
+      "paper_id": "tao2008",
+      "title": "Product set estimates for non-commutative groups",
+      "authors": [
+        "Terence Tao"
+      ],
+      "published": "2008",
+      "publication": "Combinatorica 28, 547-594; arXiv:math/0601431v3, 26 October 2011",
+      "bytes": 346916,
+      "pages": 38,
+      "accessed_at": "2026-09-17",
+      "extraction_notes": "PDF text; inspect formulas against the page image when necessary",
+      "redistribution": "private-input-only"
+    }
+  ],
+  "copyright_policy": "The manifest and original summary are public. Do not commit private-input-only PDFs or extracted paper text.",
+  "folder_reading_policy": "Read every listed file completely. Image-only pages require OCR or image rendering. A text-extraction failure is not an empty paper."
+}

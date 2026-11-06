@@ -16,6 +16,7 @@ dependencies = [
   "pydantic==2.13.5",
   "python-multipart==0.0.32",
   "pypdf==6.18.1",
+  "fonttools==4.65.0",
   "cryptography==50.0.1",
   "defusedxml==0.7.1",
 ]

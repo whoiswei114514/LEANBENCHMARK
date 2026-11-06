@@ -22,7 +22,7 @@ try:
     env = os.environ.copy()
     env["LEAN_PATH"] = pathlib.Path("/opt/lean-path").read_text().strip()
     result = subprocess.run(
-        [os.getenv("LEAN_BINARY", "/opt/elan/bin/lean"), str(path)], cwd="/opt/mathlib", env=env,
+        [os.getenv("LEAN_BINARY", "/opt/elan/bin/lean"), "-j4", str(path)], cwd="/opt/mathlib", env=env,
         stdout=subprocess.PIPE, stderr=subprocess.STDOUT, timeout=100,
     )
     sys.stdout.buffer.write(result.stdout[:64_000])

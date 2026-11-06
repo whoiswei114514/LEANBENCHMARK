@@ -1,0 +1,59 @@
+{
+  "id": "bench-high-a02-compact-images-two-sided-bound",
+  "tier": "high",
+  "title": "Continuous compact images admit two-sided bounds",
+  "statement": "If s is a compact subset of a topological space X and f:X->R is continuous, prove that there exist reals a,b such that a<=f(x)<=b for every x in s. No nonemptiness of s is assumed.",
+  "formal_statement": "forall (X : Type) [TopologicalSpace X] (s : Set X) (f : X -> Real),\n          IsCompact s -> Continuous f ->\n          exists a b : Real, forall x ∈ s, a <= f x ∧ f x <= b",
+  "reference_proof": "by\n          intro X inst s f hs hf\n          have hc := hs.image hf\n          obtain ⟨a, ha⟩ := hc.bddBelow\n          obtain ⟨b, hb⟩ := hc.bddAbove\n          refine ⟨a, b, ?_⟩\n          intro x hx\n          have hm : f x ∈ f '' s := ⟨x, hx, rfl⟩\n          exact ⟨ha hm, hb hm⟩",
+  "imports": [
+    "Mathlib.Topology.Order.Compact",
+    "Mathlib.Topology.Separation.Hausdorff",
+    "Mathlib.Data.Real.Basic",
+    "Mathlib.Data.Set.Basic"
+  ],
+  "status": "candidate",
+  "full_eligible": true,
+  "origin": "original",
+  "lean_project": "mathlib",
+  "family_id": "high-a02-compact-images",
+  "variant": 2,
+  "source": {
+    "title": "Original graduate-entrance proof exercise; pinned API references",
+    "url": "https://raw.githubusercontent.com/leanprover-community/mathlib4/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/Topology/Order/Compact.lean",
+    "api_references": [
+      "https://raw.githubusercontent.com/leanprover-community/mathlib4/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/Topology/Order/Compact.lean",
+      "https://raw.githubusercontent.com/leanprover-community/mathlib4/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/Topology/Separation/Hausdorff.lean"
+    ],
+    "license": "Original exercise and reference wrapper: repository MIT; Mathlib: Apache-2.0.",
+    "attribution": "AI-authored original formulation and proof wrapper; no examination provenance claimed.",
+    "accessed_at": "2026-09-17"
+  },
+  "tags": [
+    "original-exam-style",
+    "analysis",
+    "family:high-a02-compact-images",
+    "split-group:high-a02-compact-images",
+    "variant:02",
+    "related-variants-not-independent",
+    "proof-regime:library-assisted",
+    "difficulty:graduate-entrance-provisional",
+    "calibration:non-empirical",
+    "lean:4.33.1",
+    "mathlib:0df444a360eaa60ab8c11dca51a86af692955474"
+  ],
+  "difficulty_review": {
+    "actor": "AI",
+    "empirical": false,
+    "tier": "high",
+    "reason": "Combines continuous image compactness with separation or order boundedness; arbitrary spaces and sets, not a numerical continuity check."
+  },
+  "reference_validation": {
+    "status": "pending",
+    "live_compiled": false,
+    "responsible": "main",
+    "lean_version": "4.33.1",
+    "mathlib_commit": "0df444a360eaa60ab8c11dca51a86af692955474"
+  },
+  "readiness_notes": "Closed-Prop target with explicit type and instance binders; prose describes exactly that target. AI topic-level difficulty judgment only, not empirical calibration or examination authentication. Full eligibility is a requested curation flag, not a compile receipt. Main must live-compile this exact target and tactic proof and audit dependencies on the pinned environment before status=ready or model sampling. Family variants are related and must share a split; 90 records do not mean 90 independent families.",
+  "import_profile": "pinned-path-and-proof-v1"
+}

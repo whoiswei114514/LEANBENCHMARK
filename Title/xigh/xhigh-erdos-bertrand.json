@@ -3,21 +3,32 @@
   "tier": "xhigh",
   "title": "Bertrand's postulate: Erdos's elementary paper proof",
   "statement": "For every positive natural integer n, there is a prime p satisfying n < p <= 2*n. For n > 1 the upper endpoint cannot itself be prime, so this is the usual strict-interval Bertrand theorem; n=1 is correctly handled by p=2. The task concerns the complete theorem, not just its sufficiently-large-n estimate.",
-  "formal_statement": "forall n : Nat, 0 < n -> exists p : Nat, Nat.Prime p \u2227 n < p \u2227 p <= 2 * n",
+  "formal_statement": "forall n : Nat, 0 < n -> exists p : Nat, Nat.Prime p ∧ n < p ∧ p <= 2 * n",
   "reference_proof": "by\n  intro n hn\n  exact Nat.exists_prime_lt_and_le_two_mul n (Nat.ne_of_gt hn)",
-  "imports": ["Mathlib"],
+  "imports": [
+    "Mathlib.NumberTheory.Bertrand",
+    "Mathlib.Data.Nat.Basic"
+  ],
   "status": "candidate",
   "full_eligible": false,
   "source": {
     "title": "Beweis eines Satzes von Tschebyschef",
     "url": "https://www.renyi.hu/~p_erdos/1932-01.pdf",
-    "authors": ["Paul Erdos"],
+    "authors": [
+      "Paul Erdos"
+    ],
     "published": "1932",
     "publication": "Acta Scientiarum Mathematicarum (Szeged) 5, 194-198",
     "locator": "Opening theorem and its elementary proof, pp. 194-198",
     "references": [
-      {"title": "Author's collected-papers institutional index", "url": "https://www.renyi.hu/~p_erdos/Erdos.html"},
-      {"title": "Pinned mathlib proof", "url": "https://github.com/leanprover-community/mathlib4/blob/f897ebcf72cd16f89ab4577d0c826cd14afaafc7/Mathlib/NumberTheory/Bertrand.lean"}
+      {
+        "title": "Author's collected-papers institutional index",
+        "url": "https://www.renyi.hu/~p_erdos/Erdos.html"
+      },
+      {
+        "title": "Pinned mathlib proof",
+        "url": "https://github.com/leanprover-community/mathlib4/blob/f897ebcf72cd16f89ab4577d0c826cd14afaafc7/Mathlib/NumberTheory/Bertrand.lean"
+      }
     ],
     "raw_url": "https://raw.githubusercontent.com/leanprover-community/mathlib4/f897ebcf72cd16f89ab4577d0c826cd14afaafc7/Mathlib/NumberTheory/Bertrand.lean",
     "declaration": "Nat.exists_prime_lt_and_le_two_mul",
@@ -26,11 +37,24 @@
     "accessed_at": "2026-09-14",
     "verification_method": "Retrieved original five-page institutional PDF in memory, checked title and opening theorem, and inspected the exact pinned mathlib declaration and proof."
   },
-  "tags": ["number-theory", "paper-backed", "calibration:provisional", "proof-regime:library-assisted", "reference-shortcut:disclosed", "family:bertrand"],
+  "tags": [
+    "number-theory",
+    "paper-backed",
+    "calibration:provisional",
+    "proof-regime:library-assisted",
+    "reference-shortcut:disclosed",
+    "family:bertrand"
+  ],
   "difficulty_rationale": "Accessible elementary research-paper proof, suitable for consideration as xhigh after calibration. With Mathlib imported this instance permits whole-theorem retrieval; no claim of proving Erdos's argument from first principles is made.",
   "formalization_status": "complete-declaration-in-pinned-mathlib",
-  "baseline": {"lean": "v4.24.0", "mathlib_commit": "f897ebcf72cd16f89ab4577d0c826cd14afaafc7", "external_dependencies": [], "execution": "not-run"},
+  "baseline": {
+    "lean": "v4.24.0",
+    "mathlib_commit": "f897ebcf72cd16f89ab4577d0c826cd14afaafc7",
+    "external_dependencies": [],
+    "execution": "not-run"
+  },
   "readiness_notes": "Exact target and reference are present but uncompiled here. Requires pinned-runner axiom audit and independent agent admission review. Retain full_eligible=false until difficulty and source fidelity are approved.",
   "origin": "curated",
-  "lean_project": "mathlib"
+  "lean_project": "mathlib",
+  "import_profile": "pinned-path-and-proof-v1"
 }

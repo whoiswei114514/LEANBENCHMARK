@@ -1,0 +1,59 @@
+{
+  "id": "bench-high-c03-trace-scalar-obstruction",
+  "tier": "high",
+  "title": "A scalar matrix commutator must be zero",
+  "statement": "For real (n+1)-by-(n+1) matrices A,B and a real c, prove A*B-B*A=c*I implies c=0.",
+  "formal_statement": "forall (n : Nat) (A B : Matrix (Fin (n+1)) (Fin (n+1)) Real) (c : Real),\n          A*B-B*A = c • (1 : Matrix (Fin (n+1)) (Fin (n+1)) Real) -> c = 0",
+  "reference_proof": "by\n          intro n A B c h\n          have ht := congrArg Matrix.trace h\n          simp only [Matrix.trace_sub, Matrix.trace_smul, Matrix.trace_one,\n            Fintype.card_fin, smul_eq_mul] at ht\n          have hc := Matrix.trace_mul_comm A B\n          have hz : c * ((n+1 : Nat) : Real) = 0 := by linarith\n          have hn : ((n+1 : Nat) : Real) ≠ 0 := by positivity\n          exact (mul_eq_zero.mp hz).resolve_right hn",
+  "imports": [
+    "Mathlib.LinearAlgebra.Matrix.Trace",
+    "Mathlib.Data.Nat.Basic",
+    "Mathlib.Data.Real.Basic",
+    "Mathlib.Tactic.Linarith",
+    "Mathlib.Tactic.Positivity"
+  ],
+  "status": "candidate",
+  "full_eligible": true,
+  "origin": "original",
+  "lean_project": "mathlib",
+  "family_id": "high-c03-trace",
+  "variant": 2,
+  "source": {
+    "title": "Original graduate-entrance proof exercise; pinned API references",
+    "url": "https://raw.githubusercontent.com/leanprover-community/mathlib4/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/LinearAlgebra/Matrix/Trace.lean",
+    "api_references": [
+      "https://raw.githubusercontent.com/leanprover-community/mathlib4/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/LinearAlgebra/Matrix/Trace.lean"
+    ],
+    "license": "Original exercise and reference wrapper: repository MIT; Mathlib: Apache-2.0.",
+    "attribution": "AI-authored original formulation and proof wrapper; no examination provenance claimed.",
+    "accessed_at": "2026-09-17"
+  },
+  "tags": [
+    "original-exam-style",
+    "linear-algebra",
+    "family:high-c03-trace",
+    "split-group:high-c03-trace",
+    "variant:02",
+    "related-variants-not-independent",
+    "proof-regime:library-assisted",
+    "difficulty:graduate-entrance-provisional",
+    "calibration:non-empirical",
+    "lean:4.33.1",
+    "mathlib:0df444a360eaa60ab8c11dca51a86af692955474"
+  ],
+  "difficulty_review": {
+    "actor": "AI",
+    "empirical": false,
+    "tier": "high",
+    "reason": "Uses trace cyclicity to prove invariance and rule out a scalar commutator in positive dimension; quantified matrix results, not numerical traces."
+  },
+  "reference_validation": {
+    "status": "pending",
+    "live_compiled": false,
+    "responsible": "main",
+    "lean_version": "4.33.1",
+    "mathlib_commit": "0df444a360eaa60ab8c11dca51a86af692955474"
+  },
+  "readiness_notes": "Closed-Prop target with explicit type and instance binders; prose describes exactly that target. AI topic-level difficulty judgment only, not empirical calibration or examination authentication. Full eligibility is a requested curation flag, not a compile receipt. Main must live-compile this exact target and tactic proof and audit dependencies on the pinned environment before status=ready or model sampling. Family variants are related and must share a split; 90 records do not mean 90 independent families.",
+  "import_profile": "pinned-path-and-proof-v1"
+}

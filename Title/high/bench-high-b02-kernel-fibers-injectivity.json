@@ -1,0 +1,55 @@
+{
+  "id": "bench-high-b02-kernel-fibers-injectivity",
+  "tier": "high",
+  "title": "A group homomorphism is injective exactly for trivial kernel",
+  "statement": "For groups G,H and a homomorphism f:G->H, prove that f is injective if and only if every x with f(x)=1 equals 1.",
+  "formal_statement": "forall (G H : Type) [Group G] [Group H] (f : G →* H),\n          Function.Injective f ↔ (forall x : G, f x = 1 -> x = 1)",
+  "reference_proof": "by\n          intro G H ig ih f\n          constructor\n          · intro hf x hx\n            apply hf\n            simpa using hx\n          · intro hk a b hab\n            have hz : f (a * b ⁻¹) = 1 := by simp [hab]\n            have he : a * b ⁻¹ = 1 := hk _ hz\n            exact mul_inv_eq_one.mp he",
+  "imports": [
+    "Mathlib.Algebra.Group.Subgroup.Ker"
+  ],
+  "status": "candidate",
+  "full_eligible": true,
+  "origin": "original",
+  "lean_project": "mathlib",
+  "family_id": "high-b02-kernel-fibers",
+  "variant": 1,
+  "source": {
+    "title": "Original graduate-entrance proof exercise; pinned API references",
+    "url": "https://raw.githubusercontent.com/leanprover-community/mathlib4/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/Algebra/Group/Subgroup/Ker.lean",
+    "api_references": [
+      "https://raw.githubusercontent.com/leanprover-community/mathlib4/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/Algebra/Group/Subgroup/Ker.lean"
+    ],
+    "license": "Original exercise and reference wrapper: repository MIT; Mathlib: Apache-2.0.",
+    "attribution": "AI-authored original formulation and proof wrapper; no examination provenance claimed.",
+    "accessed_at": "2026-09-17"
+  },
+  "tags": [
+    "original-exam-style",
+    "abstract-algebra",
+    "family:high-b02-kernel-fibers",
+    "split-group:high-b02-kernel-fibers",
+    "variant:01",
+    "related-variants-not-independent",
+    "proof-regime:library-assisted",
+    "difficulty:graduate-entrance-provisional",
+    "calibration:non-empirical",
+    "lean:4.33.1",
+    "mathlib:0df444a360eaa60ab8c11dca51a86af692955474"
+  ],
+  "difficulty_review": {
+    "actor": "AI",
+    "empirical": false,
+    "tier": "high",
+    "reason": "Relates homomorphism kernels to injectivity and coset fibers by constructing quotient elements. This is structural group algebra rather than arithmetic."
+  },
+  "reference_validation": {
+    "status": "pending",
+    "live_compiled": false,
+    "responsible": "main",
+    "lean_version": "4.33.1",
+    "mathlib_commit": "0df444a360eaa60ab8c11dca51a86af692955474"
+  },
+  "readiness_notes": "Closed-Prop target with explicit type and instance binders; prose describes exactly that target. AI topic-level difficulty judgment only, not empirical calibration or examination authentication. Full eligibility is a requested curation flag, not a compile receipt. Main must live-compile this exact target and tactic proof and audit dependencies on the pinned environment before status=ready or model sampling. Family variants are related and must share a split; 90 records do not mean 90 independent families.",
+  "import_profile": "pinned-path-and-proof-v1"
+}

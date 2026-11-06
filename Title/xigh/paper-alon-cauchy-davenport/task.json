@@ -1,0 +1,97 @@
+{
+  "id": "paper-alon-cauchy-davenport",
+  "tier": "xhigh",
+  "title": "Cauchy-Davenport with the sharp prime-modulus cutoff",
+  "statement": "For every prime p and nonempty subsets A and B of Z/pZ, prove |A+B| >= min(p, |A|+|B|-1). The saturating case at p is included.",
+  "formal_statement": "forall (p : Nat), p.Prime -> forall A B : Finset (ZMod p),\n  A.Nonempty -> B.Nonempty ->\n  min p (A.card + B.card - 1) <= (Finset.image₂ (fun a b => a + b) A B).card",
+  "reference_proof": "by\n  intro p hp A B hA hB\n  exact ZMod.cauchy_davenport hp hA hB",
+  "imports": [
+    "Mathlib.Combinatorics.Additive.CauchyDavenport",
+    "Mathlib.Data.Nat.Basic",
+    "Mathlib.Algebra.BigOperators.Group.Finset.Basic"
+  ],
+  "status": "candidate",
+  "full_eligible": true,
+  "source": {
+    "title": "Combinatorial Nullstellensatz",
+    "url": "https://web.math.princeton.edu/~nalon/PDFS/null2.pdf",
+    "primary_paper_urls": [
+      "https://web.math.princeton.edu/~nalon/PDFS/null2.pdf"
+    ],
+    "authors": [
+      "Noga Alon"
+    ],
+    "published": "1999",
+    "publication": "Combinatorics, Probability and Computing 8, 7-29; author manuscript, 26 PDF pages",
+    "locator": "Theorem 3.2, manuscript pp. 4-5",
+    "claim_scope": "Complete stated claim, with all quantifiers and hypotheses retained.",
+    "license": "Original task summary/wrapper: repository MIT. Mathlib: Apache-2.0. Paper rights are separate; see each source_files entry.",
+    "attribution": "Research authors listed per source; mathlib contributors; original benchmark paraphrase and wrapper by AI curator.",
+    "accessed_at": "2026-09-17",
+    "paper_family": "alon1999",
+    "references": [
+      {
+        "title": "Pinned mathlib declaration source",
+        "url": "https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/Combinatorics/Additive/CauchyDavenport.lean"
+      }
+    ],
+    "raw_url": "https://raw.githubusercontent.com/leanprover-community/mathlib4/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/Combinatorics/Additive/CauchyDavenport.lean",
+    "declarations": [
+      "ZMod.cauchy_davenport"
+    ],
+    "verification_method": "Primary paper claim inspected; pinned declaration signature inspected. This is not a kernel-verification receipt."
+  },
+  "source_files": [
+    {
+      "path": "papers/a.pdf",
+      "url": "https://web.math.princeton.edu/~nalon/PDFS/null2.pdf",
+      "sha256": "5933068242b0ecc6bba6944bf6d396492bb31c630d4cd7616e477b0a3e1646b7",
+      "license": "Copyright retained by the authors/publisher. Publicly accessible primary-host copy; no redistribution permission inferred. PDF is a local, private research input, not covered by the repository MIT license. Publish the link/hash manifest only.",
+      "paper_id": "alon1999",
+      "title": "Combinatorial Nullstellensatz",
+      "authors": [
+        "Noga Alon"
+      ],
+      "published": "1999",
+      "publication": "Combinatorics, Probability and Computing 8, 7-29; author manuscript, 26 PDF pages",
+      "bytes": 305123,
+      "pages": 26,
+      "accessed_at": "2026-09-17",
+      "extraction_notes": "PDF text; inspect formulas against the page image when necessary",
+      "redistribution": "private-input-only"
+    }
+  ],
+  "difficulty_review": {
+    "actor": "AI curator",
+    "empirical": false,
+    "tier": "xhigh",
+    "verdict": "provisional-paper-scope-admission",
+    "rationale": "Full sharp sumset theorem over an arbitrary prime field; not only the unsaturated case.",
+    "calibration": "Not measured. Research provenance is not evidence of solver difficulty.",
+    "proof_regime": "library-assisted",
+    "whole_theorem_retrieval_allowed": true,
+    "reference_shortcut_disclosed": true,
+    "paper_family": "alon1999",
+    "reviewed_at": "2026-09-17"
+  },
+  "tags": [
+    "paper-backed",
+    "research-paper",
+    "calibration:provisional",
+    "proof-regime:library-assisted",
+    "reference-shortcut:disclosed",
+    "paperfamily:alon1999"
+  ],
+  "baseline": {
+    "lean": "v4.33.1",
+    "mathlib_commit": "0df444a360eaa60ab8c11dca51a86af692955474",
+    "external_dependencies": [],
+    "execution": "not-run",
+    "axiom_audit": "not-run"
+  },
+  "formalization_status": "closed-target-and-reference-await-pinned-compilation",
+  "readiness_notes": "Full-eligible means nominated for the full-run quota, not ready/passed. Requires pinned kernel elaboration, allowlisted-axiom audit and independent admission review. Read every source file in this folder; do not silently truncate or accept an image-only PDF as empty text.",
+  "origin": "curated",
+  "lean_project": "mathlib",
+  "import_profile": "pinned-path-and-proof-v1"
+}

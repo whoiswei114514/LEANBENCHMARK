@@ -3,10 +3,12 @@
   "tier": "medium",
   "title": "Convergence and value of the infinite geometric series",
   "statement": "For any real ratio r with |r|<1, prove that the series of r^n has sum 1/(1-r).",
-  "formal_statement": "forall r : Real, abs r < 1 -> HasSum (fun n : Nat => r^n) (1-r)\u207b\u00b9",
+  "formal_statement": "forall r : Real, abs r < 1 -> HasSum (fun n : Nat => r^n) (1-r)⁻¹",
   "reference_proof": "by\n  intro r hr\n  exact hasSum_geometric_of_abs_lt_one hr",
   "imports": [
-    "Mathlib"
+    "Mathlib.Analysis.SpecificLimits.Normed",
+    "Mathlib.Data.Nat.Basic",
+    "Mathlib.Data.Real.Basic"
   ],
   "status": "candidate",
   "full_eligible": false,
@@ -24,5 +26,6 @@
   ],
   "readiness_notes": "Convergence plus exact series value, including negative ratios within the radius. Reference term is not claimed kernel-verified until a live receipt exists.",
   "origin": "seed",
-  "lean_project": "mathlib"
+  "lean_project": "mathlib",
+  "import_profile": "pinned-path-and-proof-v1"
 }

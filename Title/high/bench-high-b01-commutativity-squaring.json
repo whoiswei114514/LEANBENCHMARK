@@ -1,0 +1,55 @@
+{
+  "id": "bench-high-b01-commutativity-squaring",
+  "tier": "high",
+  "title": "Multiplicative squaring forces an abelian group",
+  "statement": "Let G be a group such that (ab)^2=a^2*b^2 for every a,b in G. Prove that a*b=b*a for every a,b.",
+  "formal_statement": "forall (G : Type) [Group G],\n          (forall a b : G, (a*b)^2 = a^2*b^2) -> forall a b : G, a*b = b*a",
+  "reference_proof": "by\n          intro G inst h a b\n          have hc : a * ((b*a)*b) = a * ((a*b)*b) := by\n            simpa only [pow_two, mul_assoc] using h a b\n          have hd : (b*a)*b = (a*b)*b := mul_left_cancel hc\n          exact (mul_right_cancel hd).symm",
+  "imports": [
+    "Mathlib.Algebra.Group.Basic"
+  ],
+  "status": "candidate",
+  "full_eligible": true,
+  "origin": "original",
+  "lean_project": "mathlib",
+  "family_id": "high-b01-commutativity",
+  "variant": 1,
+  "source": {
+    "title": "Original graduate-entrance proof exercise; pinned API references",
+    "url": "https://raw.githubusercontent.com/leanprover-community/mathlib4/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/Algebra/Group/Basic.lean",
+    "api_references": [
+      "https://raw.githubusercontent.com/leanprover-community/mathlib4/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/Algebra/Group/Basic.lean"
+    ],
+    "license": "Original exercise and reference wrapper: repository MIT; Mathlib: Apache-2.0.",
+    "attribution": "AI-authored original formulation and proof wrapper; no examination provenance claimed.",
+    "accessed_at": "2026-09-17"
+  },
+  "tags": [
+    "original-exam-style",
+    "abstract-algebra",
+    "family:high-b01-commutativity",
+    "split-group:high-b01-commutativity",
+    "variant:01",
+    "related-variants-not-independent",
+    "proof-regime:library-assisted",
+    "difficulty:graduate-entrance-provisional",
+    "calibration:non-empirical",
+    "lean:4.33.1",
+    "mathlib:0df444a360eaa60ab8c11dca51a86af692955474"
+  ],
+  "difficulty_review": {
+    "actor": "AI",
+    "empirical": false,
+    "tier": "high",
+    "reason": "Extracts commutativity from identities in an arbitrary possibly nonabelian group using inverse reversal and cancellation, not finite enumeration."
+  },
+  "reference_validation": {
+    "status": "pending",
+    "live_compiled": false,
+    "responsible": "main",
+    "lean_version": "4.33.1",
+    "mathlib_commit": "0df444a360eaa60ab8c11dca51a86af692955474"
+  },
+  "readiness_notes": "Closed-Prop target with explicit type and instance binders; prose describes exactly that target. AI topic-level difficulty judgment only, not empirical calibration or examination authentication. Full eligibility is a requested curation flag, not a compile receipt. Main must live-compile this exact target and tactic proof and audit dependencies on the pinned environment before status=ready or model sampling. Family variants are related and must share a split; 90 records do not mean 90 independent families.",
+  "import_profile": "pinned-path-and-proof-v1"
+}

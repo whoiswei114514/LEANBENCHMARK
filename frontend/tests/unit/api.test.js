@@ -106,7 +106,7 @@ test("Vite only forwards origins matching the incoming development host", () => 
   const headers = {};
   const proxy = { setHeader: (key, value) => { headers[key] = value; } };
   forwardLocalOrigin(proxy, { headers: { origin: "http://127.0.0.1:5173", host: "127.0.0.1:5173" } });
-  assert.equal(headers.Origin, "http://127.0.0.1:8765");
+  assert.equal(headers.Origin, "http://127.0.0.1:18765");
   delete headers.Origin;
   forwardLocalOrigin(proxy, { headers: { origin: "https://untrusted.example", host: "127.0.0.1:5173" } });
   assert.equal(headers.Origin, undefined);

@@ -1,0 +1,30 @@
+{
+  "schema": "paper-source-manifest-v1",
+  "task_id": "paper-ahlswede-zhang-identity",
+  "paper_family": "ahlswede-zhang1990",
+  "claim_locator": "Theorem 1, printed p. 138; definitions (1.1)-(1.2), p. 137",
+  "claim_scope": "Nonempty family is explicit; the identity would be false for an empty family. The truncated intersection implements the paper's empty-incidence convention.",
+  "source_files": [
+    {
+      "path": "papers/a.pdf",
+      "url": "https://www.math.uni-bielefeld.de/ahlswede/homepage/public/65.pdf",
+      "sha256": "ebbc8cbca4cb24c0ba97e4ce3e8dc952b34bf5f0e47915431d08d38be6c26534",
+      "license": "Copyright retained by the authors/publisher. Publicly accessible primary-host copy; no redistribution permission inferred. PDF is a local, private research input, not covered by the repository MIT license. Publish the link/hash manifest only.",
+      "paper_id": "ahlswede-zhang1990",
+      "title": "An Identity in Combinatorial Extremal Theory",
+      "authors": [
+        "Rudolf Ahlswede",
+        "Zhen Zhang"
+      ],
+      "published": "1990",
+      "publication": "Advances in Mathematics 80, 137-151",
+      "bytes": 525156,
+      "pages": 15,
+      "accessed_at": "2026-09-17",
+      "extraction_notes": "Image-only scan: all 15 pages require rendering/OCR, not empty-text acceptance. Claim locators on printed pp. 137-139 checked visually.",
+      "redistribution": "private-input-only"
+    }
+  ],
+  "copyright_policy": "The manifest and original summary are public. Do not commit private-input-only PDFs or extracted paper text.",
+  "folder_reading_policy": "Read every listed file completely. Image-only pages require OCR or image rendering. A text-extraction failure is not an empty paper."
+}

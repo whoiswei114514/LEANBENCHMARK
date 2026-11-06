@@ -31,7 +31,8 @@ for name in sorted(set(files)):
         content = path.read_text(encoding="utf-8-sig", errors="replace")
         if secret.search(content):
             problems.append(f"Potential live credential in {name}; value redacted")
-    if len(Path(name).parts) == 3 and Path(name).parts[0] == "Title" and path.suffix == ".json":
+    if (Path(name).parts[0] == "Title" and path.suffix == ".json"
+            and (len(Path(name).parts) == 3 or path.name == "task.json")):
         data = json.loads(path.read_text(encoding="utf-8-sig"))
         for raw in data if isinstance(data, list) else [data]:
             task = Task.model_validate(raw)

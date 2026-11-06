@@ -6,7 +6,9 @@
   "formal_statement": "forall a b c : Real, (a+b+c)^2 <= 3*(a^2+b^2+c^2)",
   "reference_proof": "by\n  intro a b c\n  nlinarith [sq_nonneg (a-b), sq_nonneg (b-c), sq_nonneg (c-a)]",
   "imports": [
-    "Mathlib"
+    "Mathlib.Algebra.Order.Ring.Unbundled.Basic",
+    "Mathlib.Data.Real.Basic",
+    "Mathlib.Tactic.Linarith"
   ],
   "status": "candidate",
   "full_eligible": false,
@@ -24,5 +26,6 @@
   ],
   "readiness_notes": "Multi-variable inequality with three auxiliary square bounds; high-school proof reference. Reference term is not claimed kernel-verified until a live receipt exists.",
   "origin": "seed",
-  "lean_project": "mathlib"
+  "lean_project": "mathlib",
+  "import_profile": "pinned-path-and-proof-v1"
 }

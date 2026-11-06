@@ -1,0 +1,83 @@
+{
+  "id": "bench-low-nested-arithmetic-sum-01",
+  "tier": "low",
+  "title": "Evaluate a triangular nested sum (inner_step=2)",
+  "statement": "For every natural n, prove 6*sum(sum(2*j+1, 0<=j<i), 0<=i<n) = n*(n-1)*(2*(n-2)+3). Both sums are real sums, and n-1 and n-2 mean real subtraction. Include n=0 and n=1.",
+  "formal_statement": "forall n : Nat,\n  6*(Finset.range n).sum (fun i =>\n    (Finset.range i).sum (fun j => 2*(j : Real)+1)) =\n    (n : Real)*((n : Real)-1)*(2*((n : Real)-2)+3)",
+  "reference_proof": "by\n  have hi : forall m : Nat,\n      2*(Finset.range m).sum (fun j => 2*(j : Real)+1) =\n      2*(m : Real)*((m : Real)-1)+2*(m : Real) := by\n    intro m\n    induction m with\n    | zero => norm_num\n    | succ m ih =>\n      simp only [Finset.sum_range_succ, Nat.succ_eq_add_one,\n        Nat.cast_add, Nat.cast_one]\n      nlinarith only [ih]\n  intro n\n  induction n with\n  | zero => norm_num\n  | succ n ih =>\n    simp only [Finset.sum_range_succ, Nat.succ_eq_add_one,\n      Nat.cast_add, Nat.cast_one]\n    nlinarith only [ih, hi n]",
+  "imports": [
+    "Mathlib.Data.Nat.Basic",
+    "Mathlib.Data.Real.Basic",
+    "Mathlib.Algebra.BigOperators.Group.Finset.Basic",
+    "Mathlib.Tactic.Linarith",
+    "Mathlib.Tactic.NormNum"
+  ],
+  "status": "candidate",
+  "full_eligible": true,
+  "family": "low-nested-arithmetic-sum",
+  "variant": 1,
+  "parameters": {
+    "inner_step": 2
+  },
+  "shared_proof_structure": {
+    "description": "First establish the inner arithmetic sum, then induct on the outer sum.",
+    "variants_in_family": 5,
+    "method_group": "nested-polynomial-sum-induction",
+    "independent_instances": false,
+    "split_group": "low-nested-arithmetic-sum",
+    "split_policy": "Keep every variant of this family in the same split.",
+    "disclosure": "Deterministic parameter expansion of one mathematical family. Related families can also use the same algebraic or induction methods; neither distinct files nor distinct titles imply independent reasoning."
+  },
+  "difficulty_review": {
+    "actor": "AI curator",
+    "rationale": "Two linked finite-sum identities and correct triangular indexing are required. Accepted as a low-tier Gaokao-final-proof-style component by AI rubric judgment, not as an authenticated full exam question. No empirical solver difficulty measurement has been performed.",
+    "empirical": false,
+    "date": "2026-09-17"
+  },
+  "source": {
+    "kind": "original",
+    "title": "Original LEANBENCHMARK elementary proof task and reference term",
+    "license": "MIT",
+    "attribution": "AI curator: original task wording, formalization, reference term, and generator under the user's benchmark rubric. Standard mathematical identities are not claimed as novel discoveries. No exam text was copied.",
+    "created_at": "2026-09-17",
+    "upstream_notice": "Imported Mathlib is a separate Apache-2.0 dependency; MIT applies to the original benchmark contribution."
+  },
+  "tags": [
+    "finite-sum",
+    "family:low-nested-arithmetic-sum",
+    "variant:01",
+    "shared-proof-structure:low-nested-arithmetic-sum",
+    "method-group:nested-polynomial-sum-induction",
+    "parameterized-original",
+    "not-independent-diversity",
+    "gaokao-final-proof-style-component",
+    "difficulty:ai-rubric-only",
+    "proof-regime:library-assisted",
+    "live-compile:pending",
+    "lean:v4.33.1",
+    "mathlib:0df444a360eaa60ab8c11dca51a86af692955474"
+  ],
+  "readiness_notes": "The formal statement is intended as a closed Prop and is the exact prose target, including all boundary and equality claims. Candidate only: no live Lean elaboration or axiom audit is claimed. full_eligible records AI difficulty acceptance only and does not bypass status=ready. The main curator must compile the unchanged statement and reference proof on the pinned environment and retain a real receipt before readiness or Astra use.",
+  "verification": {
+    "state": "not_run",
+    "live_proof_pass": null,
+    "required_before_ready": [
+      "closed Prop elaboration with autoImplicit=false",
+      "exact reference_proof kernel compilation",
+      "allowlisted-axiom audit with live receipt"
+    ]
+  },
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.33.1",
+    "mathlib_revision": "0df444a360eaa60ab8c11dca51a86af692955474"
+  },
+  "reference_lemmas": [
+    "Finset.sum_range_succ",
+    "Nat.cast_add"
+  ],
+  "api_references": [],
+  "origin": "original",
+  "lean_project": "mathlib",
+  "generator": "Title/build_low.py",
+  "import_profile": "pinned-path-and-proof-v1"
+}

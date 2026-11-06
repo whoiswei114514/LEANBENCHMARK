@@ -1,0 +1,81 @@
+{
+  "id": "max-basel-sum",
+  "catalogue_classification": "mathlib-landmark-not-a-modern-conjecture-completion",
+  "tier": "max",
+  "title": "Euler's Basel theorem, including convergence",
+  "statement": "The series sum from n=1 to infinity of 1/n^2 converges to pi^2/6. The formal HasSum statement indexes natural numbers starting at zero; Lean's real division makes the n=0 term zero, so this is precisely the usual positive-index series. HasSum asserts convergence as well as the value; this is not merely an equality involving a default value for a divergent tsum.",
+  "formal_statement": "HasSum (fun n : Nat => (1 : Real) / (n : Real) ^ 2) (Real.pi ^ 2 / 6)",
+  "reference_proof": "by\n  exact hasSum_zeta_two",
+  "imports": [
+    "Mathlib.NumberTheory.ZetaValues",
+    "Mathlib.Data.Nat.Basic",
+    "Mathlib.Data.Real.Basic"
+  ],
+  "status": "candidate",
+  "full_eligible": false,
+  "source": {
+    "title": "Mathlib: Critical values of the Riemann zeta function",
+    "url": "https://github.com/leanprover-community/mathlib4/blob/f897ebcf72cd16f89ab4577d0c826cd14afaafc7/Mathlib/NumberTheory/ZetaValues.lean",
+    "raw_url": "https://raw.githubusercontent.com/leanprover-community/mathlib4/f897ebcf72cd16f89ab4577d0c826cd14afaafc7/Mathlib/NumberTheory/ZetaValues.lean",
+    "declaration": "hasSum_zeta_two",
+    "revision": "f897ebcf72cd16f89ab4577d0c826cd14afaafc7",
+    "license": "Primary formalization: Apache-2.0, mathlib contributors. Original benchmark paraphrase and wrapper: repository MIT license. No paper or upstream proof body redistributed.",
+    "attribution": "Mathlib contributors; classical theorem of Euler. Benchmark summary and wrapper authored by AI.",
+    "accessed_at": "2026-09-14",
+    "verification_method": "Fetched the immutable GitHub raw source and inspected hasSum_zeta_two and its Bernoulli/Fourier proof dependencies."
+  },
+  "tags": [
+    "analysis",
+    "calibration:policy-selected",
+    "fixed-catalogue",
+    "infinite-series",
+    "landmark-theorem",
+    "lean:v4.24.0",
+    "paper-bundle",
+    "proof-regime:library-assisted",
+    "reference-shortcut:disclosed",
+    "scope:complete",
+    "whole-folder-input"
+  ],
+  "mathematical_status": "proved",
+  "formalization_status": "complete-declaration-in-pinned-mathlib",
+  "baseline": {
+    "lean": "v4.24.0",
+    "mathlib_commit": "f897ebcf72cd16f89ab4577d0c826cd14afaafc7",
+    "required_imports": [
+      "Mathlib"
+    ],
+    "external_dependencies": [],
+    "execution": "not-run"
+  },
+  "difficulty_rationale": "Historically major theorem selected by max policy; the library-assisted proof surface permits a one-line reference. This does not measure rediscovery of Euler's argument.",
+  "readiness_notes": "Complete source-backed target with convergence and exact sum. Awaiting pinned-runner compilation, axiom audit, and independent semantic/human admission review; full_eligible is false until those gates are recorded. Full MAX source bundle is declared and must be downloaded and hash-checked before semantic or human admission; paper completeness is separate from Lean proof readiness. Full MAX source bundle is declared and must be downloaded and hash-checked before semantic or human admission; paper completeness is separate from Lean proof readiness. Full MAX source bundle is declared and must be downloaded and hash-checked before semantic or human admission; paper completeness is separate from Lean proof readiness.",
+  "origin": "curated",
+  "lean_project": "mathlib",
+  "source_files": [
+    {
+      "path": "papers/mathlib-formalization.lean",
+      "url": "https://raw.githubusercontent.com/leanprover-community/mathlib4/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/NumberTheory/ZetaValues.lean",
+      "license": "Mathlib Apache-2.0; local reading copy is private input until rights are audited.",
+      "role": "Pinned Lean formalization source for the declared theorem",
+      "sha256": "491a1fc741734e2eb5a79684542bc0b57bc6333e0dc7619c47fecbaa366d8b73",
+      "bytes": 21948,
+      "retrieved_at": "2026-09-21T04:49:40.892539+00:00"
+    },
+    {
+      "path": "papers/euler-reciprocal-sums.pdf",
+      "url": "https://arxiv.org/pdf/math/0506415",
+      "license": "Public author translation; redistribution rights not inferred.",
+      "role": "Complete translation of Euler's reciprocal-sums memoir",
+      "sha256": "dad8206e94cb1a31b1b90e521114391897c983e4034e77aa5c0e7dde0cbc567f",
+      "bytes": 123819,
+      "retrieved_at": "2026-09-21T04:49:40.894334+00:00",
+      "pages": 8
+    }
+  ],
+  "source_set_scope": "Complete declared core set: pinned formalization source plus every paper, formal artifact and background document listed in source_files. Historical prerequisites outside this set are not silently claimed.",
+  "source_retrieval_notes": [
+    "https://kirkmcd.princeton.edu/17centurymaths/contents/euler/e736.pdf (retrieval host unavailable during the 2026-09-21 fetch; the complete arXiv translation remains in the core set)"
+  ],
+  "import_profile": "pinned-path-and-proof-v1"
+}

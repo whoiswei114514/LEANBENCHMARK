@@ -1,0 +1,57 @@
+{
+  "id": "bench-high-b03-commutator-kernels-criterion",
+  "tier": "high",
+  "title": "Commuting images are characterized by a kernel commutator",
+  "statement": "For a homomorphism f:G->H and a,b in G, prove that f(a),f(b) commute if and only if f(a*b*a inverse*b inverse)=1.",
+  "formal_statement": "forall (G H : Type) [Group G] [Group H] (f : G →* H) (a b : G),\n          f a * f b = f b * f a ↔ f (a*b*a ⁻¹*b ⁻¹) = 1",
+  "reference_proof": "by\n          intro G H ig ih f a b\n          have he : f (a*b*a ⁻¹*b ⁻¹) =\n              (f a * f b) * (f b * f a) ⁻¹ := by\n            simp only [map_mul, map_inv, mul_inv_rev]\n            group\n          rw [he]\n          exact mul_inv_eq_one.symm",
+  "imports": [
+    "Mathlib.Algebra.Group.Subgroup.Ker",
+    "Mathlib.Algebra.Group.Basic"
+  ],
+  "status": "candidate",
+  "full_eligible": true,
+  "origin": "original",
+  "lean_project": "mathlib",
+  "family_id": "high-b03-commutator-kernels",
+  "variant": 2,
+  "source": {
+    "title": "Original graduate-entrance proof exercise; pinned API references",
+    "url": "https://raw.githubusercontent.com/leanprover-community/mathlib4/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/Algebra/Group/Subgroup/Ker.lean",
+    "api_references": [
+      "https://raw.githubusercontent.com/leanprover-community/mathlib4/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/Algebra/Group/Subgroup/Ker.lean",
+      "https://raw.githubusercontent.com/leanprover-community/mathlib4/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/Algebra/Group/Basic.lean"
+    ],
+    "license": "Original exercise and reference wrapper: repository MIT; Mathlib: Apache-2.0.",
+    "attribution": "AI-authored original formulation and proof wrapper; no examination provenance claimed.",
+    "accessed_at": "2026-09-17"
+  },
+  "tags": [
+    "original-exam-style",
+    "abstract-algebra",
+    "family:high-b03-commutator-kernels",
+    "split-group:high-b03-commutator-kernels",
+    "variant:02",
+    "related-variants-not-independent",
+    "proof-regime:library-assisted",
+    "difficulty:graduate-entrance-provisional",
+    "calibration:non-empirical",
+    "lean:4.33.1",
+    "mathlib:0df444a360eaa60ab8c11dca51a86af692955474"
+  ],
+  "difficulty_review": {
+    "actor": "AI",
+    "empirical": false,
+    "tier": "high",
+    "reason": "Combines homomorphism laws, conjugation and commutator identities; surjectivity transfers a kernel condition to a global group structure."
+  },
+  "reference_validation": {
+    "status": "pending",
+    "live_compiled": false,
+    "responsible": "main",
+    "lean_version": "4.33.1",
+    "mathlib_commit": "0df444a360eaa60ab8c11dca51a86af692955474"
+  },
+  "readiness_notes": "Closed-Prop target with explicit type and instance binders; prose describes exactly that target. AI topic-level difficulty judgment only, not empirical calibration or examination authentication. Full eligibility is a requested curation flag, not a compile receipt. Main must live-compile this exact target and tactic proof and audit dependencies on the pinned environment before status=ready or model sampling. Family variants are related and must share a split; 90 records do not mean 90 independent families.",
+  "import_profile": "pinned-path-and-proof-v1"
+}

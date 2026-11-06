@@ -128,18 +128,39 @@ class Store:
 
     def bootstrap(self, title_dir: Path):
         from .domain import TIERS, digest
+        from .bundles import load_bundle
 
         rows = []
+        sources = []
+        seen = set()
         existing = {task["id"]: task for task in self.list("tasks")}
         for tier, meta in TIERS.items():
-            for path in sorted((title_dir / meta["directory"]).glob("*.json")):
+            folder = title_dir / meta["directory"]
+            paths = sorted(list(folder.glob("*.json")) + list(folder.glob("*/task.json")))
+            for path in paths:
                 raw = json.loads(path.read_text(encoding="utf-8-sig"))
                 records = raw if isinstance(raw, list) else [raw]
                 for record in records:
                     task = Task.model_validate(record)
+                    if task.id in seen:
+                        raise ValueError(f"Duplicate catalog task ID: {task.id}")
+                    seen.add(task.id)
                     if task.tier != tier:
                         raise ValueError(f"Tier-directory mismatch: {path}")
                     data = task.model_dump()
+                    if path.name == "task.json":
+                        try:
+                            source = load_bundle(path.parent, data)
+                            sources.append((source["id"], json.dumps(source, ensure_ascii=False)))
+                            data["source_id"] = source["id"]
+                            data["source_bundle"] = {
+                                "directory": path.parent.relative_to(title_dir).as_posix(),
+                                "document_count": source["document_count"],
+                                "sha256": source["bundle_sha256"], "complete": True,
+                            }
+                        except ValueError as exc:
+                            data["bundle_error"] = str(exc)
+                            data["full_eligible"] = False
                     # Shipping metadata is not a live kernel verification.
                     data["catalog_status"] = data["status"]
                     data["catalog_sha256"] = digest(data)
@@ -154,5 +175,6 @@ class Store:
                     if old is None or (untouched and old.get("catalog_sha256") != data["catalog_sha256"]):
                         rows.append((task.id, json.dumps(data, ensure_ascii=False)))
         with self.connect() as db:
+            db.executemany("INSERT OR IGNORE INTO sources(id,body) VALUES (?,?)", sources)
             db.executemany("INSERT INTO tasks(id,body) VALUES (?,?) "
                            "ON CONFLICT(id) DO UPDATE SET body=excluded.body", rows)

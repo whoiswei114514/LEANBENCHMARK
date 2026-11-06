@@ -1,0 +1,47 @@
+{
+  "schema": "paper-source-manifest-v1",
+  "task_id": "paper-tao-ruzsa-covering",
+  "paper_family": "tao2008",
+  "claim_locator": "Tao Lemma 3.6, p. 7, second orientation; Petridis Lemma 4.1, p. 8",
+  "claim_scope": "Complete discrete second orientation of Lemma 3.6, using counting measure (Example 2.3).",
+  "source_files": [
+    {
+      "path": "papers/a.pdf",
+      "url": "https://arxiv.org/pdf/math/0601431",
+      "sha256": "83391838b6bf3165f5f7addfc3821ff412d6fa3d5fc11eb1f3d7fa8a7c39ef9d",
+      "license": "Author-submitted arXiv preprint; no blanket redistribution permission inferred. Keep the downloaded PDF private and publish its link/hash manifest only.",
+      "paper_id": "tao2008",
+      "title": "Product set estimates for non-commutative groups",
+      "authors": [
+        "Terence Tao"
+      ],
+      "published": "2008",
+      "publication": "Combinatorica 28, 547-594; arXiv:math/0601431v3, 26 October 2011",
+      "bytes": 346916,
+      "pages": 38,
+      "accessed_at": "2026-09-17",
+      "extraction_notes": "PDF text; inspect formulas against the page image when necessary",
+      "redistribution": "private-input-only"
+    },
+    {
+      "path": "papers/b.pdf",
+      "url": "https://arxiv.org/pdf/1101.3507",
+      "sha256": "f1f886a3780f2722ce9ba2e45589d32dd7374047f2136caae6978672ed0aa872",
+      "license": "Author-submitted arXiv preprint; no blanket redistribution permission inferred. Keep the downloaded PDF private and publish its link/hash manifest only.",
+      "paper_id": "petridis2011",
+      "title": "New Proofs of Plunnecke-type Estimates for Product Sets in Groups",
+      "authors": [
+        "Giorgis Petridis"
+      ],
+      "published": "2011",
+      "publication": "arXiv:1101.3507v3, 24 June 2011; Mathematika 58 (2012), 31-44",
+      "bytes": 160637,
+      "pages": 15,
+      "accessed_at": "2026-09-17",
+      "extraction_notes": "PDF text; inspect formulas against the page image when necessary",
+      "redistribution": "private-input-only"
+    }
+  ],
+  "copyright_policy": "The manifest and original summary are public. Do not commit private-input-only PDFs or extracted paper text.",
+  "folder_reading_policy": "Read every listed file completely. Image-only pages require OCR or image rendering. A text-extraction failure is not an empty paper."
+}

@@ -1,0 +1,59 @@
+{
+  "id": "bench-high-a07-squeeze-between",
+  "tier": "high",
+  "title": "Convergence of a sequence between equal-limit bounds",
+  "statement": "If real sequences a and b both tend to l and a(n)<=u(n)<=b(n) for all n, prove that u tends to l and is Cauchy.",
+  "formal_statement": "forall (a u b : Nat -> Real) (l : Real),\n          Filter.Tendsto a Filter.atTop (nhds l) ->\n          Filter.Tendsto b Filter.atTop (nhds l) ->\n          (forall n, a n <= u n ∧ u n <= b n) ->\n          Filter.Tendsto u Filter.atTop (nhds l) ∧ CauchySeq u",
+  "reference_proof": "by\n          intro a u b l ha hb h\n          have hu := tendsto_of_tendsto_of_tendsto_of_le_of_le ha hb\n            (fun n => (h n).1) (fun n => (h n).2)\n          exact ⟨hu, hu.cauchySeq⟩",
+  "imports": [
+    "Mathlib.Topology.Order.Basic",
+    "Mathlib.Topology.Order.OrderClosed",
+    "Mathlib.Data.Nat.Basic",
+    "Mathlib.Data.Real.Basic"
+  ],
+  "status": "candidate",
+  "full_eligible": true,
+  "origin": "original",
+  "lean_project": "mathlib",
+  "family_id": "high-a07-squeeze",
+  "variant": 1,
+  "source": {
+    "title": "Original graduate-entrance proof exercise; pinned API references",
+    "url": "https://raw.githubusercontent.com/leanprover-community/mathlib4/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/Topology/Order/Basic.lean",
+    "api_references": [
+      "https://raw.githubusercontent.com/leanprover-community/mathlib4/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/Topology/Order/Basic.lean",
+      "https://raw.githubusercontent.com/leanprover-community/mathlib4/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/Topology/Order/OrderClosed.lean"
+    ],
+    "license": "Original exercise and reference wrapper: repository MIT; Mathlib: Apache-2.0.",
+    "attribution": "AI-authored original formulation and proof wrapper; no examination provenance claimed.",
+    "accessed_at": "2026-09-17"
+  },
+  "tags": [
+    "original-exam-style",
+    "analysis",
+    "family:high-a07-squeeze",
+    "split-group:high-a07-squeeze",
+    "variant:01",
+    "related-variants-not-independent",
+    "proof-regime:library-assisted",
+    "difficulty:graduate-entrance-provisional",
+    "calibration:non-empirical",
+    "lean:4.33.1",
+    "mathlib:0df444a360eaa60ab8c11dca51a86af692955474"
+  ],
+  "difficulty_review": {
+    "actor": "AI",
+    "empirical": false,
+    "tier": "high",
+    "reason": "Uses a genuine sequence convergence argument with quantified error controls, including perturbations and nonlinear consequences."
+  },
+  "reference_validation": {
+    "status": "pending",
+    "live_compiled": false,
+    "responsible": "main",
+    "lean_version": "4.33.1",
+    "mathlib_commit": "0df444a360eaa60ab8c11dca51a86af692955474"
+  },
+  "readiness_notes": "Closed-Prop target with explicit type and instance binders; prose describes exactly that target. AI topic-level difficulty judgment only, not empirical calibration or examination authentication. Full eligibility is a requested curation flag, not a compile receipt. Main must live-compile this exact target and tactic proof and audit dependencies on the pinned environment before status=ready or model sampling. Family variants are related and must share a split; 90 records do not mean 90 independent families.",
+  "import_profile": "pinned-path-and-proof-v1"
+}

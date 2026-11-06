@@ -1,0 +1,60 @@
+{
+  "id": "bench-high-a06-monotone-limits-increasing",
+  "tier": "high",
+  "title": "The least-upper-bound limit of an increasing sequence",
+  "statement": "Let u:N->R be monotone and have a bounded-above range. Prove that there exists l such that u tends to l and l is the least upper bound of the range of u.",
+  "formal_statement": "forall u : Nat -> Real, Monotone u -> BddAbove (Set.range u) ->\n          exists l : Real, Filter.Tendsto u Filter.atTop (nhds l) ∧\n          IsLUB (Set.range u) l",
+  "reference_proof": "by\n          intro u hm hb\n          have ht := tendsto_atTop_ciSup hm hb\n          exact ⟨_, ht, isLUB_ciSup hb⟩",
+  "imports": [
+    "Mathlib.Topology.Order.IsLUB",
+    "Mathlib.Topology.Order.OrderClosed",
+    "Mathlib.Data.Nat.Basic",
+    "Mathlib.Data.Real.Basic",
+    "Mathlib.Data.Set.Basic"
+  ],
+  "status": "candidate",
+  "full_eligible": true,
+  "origin": "original",
+  "lean_project": "mathlib",
+  "family_id": "high-a06-monotone-limits",
+  "variant": 1,
+  "source": {
+    "title": "Original graduate-entrance proof exercise; pinned API references",
+    "url": "https://raw.githubusercontent.com/leanprover-community/mathlib4/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/Topology/Order/IsLUB.lean",
+    "api_references": [
+      "https://raw.githubusercontent.com/leanprover-community/mathlib4/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/Topology/Order/IsLUB.lean",
+      "https://raw.githubusercontent.com/leanprover-community/mathlib4/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/Topology/Order/OrderClosed.lean"
+    ],
+    "license": "Original exercise and reference wrapper: repository MIT; Mathlib: Apache-2.0.",
+    "attribution": "AI-authored original formulation and proof wrapper; no examination provenance claimed.",
+    "accessed_at": "2026-09-17"
+  },
+  "tags": [
+    "original-exam-style",
+    "analysis",
+    "family:high-a06-monotone-limits",
+    "split-group:high-a06-monotone-limits",
+    "variant:01",
+    "related-variants-not-independent",
+    "proof-regime:library-assisted",
+    "difficulty:graduate-entrance-provisional",
+    "calibration:non-empirical",
+    "lean:4.33.1",
+    "mathlib:0df444a360eaa60ab8c11dca51a86af692955474"
+  ],
+  "difficulty_review": {
+    "actor": "AI",
+    "empirical": false,
+    "tier": "high",
+    "reason": "Requires completeness in order form and identification or comparison of limits of monotone sequences, a core graduate-entrance analysis topic."
+  },
+  "reference_validation": {
+    "status": "pending",
+    "live_compiled": false,
+    "responsible": "main",
+    "lean_version": "4.33.1",
+    "mathlib_commit": "0df444a360eaa60ab8c11dca51a86af692955474"
+  },
+  "readiness_notes": "Closed-Prop target with explicit type and instance binders; prose describes exactly that target. AI topic-level difficulty judgment only, not empirical calibration or examination authentication. Full eligibility is a requested curation flag, not a compile receipt. Main must live-compile this exact target and tactic proof and audit dependencies on the pinned environment before status=ready or model sampling. Family variants are related and must share a split; 90 records do not mean 90 independent families.",
+  "import_profile": "pinned-path-and-proof-v1"
+}

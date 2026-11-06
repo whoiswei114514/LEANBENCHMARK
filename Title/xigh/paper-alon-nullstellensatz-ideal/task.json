@@ -1,0 +1,96 @@
+{
+  "id": "paper-alon-nullstellensatz-ideal",
+  "tier": "xhigh",
+  "title": "Combinatorial Nullstellensatz: degree-controlled ideal representation",
+  "statement": "For a polynomial over an integral domain that vanishes on a finite nonempty Cartesian grid, construct a linear combination of the univariate grid-vanishing polynomials. Each summand must have total degree at most the original polynomial. Arbitrary finite variable types and arbitrary nonempty coordinate sets are included.",
+  "formal_statement": "forall (R I : Type) [CommRing R] [IsDomain R] [Finite I]\n  (S : I -> Finset R), (forall i, (S i).Nonempty) ->\n  forall f : MvPolynomial I R,\n  (forall x : I -> R, (forall i, x i ∈ S i) -> MvPolynomial.eval x f = 0) ->\n  exists h : Finsupp I (MvPolynomial I R),\n    (forall i, ((S i).prod (fun s => MvPolynomial.X i - MvPolynomial.C s) * h i).totalDegree\n      <= f.totalDegree) ∧\n    f = Finsupp.linearCombination (MvPolynomial I R)\n      (fun i => (S i).prod (fun s => MvPolynomial.X i - MvPolynomial.C s)) h",
+  "reference_proof": "by\n  intro R I instR instDomain instFinite S hS f hf\n  exact MvPolynomial.combinatorial_nullstellensatz_exists_linearCombination S hS f hf",
+  "imports": [
+    "Mathlib.Combinatorics.Nullstellensatz",
+    "Mathlib.Algebra.BigOperators.Group.Finset.Basic"
+  ],
+  "status": "candidate",
+  "full_eligible": true,
+  "source": {
+    "title": "Combinatorial Nullstellensatz",
+    "url": "https://web.math.princeton.edu/~nalon/PDFS/null2.pdf",
+    "primary_paper_urls": [
+      "https://web.math.princeton.edu/~nalon/PDFS/null2.pdf"
+    ],
+    "authors": [
+      "Noga Alon"
+    ],
+    "published": "1999",
+    "publication": "Combinatorics, Probability and Computing 8, 7-29; author manuscript, 26 PDF pages",
+    "locator": "Theorem 1.1, manuscript p. 1; proof pp. 2-3, including the subring assertion",
+    "claim_scope": "Integral-domain formulation of the field/subring theorem; no degree bound is dropped.",
+    "license": "Original task summary/wrapper: repository MIT. Mathlib: Apache-2.0. Paper rights are separate; see each source_files entry.",
+    "attribution": "Research authors listed per source; mathlib contributors; original benchmark paraphrase and wrapper by AI curator.",
+    "accessed_at": "2026-09-17",
+    "paper_family": "alon1999",
+    "references": [
+      {
+        "title": "Pinned mathlib declaration source",
+        "url": "https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/Combinatorics/Nullstellensatz.lean"
+      }
+    ],
+    "raw_url": "https://raw.githubusercontent.com/leanprover-community/mathlib4/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/Combinatorics/Nullstellensatz.lean",
+    "declarations": [
+      "MvPolynomial.combinatorial_nullstellensatz_exists_linearCombination"
+    ],
+    "verification_method": "Primary paper claim inspected; pinned declaration signature inspected. This is not a kernel-verification receipt."
+  },
+  "source_files": [
+    {
+      "path": "papers/a.pdf",
+      "url": "https://web.math.princeton.edu/~nalon/PDFS/null2.pdf",
+      "sha256": "5933068242b0ecc6bba6944bf6d396492bb31c630d4cd7616e477b0a3e1646b7",
+      "license": "Copyright retained by the authors/publisher. Publicly accessible primary-host copy; no redistribution permission inferred. PDF is a local, private research input, not covered by the repository MIT license. Publish the link/hash manifest only.",
+      "paper_id": "alon1999",
+      "title": "Combinatorial Nullstellensatz",
+      "authors": [
+        "Noga Alon"
+      ],
+      "published": "1999",
+      "publication": "Combinatorics, Probability and Computing 8, 7-29; author manuscript, 26 PDF pages",
+      "bytes": 305123,
+      "pages": 26,
+      "accessed_at": "2026-09-17",
+      "extraction_notes": "PDF text; inspect formulas against the page image when necessary",
+      "redistribution": "private-input-only"
+    }
+  ],
+  "difficulty_review": {
+    "actor": "AI curator",
+    "empirical": false,
+    "tier": "xhigh",
+    "verdict": "provisional-paper-scope-admission",
+    "rationale": "Multivariate grid vanishing, ideal membership, and simultaneous total-degree control.",
+    "calibration": "Not measured. Research provenance is not evidence of solver difficulty.",
+    "proof_regime": "library-assisted",
+    "whole_theorem_retrieval_allowed": true,
+    "reference_shortcut_disclosed": true,
+    "paper_family": "alon1999",
+    "reviewed_at": "2026-09-17"
+  },
+  "tags": [
+    "paper-backed",
+    "research-paper",
+    "calibration:provisional",
+    "proof-regime:library-assisted",
+    "reference-shortcut:disclosed",
+    "paperfamily:alon1999"
+  ],
+  "baseline": {
+    "lean": "v4.33.1",
+    "mathlib_commit": "0df444a360eaa60ab8c11dca51a86af692955474",
+    "external_dependencies": [],
+    "execution": "not-run",
+    "axiom_audit": "not-run"
+  },
+  "formalization_status": "closed-target-and-reference-await-pinned-compilation",
+  "readiness_notes": "Full-eligible means nominated for the full-run quota, not ready/passed. Requires pinned kernel elaboration, allowlisted-axiom audit and independent admission review. Read every source file in this folder; do not silently truncate or accept an image-only PDF as empty text.",
+  "origin": "curated",
+  "lean_project": "mathlib",
+  "import_profile": "pinned-path-and-proof-v1"
+}

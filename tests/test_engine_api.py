@@ -64,6 +64,7 @@ async def test_source_is_frozen_before_queued_execution(store, checker, monkeypa
     source = {"id": "source", "text": "ORIGINAL_FROZEN_SOURCE", "title": "Original"}
     store.put("sources", source)
     task = task_record()
+    task["imports"] = ["Mathlib.Data.Nat.Basic"]
     task["source_id"] = source["id"]
     store.put("tasks", task)
     seen = []
@@ -79,6 +80,7 @@ async def test_source_is_frozen_before_queued_execution(store, checker, monkeypa
     await asyncio.gather(*list(engine.running.values()))
     assert "ORIGINAL_FROZEN_SOURCE" in str(seen)
     assert "MUTATED_SOURCE_AFTER_QUEUE" not in str(seen)
+    assert "Immutable imports: ['Mathlib.Data.Nat.Basic']" in str(seen)
     assert store.get("runs", run["id"])["source_snapshots"]["source"]["text"] == source["text"]
 
 
@@ -100,6 +102,57 @@ def test_duplicate_ids_and_unready_selection(store, checker):
         engine.create(RunRequest(task_ids=["test-low", "test-low"]))
     with pytest.raises(ValueError, match="Every selected"):
         engine.create(RunRequest(task_ids=["missing"]))
+
+
+def test_missing_declared_bundle_cannot_enter_a_run(store, checker):
+    configure(store)
+    task = task_record("xhigh")
+    task["source_files"] = [{"path": "papers/missing.pdf"}]
+    store.put("tasks", task)
+    with pytest.raises(ValueError, match="incomplete declared source bundle"):
+        Engine(store, checker).create(RunRequest(task_ids=[task["id"]]))
+
+
+@pytest.mark.asyncio
+async def test_changed_verification_image_is_not_comparable(store, checker, monkeypatch):
+    configure(store)
+    store.put("tasks", task_record())
+    monkeypatch.setattr(ChatProvider, "complete", completion)
+
+    async def changed_image(statement, proof, imports=None):
+        return {"passed": True, "output": "test checker", "axioms": [], "image_id": "different-image"}
+
+    monkeypatch.setattr(checker, "check", changed_image)
+    engine = Engine(store, checker)
+    run = engine.create(RunRequest(max_attempts=1))
+    await asyncio.gather(*list(engine.running.values()))
+    final = store.get("runs", run["id"])
+    assert not final["comparable"]
+    assert final["infrastructure_errors"] == 1
+    assert not final["items"][0]["kernel_passed"]
+
+
+@pytest.mark.asyncio
+async def test_failed_provider_usage_is_preserved(store, checker, monkeypatch):
+    from leanbenchmark.providers import ProviderError
+
+    configure(store)
+    store.put("tasks", task_record())
+
+    async def incomplete(self, messages, max_tokens=4096):
+        raise ProviderError("Incomplete completion", metadata={
+            "usage": {"total_tokens": 512}, "status": "incomplete",
+            "request_parameters": {"max_output_tokens": 512},
+        })
+
+    monkeypatch.setattr(ChatProvider, "complete", incomplete)
+    engine = Engine(store, checker)
+    run = engine.create(RunRequest(max_attempts=1))
+    await asyncio.gather(*list(engine.running.values()))
+    attempt = store.get("runs", run["id"])["items"][0]["attempts"][0]
+    assert attempt["usage"]["total_tokens"] == 512
+    assert attempt["request_parameters"]["max_output_tokens"] == 512
+    assert attempt["provider_error"]["status"] == "incomplete"
 
 
 def test_recovery_does_not_resume_spending(store, checker):

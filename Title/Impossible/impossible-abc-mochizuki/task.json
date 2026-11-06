@@ -1,0 +1,151 @@
+{
+  "id": "impossible-abc-mochizuki",
+  "tier": "impossible",
+  "title": "The abc conjecture and the disputed IUT proof claim",
+  "statement": "For every real epsilon > 0 there exists a real K > 0 such that for all positive integers a,b,c with gcd(a,b)=1 and a+b=c, one has c <= K * rad(abc)^(1+epsilon), where rad(n) is the product of the distinct prime divisors of n. This is the usual unrestricted abc assertion. Mochizuki's IUT papers claim consequences implying abc; Scholze and Stix dispute a crucial step, and Mochizuki rejects their criticism. Publication of the papers is not recorded here as a consensus resolution, and no Lean verification of the claim has been established in this audit.",
+  "formal_statement": "forall epsilon : Real, 0 < epsilon -> exists K : Real, 0 < K ∧ forall a b c : Nat, 0 < a -> 0 < b -> 0 < c -> Nat.Coprime a b -> a+b=c -> (c : Real) <= K * Real.rpow (((a*b*c).primeFactors).prod (fun p => (p : Real))) (1+epsilon)",
+  "reference_proof": "",
+  "imports": [
+    "Mathlib"
+  ],
+  "source_files": [
+    {
+      "path": "papers/iut-1.pdf",
+      "url": "https://www.kurims.kyoto-u.ac.jp/~motizuki/Inter-universal%20Teichmuller%20Theory%20I.pdf",
+      "license": "Author-hosted reading copy; redistribution permission not established.",
+      "role": "IUT I, complete paper",
+      "sha256": "7360e3ed27c235b5497a0743d3ed1646fbb97688547d16b7c784fc7f127f1f03",
+      "bytes": 1280589,
+      "retrieved_at": "2026-09-17T02:05:40.119950+00:00",
+      "pages": 186
+    },
+    {
+      "path": "papers/iut-2.pdf",
+      "url": "https://www.kurims.kyoto-u.ac.jp/~motizuki/Inter-universal%20Teichmuller%20Theory%20II.pdf",
+      "license": "Author-hosted reading copy; redistribution permission not established.",
+      "role": "IUT II, complete paper",
+      "sha256": "180bfa6aaddc4ae37af37acaad51f61e0a47b33b8255ad3169e28a970ae39b7c",
+      "bytes": 1203855,
+      "retrieved_at": "2026-09-17T02:05:42.819907+00:00",
+      "pages": 174
+    },
+    {
+      "path": "papers/iut-3.pdf",
+      "url": "https://www.kurims.kyoto-u.ac.jp/~motizuki/Inter-universal%20Teichmuller%20Theory%20III.pdf",
+      "license": "Author-hosted reading copy; redistribution permission not established.",
+      "role": "IUT III, complete paper",
+      "sha256": "9a7ee3c77b1c7717210c0613eb39b6844649d0040dc3d9e1be7d544f8f91a0b9",
+      "bytes": 1307865,
+      "retrieved_at": "2026-09-17T02:05:46.177653+00:00",
+      "pages": 199
+    },
+    {
+      "path": "papers/iut-4.pdf",
+      "url": "https://www.kurims.kyoto-u.ac.jp/~motizuki/Inter-universal%20Teichmuller%20Theory%20IV.pdf",
+      "license": "Author-hosted reading copy; redistribution permission not established.",
+      "role": "IUT IV, complete paper",
+      "sha256": "5bf4b1e0a8c2686562a6859e5009d301335044cfb5efec5d3a9edf764e4af87f",
+      "bytes": 632447,
+      "retrieved_at": "2026-09-17T02:05:48.205168+00:00",
+      "pages": 87
+    },
+    {
+      "path": "papers/discussion-report-2018.pdf",
+      "url": "https://www.kurims.kyoto-u.ac.jp/~motizuki/Rpt2018.pdf",
+      "license": "Author-hosted reading copy; redistribution permission not established.",
+      "role": "Mochizuki's discussion report",
+      "sha256": "582e3f60e9461c127617844d92440dd60720ee9291da3a693270bcf195221882",
+      "bytes": 321261,
+      "retrieved_at": "2026-09-17T02:05:49.781116+00:00",
+      "pages": 45
+    },
+    {
+      "path": "papers/mochizuki-response-may-2018.pdf",
+      "url": "https://www.kurims.kyoto-u.ac.jp/~motizuki/Cmt2018-05.pdf",
+      "license": "Author-hosted reading copy; redistribution permission not established.",
+      "role": "Mochizuki's May response",
+      "sha256": "d71c38308322bdb403b11c6f450f8f67797600c5c9ac7c28505c8d1c43c1f53b",
+      "bytes": 95893,
+      "retrieved_at": "2026-09-17T02:05:50.276804+00:00",
+      "pages": 8
+    },
+    {
+      "path": "papers/mochizuki-response-august-2018.pdf",
+      "url": "https://www.kurims.kyoto-u.ac.jp/~motizuki/Cmt2018-08.pdf",
+      "license": "Author-hosted reading copy; redistribution permission not established.",
+      "role": "Mochizuki's August response",
+      "sha256": "2fbd8deb2ca54c728191970bd5a06b81fe12bb68e656a8c684ad6bda86d83e6d",
+      "bytes": 75370,
+      "retrieved_at": "2026-09-17T02:05:50.703158+00:00",
+      "pages": 5
+    },
+    {
+      "path": "papers/scholze-stix-objection.pdf",
+      "url": "https://www.math.uni-bonn.de/people/scholze/WhyABCisStillaConjecture.pdf",
+      "license": "Author-hosted reading copy; redistribution permission not established.",
+      "role": "Scholze and Stix's objection",
+      "sha256": "4ec276246a2a92d2e211a0dae5afd073b5eae7e2b37e9bbabe3cb82c7e0b34a0",
+      "bytes": 527012,
+      "retrieved_at": "2026-09-17T02:05:54.209476+00:00",
+      "pages": 10
+    }
+  ],
+  "source_set_scope": "The four complete IUT papers, discussion report, two author responses, and the Scholze-Stix objection. Completeness means this declared set, not every cited prerequisite or all IUT literature.",
+  "status": "candidate",
+  "full_eligible": false,
+  "source": {
+    "title": "Mochizuki's IUT papers and the primary March 2018 discussion records",
+    "url": "https://www.kurims.kyoto-u.ac.jp/~motizuki/papers-english.html",
+    "references": [
+      {
+        "title": "Inter-universal Teichmuller Theory I-IV",
+        "author": "Shinichi Mochizuki",
+        "url": "https://www.kurims.kyoto-u.ac.jp/~motizuki/papers-english.html",
+        "role": "Author's claimed proof and original paper links"
+      },
+      {
+        "title": "March 2018 discussions and reports",
+        "author": "Shinichi Mochizuki; reports by Peter Scholze and Jakob Stix linked on the same page",
+        "url": "https://www.kurims.kyoto-u.ac.jp/~motizuki/IUTch-discussions-2018-03.html",
+        "role": "Primary record linking the criticism and the author's replies"
+      },
+      {
+        "title": "Why abc is still a conjecture",
+        "author": "Peter Scholze and Jakob Stix",
+        "url": "https://www.math.uni-bonn.de/people/scholze/WhyABCisStillaConjecture.pdf",
+        "role": "Critics' report; direct Bonn TLS retrieval failed in this audit, so use the verified discussion index and report links rather than claim this PDF was read"
+      }
+    ],
+    "license": "Original benchmark paraphrase: repository MIT license. Full local reading copies are fetched from the source_files URLs and excluded from Git. Third-party papers retain their rights; source manifests and hashes are public.",
+    "attribution": "Shinichi Mochizuki for the proof claim; Peter Scholze and Jakob Stix for the objection. Benchmark summary authored by AI and does not adjudicate the dispute.",
+    "accessed_at": "2026-09-14",
+    "verification_method": "Retrieved Mochizuki's paper index and primary discussion index, including the May/August 2018 reports and replies. The standalone Bonn PDF could not be authenticated because TLS validation failed."
+  },
+  "tags": [
+    "number-theory",
+    "abc-conjecture",
+    "fixed-catalogue",
+    "mathematics:disputed-proof-claim",
+    "lean:unverified",
+    "not-scoreable"
+  ],
+  "mathematical_status": "disputed-proof-claim-not-treated-as-consensus-theorem",
+  "formalization_status": "no-complete-Lean-artifact-verified-in-this-audit",
+  "baseline": {
+    "lean": "v4.24.0",
+    "mathlib_commit": "f897ebcf72cd16f89ab4577d0c826cd14afaafc7",
+    "execution": "not-run",
+    "required_work": [
+      "Typecheck the full candidate epsilon/K/prime-factor-product target on the released toolchain",
+      "Audit equivalence to the intended abc assertion",
+      "Produce a proof without assuming abc, IUT correctness, or the disputed step as an axiom"
+    ],
+    "external_dependencies": [
+      "No compatible complete proof dependency was verified"
+    ]
+  },
+  "difficulty_rationale": "The Impossible bucket preserves a disputed major proof claim as a research challenge, not as an accepted theorem or a request for a finite numerical check.",
+  "readiness_notes": "The nonempty candidate target is the unrestricted epsilon/K formulation. Its radical is explicitly the product of distinct prime divisors; no fixed epsilon, finite-range bound, assumed abc or conditional IUT premise is substituted. The target still requires typechecking and semantic admission. There is no reference proof and no QED claim. Publication and author confidence are not Lean evidence. No points are possible while this record remains a candidate.",
+  "origin": "curated",
+  "lean_project": "mathlib"
+}

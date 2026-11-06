@@ -8,7 +8,7 @@ class FakeVerifier:
     async def health(self):
         return {"available": True, "image_id": "test-double", "toolchain": "test-only"}
 
-    async def check(self, statement, proof):
+    async def check(self, statement, proof, imports=None):
         passed = "sorry" not in proof and "bad" not in proof
         return {"passed": passed, "output": "test checker", "axioms": [], "source_sha256": "test-only"}
 
@@ -39,4 +39,3 @@ def configure(store):
         "reviewer": {"base_url": "https://reviewer.invalid/v1", "model_id": "fixture-reviewer", "api_key": "SECRET-REVIEWER"},
         "daily_enabled": False, "daily_hour_utc": 2, "daily_per_tier": 1, "arxiv_daily_limit": 1,
     })
-

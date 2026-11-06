@@ -1,0 +1,29 @@
+{
+  "schema": "paper-source-manifest-v1",
+  "task_id": "paper-erdos-bertrand",
+  "paper_family": "erdos1932",
+  "claim_locator": "Opening paragraph, p. 194; Sections 4-5, pp. 197-198, including the finite-small-n bridge",
+  "claim_scope": "Complete stated claim, with all quantifiers and hypotheses retained.",
+  "source_files": [
+    {
+      "path": "papers/a.pdf",
+      "url": "https://www.renyi.hu/~p_erdos/1932-01.pdf",
+      "sha256": "e9c7f6658e7ffb67b11d4efb931db4c1433417999e3efe9fb48470d45688a5ba",
+      "license": "Copyright retained by the authors/publisher. Publicly accessible primary-host copy; no redistribution permission inferred. PDF is a local, private research input, not covered by the repository MIT license. Publish the link/hash manifest only.",
+      "paper_id": "erdos1932",
+      "title": "Beweis eines Satzes von Tschebyschef",
+      "authors": [
+        "Paul Erdos"
+      ],
+      "published": "1932",
+      "publication": "Acta Scientiarum Mathematicarum (Szeged) 5, 194-198",
+      "bytes": 502956,
+      "pages": 5,
+      "accessed_at": "2026-09-17",
+      "extraction_notes": "German article with imperfect OCR; opening and conclusion checked on the original",
+      "redistribution": "private-input-only"
+    }
+  ],
+  "copyright_policy": "The manifest and original summary are public. Do not commit private-input-only PDFs or extracted paper text.",
+  "folder_reading_policy": "Read every listed file completely. Image-only pages require OCR or image rendering. A text-extraction failure is not an empty paper."
+}

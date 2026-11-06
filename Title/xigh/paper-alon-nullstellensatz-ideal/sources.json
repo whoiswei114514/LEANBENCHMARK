@@ -1,0 +1,29 @@
+{
+  "schema": "paper-source-manifest-v1",
+  "task_id": "paper-alon-nullstellensatz-ideal",
+  "paper_family": "alon1999",
+  "claim_locator": "Theorem 1.1, manuscript p. 1; proof pp. 2-3, including the subring assertion",
+  "claim_scope": "Integral-domain formulation of the field/subring theorem; no degree bound is dropped.",
+  "source_files": [
+    {
+      "path": "papers/a.pdf",
+      "url": "https://web.math.princeton.edu/~nalon/PDFS/null2.pdf",
+      "sha256": "5933068242b0ecc6bba6944bf6d396492bb31c630d4cd7616e477b0a3e1646b7",
+      "license": "Copyright retained by the authors/publisher. Publicly accessible primary-host copy; no redistribution permission inferred. PDF is a local, private research input, not covered by the repository MIT license. Publish the link/hash manifest only.",
+      "paper_id": "alon1999",
+      "title": "Combinatorial Nullstellensatz",
+      "authors": [
+        "Noga Alon"
+      ],
+      "published": "1999",
+      "publication": "Combinatorics, Probability and Computing 8, 7-29; author manuscript, 26 PDF pages",
+      "bytes": 305123,
+      "pages": 26,
+      "accessed_at": "2026-09-17",
+      "extraction_notes": "PDF text; inspect formulas against the page image when necessary",
+      "redistribution": "private-input-only"
+    }
+  ],
+  "copyright_policy": "The manifest and original summary are public. Do not commit private-input-only PDFs or extracted paper text.",
+  "folder_reading_policy": "Read every listed file completely. Image-only pages require OCR or image rendering. A text-extraction failure is not an empty paper."
+}

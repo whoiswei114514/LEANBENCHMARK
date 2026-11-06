@@ -6,7 +6,8 @@
   "formal_statement": "forall x : Real, HasDerivAt (fun t : Real => Real.exp (2*t)) (2*Real.exp (2*x)) x",
   "reference_proof": "by\n  intro x\n  have h : HasDerivAt (fun t : Real => 2*t) 2 x := by\n    simpa using (hasDerivAt_id x).const_mul (2 : Real)\n  simpa [mul_comm] using (Real.hasDerivAt_exp (2*x)).comp x h",
   "imports": [
-    "Mathlib"
+    "Mathlib.Analysis.SpecialFunctions.ExpDeriv",
+    "Mathlib.Data.Real.Basic"
   ],
   "status": "candidate",
   "full_eligible": false,
@@ -24,5 +25,6 @@
   ],
   "readiness_notes": "Chain rule and derivative typing, a non-mathematics undergraduate calculus reference. Reference term is not claimed kernel-verified until a live receipt exists.",
   "origin": "seed",
-  "lean_project": "mathlib"
+  "lean_project": "mathlib",
+  "import_profile": "pinned-path-and-proof-v1"
 }

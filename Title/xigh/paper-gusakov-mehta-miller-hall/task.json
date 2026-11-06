@@ -1,0 +1,100 @@
+{
+  "id": "paper-gusakov-mehta-miller-hall",
+  "tier": "xhigh",
+  "title": "Finite Hall theorem: necessary and sufficient transversal condition",
+  "statement": "An arbitrary finite indexed family of finite sets has an injective choice of representatives exactly when every subfamily has union size at least its index size. Prove both directions and produce the injective function in the existence direction.",
+  "formal_statement": "forall (I A : Type) [Finite I] [DecidableEq A] (S : I -> Finset A),\n  (forall J : Finset I, J.card <= (J.biUnion S).card) ↔\n    exists f : I -> A, Function.Injective f ∧ forall i, f i ∈ S i",
+  "reference_proof": "by\n  intro I A instFinite instDec S\n  exact Finset.all_card_le_biUnion_card_iff_existsInjective' S",
+  "imports": [
+    "Mathlib.Combinatorics.Hall.Finite",
+    "Mathlib.Algebra.BigOperators.Group.Finset.Basic"
+  ],
+  "status": "candidate",
+  "full_eligible": true,
+  "source": {
+    "title": "Formalizing Hall's Marriage Theorem in Lean",
+    "url": "https://arxiv.org/pdf/2101.00127",
+    "primary_paper_urls": [
+      "https://arxiv.org/pdf/2101.00127"
+    ],
+    "authors": [
+      "Alena Gusakov",
+      "Bhavik Mehta",
+      "Kyle A. Miller"
+    ],
+    "published": "2021",
+    "publication": "arXiv:2101.00127v1, 1 January 2021",
+    "locator": "Theorem 2.1.3, p. 3; Section 3.1, pp. 5-6",
+    "claim_scope": "Complete stated claim, with all quantifiers and hypotheses retained.",
+    "license": "Original task summary/wrapper: repository MIT. Mathlib: Apache-2.0. Paper rights are separate; see each source_files entry.",
+    "attribution": "Research authors listed per source; mathlib contributors; original benchmark paraphrase and wrapper by AI curator.",
+    "accessed_at": "2026-09-17",
+    "paper_family": "gusakov-mehta-miller2021",
+    "references": [
+      {
+        "title": "Pinned mathlib declaration source",
+        "url": "https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/Combinatorics/Hall/Finite.lean"
+      }
+    ],
+    "raw_url": "https://raw.githubusercontent.com/leanprover-community/mathlib4/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/Combinatorics/Hall/Finite.lean",
+    "declarations": [
+      "Finset.all_card_le_biUnion_card_iff_existsInjective'"
+    ],
+    "verification_method": "Primary paper claim inspected; pinned declaration signature inspected. This is not a kernel-verification receipt."
+  },
+  "source_files": [
+    {
+      "path": "papers/a.pdf",
+      "url": "https://arxiv.org/pdf/2101.00127",
+      "sha256": "3521dd4b8f54e13027098c6b069276a1e2a03edf0e07b1e3033d4aa6f4ddb009",
+      "license": "Author-submitted arXiv preprint; no blanket redistribution permission inferred. Keep the downloaded PDF private and publish its link/hash manifest only.",
+      "paper_id": "gusakov-mehta-miller2021",
+      "title": "Formalizing Hall's Marriage Theorem in Lean",
+      "authors": [
+        "Alena Gusakov",
+        "Bhavik Mehta",
+        "Kyle A. Miller"
+      ],
+      "published": "2021",
+      "publication": "arXiv:2101.00127v1, 1 January 2021",
+      "bytes": 284171,
+      "pages": 15,
+      "accessed_at": "2026-09-17",
+      "extraction_notes": "PDF text; inspect formulas against the page image when necessary",
+      "redistribution": "private-input-only"
+    }
+  ],
+  "difficulty_review": {
+    "actor": "AI curator",
+    "empirical": false,
+    "tier": "xhigh",
+    "verdict": "provisional-paper-scope-admission",
+    "rationale": "Full transversal equivalence. Mathematical difficulty is below some regularity targets; research-formalization provenance alone is not empirical calibration.",
+    "calibration": "Not measured. Research provenance is not evidence of solver difficulty.",
+    "proof_regime": "library-assisted",
+    "whole_theorem_retrieval_allowed": true,
+    "reference_shortcut_disclosed": true,
+    "paper_family": "gusakov-mehta-miller2021",
+    "reviewed_at": "2026-09-17"
+  },
+  "tags": [
+    "paper-backed",
+    "research-paper",
+    "calibration:provisional",
+    "proof-regime:library-assisted",
+    "reference-shortcut:disclosed",
+    "paperfamily:gusakov-mehta-miller2021"
+  ],
+  "baseline": {
+    "lean": "v4.33.1",
+    "mathlib_commit": "0df444a360eaa60ab8c11dca51a86af692955474",
+    "external_dependencies": [],
+    "execution": "not-run",
+    "axiom_audit": "not-run"
+  },
+  "formalization_status": "closed-target-and-reference-await-pinned-compilation",
+  "readiness_notes": "Full-eligible means nominated for the full-run quota, not ready/passed. Requires pinned kernel elaboration, allowlisted-axiom audit and independent admission review. Read every source file in this folder; do not silently truncate or accept an image-only PDF as empty text.",
+  "origin": "curated",
+  "lean_project": "mathlib",
+  "import_profile": "pinned-path-and-proof-v1"
+}

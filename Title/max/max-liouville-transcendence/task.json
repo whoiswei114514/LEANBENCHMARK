@@ -1,0 +1,82 @@
+{
+  "id": "max-liouville-transcendence",
+  "catalogue_classification": "mathlib-landmark-not-a-modern-conjecture-completion",
+  "tier": "max",
+  "title": "Liouville's explicit transcendental numbers",
+  "statement": "For every natural base m at least two, the real number sum over i=0,1,2,... of 1/m^(i!) is transcendental over the integers, meaning it is not a root of any nonzero integer polynomial. This convention includes the i=0 term as well as i=1; in base ten it differs from the common positive-index Liouville constant by the rational number 1/10. The theorem asserts transcendence of the displayed series, not merely its irrationality or existence of some unspecified transcendental number.",
+  "formal_statement": "forall m : Nat, 2 <= m -> Transcendental Int (tsum (fun i : Nat => (1 : Real) / (m : Real) ^ Nat.factorial i))",
+  "reference_proof": "by\n  intro m hm\n  simpa only [liouvilleNumber] using (transcendental_liouvilleNumber hm)",
+  "imports": [
+    "Mathlib.NumberTheory.Transcendental.Liouville.LiouvilleNumber",
+    "Mathlib.Data.Nat.Basic",
+    "Mathlib.Data.Int.Basic",
+    "Mathlib.Data.Real.Basic",
+    "Mathlib.Algebra.BigOperators.Group.Finset.Basic"
+  ],
+  "status": "candidate",
+  "full_eligible": false,
+  "source": {
+    "title": "Mathlib: Liouville's constant and its transcendence",
+    "url": "https://github.com/leanprover-community/mathlib4/blob/f897ebcf72cd16f89ab4577d0c826cd14afaafc7/Mathlib/NumberTheory/Transcendental/Liouville/LiouvilleNumber.lean",
+    "raw_url": "https://raw.githubusercontent.com/leanprover-community/mathlib4/f897ebcf72cd16f89ab4577d0c826cd14afaafc7/Mathlib/NumberTheory/Transcendental/Liouville/LiouvilleNumber.lean",
+    "declaration": "transcendental_liouvilleNumber",
+    "revision": "f897ebcf72cd16f89ab4577d0c826cd14afaafc7",
+    "license": "Primary formalization: Apache-2.0, mathlib contributors. Original benchmark paraphrase and wrapper: repository MIT license. No paper or upstream proof body redistributed.",
+    "attribution": "Mathlib contributors; explicit transcendence construction due to Liouville. Benchmark summary and wrapper authored by AI.",
+    "accessed_at": "2026-09-14",
+    "verification_method": "Fetched the immutable GitHub raw source; checked liouvilleNumber, convergence for base greater than one, and transcendental_liouvilleNumber."
+  },
+  "tags": [
+    "calibration:policy-selected",
+    "fixed-catalogue",
+    "landmark-theorem",
+    "lean:v4.24.0",
+    "number-theory",
+    "paper-bundle",
+    "proof-regime:library-assisted",
+    "reference-shortcut:disclosed",
+    "scope:complete",
+    "transcendence",
+    "whole-folder-input"
+  ],
+  "mathematical_status": "proved",
+  "formalization_status": "complete-declaration-in-pinned-mathlib",
+  "baseline": {
+    "lean": "v4.24.0",
+    "mathlib_commit": "f897ebcf72cd16f89ab4577d0c826cd14afaafc7",
+    "required_imports": [
+      "Mathlib"
+    ],
+    "external_dependencies": [],
+    "execution": "not-run"
+  },
+  "difficulty_rationale": "Max by historical-landmark policy, with complete imported-theorem retrieval disclosed. This is not labeled as transcendence of pi or e; only the displayed factorial series is the target.",
+  "readiness_notes": "Closed explicit series target and reference unfolding the upstream definition. m >= 2 ensures the meaningful convergent series. Exact-wrapper compilation, axiom audit, and semantic/human admission review are pending. Full MAX source bundle is declared and must be downloaded and hash-checked before semantic or human admission; paper completeness is separate from Lean proof readiness. Full MAX source bundle is declared and must be downloaded and hash-checked before semantic or human admission; paper completeness is separate from Lean proof readiness. Full MAX source bundle is declared and must be downloaded and hash-checked before semantic or human admission; paper completeness is separate from Lean proof readiness.",
+  "origin": "curated",
+  "lean_project": "mathlib",
+  "source_files": [
+    {
+      "path": "papers/mathlib-formalization.lean",
+      "url": "https://raw.githubusercontent.com/leanprover-community/mathlib4/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/NumberTheory/Transcendental/Liouville/LiouvilleNumber.lean",
+      "license": "Mathlib Apache-2.0; local reading copy is private input until rights are audited.",
+      "role": "Pinned Lean formalization source for the declared theorem",
+      "sha256": "bec474e5c8561a3858188a558e7d479ad4cf633f401abb802903f3d6f6119ab0",
+      "bytes": 7799,
+      "retrieved_at": "2026-09-21T04:49:49.125216+00:00"
+    },
+    {
+      "path": "papers/liouville-gallica-record.txt",
+      "url": "https://gallica.bnf.fr/ark:/12148/bpt6k16388p/f442.item",
+      "license": "Gallica catalogue/text record; rights remain with BnF and original publisher.",
+      "role": "Full available bibliographic/source record for the 1844 note",
+      "sha256": "db3a31f01b1e0b6186e49cebc387f876f34bf8174355aff150bdc30e12f6c6a2",
+      "bytes": 281205,
+      "retrieved_at": "2026-09-21T04:49:49.126125+00:00"
+    }
+  ],
+  "source_set_scope": "Complete declared core set: pinned formalization source plus every paper, formal artifact and background document listed in source_files. Historical prerequisites outside this set are not silently claimed.",
+  "source_retrieval_notes": [
+    "https://bibnum.education.fr/sites/default/files/LIOUVILLE_A_PROPOS_DES_NOMBRES_TRANSCENDANTS.pdf (retrieval timed out during the 2026-09-21 fetch; the complete Gallica source record and pinned formalization remain in the core set)"
+  ],
+  "import_profile": "pinned-path-and-proof-v1"
+}

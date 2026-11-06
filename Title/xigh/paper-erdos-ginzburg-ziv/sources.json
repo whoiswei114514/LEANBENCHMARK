@@ -1,0 +1,49 @@
+{
+  "schema": "paper-source-manifest-v1",
+  "task_id": "paper-erdos-ginzburg-ziv",
+  "paper_family": "erdos-ginzburg-ziv1961",
+  "claim_locator": "1961 paper: opening theorem and both pages of proof; Alon manuscript p. 17 distinguishes the full theorem from prime-only Proposition 8.2",
+  "claim_scope": "Complete existence theorem. This is not a separate prime-case quota entry.",
+  "source_files": [
+    {
+      "path": "papers/a.pdf",
+      "url": "https://www.renyi.hu/~p_erdos/1961-25.pdf",
+      "sha256": "bae3803dc3e04c41ba10f63c112ba48727dacd1f7c4b1388ec21ff3b084a42b9",
+      "license": "Copyright retained by the authors/publisher. Publicly accessible primary-host copy; no redistribution permission inferred. PDF is a local, private research input, not covered by the repository MIT license. Publish the link/hash manifest only.",
+      "paper_id": "egz1961",
+      "title": "Theorem in the additive number theory",
+      "authors": [
+        "Paul Erdos",
+        "Abraham Ginzburg",
+        "Abraham Ziv"
+      ],
+      "published": "1961",
+      "publication": "Bulletin of the Research Council of Israel 10F; institutional two-page reprint",
+      "bytes": 236365,
+      "pages": 2,
+      "accessed_at": "2026-09-17",
+      "extraction_notes": "PDF text; inspect formulas against the page image when necessary",
+      "redistribution": "private-input-only"
+    },
+    {
+      "path": "papers/b.pdf",
+      "url": "https://web.math.princeton.edu/~nalon/PDFS/null2.pdf",
+      "sha256": "5933068242b0ecc6bba6944bf6d396492bb31c630d4cd7616e477b0a3e1646b7",
+      "license": "Copyright retained by the authors/publisher. Publicly accessible primary-host copy; no redistribution permission inferred. PDF is a local, private research input, not covered by the repository MIT license. Publish the link/hash manifest only.",
+      "paper_id": "alon1999",
+      "title": "Combinatorial Nullstellensatz",
+      "authors": [
+        "Noga Alon"
+      ],
+      "published": "1999",
+      "publication": "Combinatorics, Probability and Computing 8, 7-29; author manuscript, 26 PDF pages",
+      "bytes": 305123,
+      "pages": 26,
+      "accessed_at": "2026-09-17",
+      "extraction_notes": "PDF text; inspect formulas against the page image when necessary",
+      "redistribution": "private-input-only"
+    }
+  ],
+  "copyright_policy": "The manifest and original summary are public. Do not commit private-input-only PDFs or extracted paper text.",
+  "folder_reading_policy": "Read every listed file completely. Image-only pages require OCR or image rendering. A text-extraction failure is not an empty paper."
+}

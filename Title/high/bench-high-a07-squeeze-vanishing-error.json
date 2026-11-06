@@ -1,0 +1,60 @@
+{
+  "id": "bench-high-a07-squeeze-vanishing-error",
+  "tier": "high",
+  "title": "A vanishing absolute error preserves a limit",
+  "statement": "If real sequences v and e tend respectively to l and 0, and |u(n)-v(n)|<=e(n) for every n, prove that u tends to l.",
+  "formal_statement": "forall (u v e : Nat -> Real) (l : Real),\n          Filter.Tendsto v Filter.atTop (nhds l) ->\n          Filter.Tendsto e Filter.atTop (nhds 0) ->\n          (forall n, |u n - v n| <= e n) ->\n          Filter.Tendsto u Filter.atTop (nhds l)",
+  "reference_proof": "by\n          intro u v e l hv he h\n          have hlo : Filter.Tendsto (fun n => v n - e n) Filter.atTop (nhds l) := by\n            simpa using hv.sub he\n          have hhi : Filter.Tendsto (fun n => v n + e n) Filter.atTop (nhds l) := by\n            simpa using hv.add he\n          apply tendsto_of_tendsto_of_tendsto_of_le_of_le hlo hhi\n          · intro n\n            have hh := (abs_le.mp (h n)).1\n            linarith\n          · intro n\n            have hh := (abs_le.mp (h n)).2\n            linarith",
+  "imports": [
+    "Mathlib.Topology.Order.Basic",
+    "Mathlib.Topology.Order.OrderClosed",
+    "Mathlib.Data.Nat.Basic",
+    "Mathlib.Data.Real.Basic",
+    "Mathlib.Tactic.Linarith"
+  ],
+  "status": "candidate",
+  "full_eligible": true,
+  "origin": "original",
+  "lean_project": "mathlib",
+  "family_id": "high-a07-squeeze",
+  "variant": 2,
+  "source": {
+    "title": "Original graduate-entrance proof exercise; pinned API references",
+    "url": "https://raw.githubusercontent.com/leanprover-community/mathlib4/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/Topology/Order/Basic.lean",
+    "api_references": [
+      "https://raw.githubusercontent.com/leanprover-community/mathlib4/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/Topology/Order/Basic.lean",
+      "https://raw.githubusercontent.com/leanprover-community/mathlib4/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/Topology/Order/OrderClosed.lean"
+    ],
+    "license": "Original exercise and reference wrapper: repository MIT; Mathlib: Apache-2.0.",
+    "attribution": "AI-authored original formulation and proof wrapper; no examination provenance claimed.",
+    "accessed_at": "2026-09-17"
+  },
+  "tags": [
+    "original-exam-style",
+    "analysis",
+    "family:high-a07-squeeze",
+    "split-group:high-a07-squeeze",
+    "variant:02",
+    "related-variants-not-independent",
+    "proof-regime:library-assisted",
+    "difficulty:graduate-entrance-provisional",
+    "calibration:non-empirical",
+    "lean:4.33.1",
+    "mathlib:0df444a360eaa60ab8c11dca51a86af692955474"
+  ],
+  "difficulty_review": {
+    "actor": "AI",
+    "empirical": false,
+    "tier": "high",
+    "reason": "Uses a genuine sequence convergence argument with quantified error controls, including perturbations and nonlinear consequences."
+  },
+  "reference_validation": {
+    "status": "pending",
+    "live_compiled": false,
+    "responsible": "main",
+    "lean_version": "4.33.1",
+    "mathlib_commit": "0df444a360eaa60ab8c11dca51a86af692955474"
+  },
+  "readiness_notes": "Closed-Prop target with explicit type and instance binders; prose describes exactly that target. AI topic-level difficulty judgment only, not empirical calibration or examination authentication. Full eligibility is a requested curation flag, not a compile receipt. Main must live-compile this exact target and tactic proof and audit dependencies on the pinned environment before status=ready or model sampling. Family variants are related and must share a split; 90 records do not mean 90 independent families.",
+  "import_profile": "pinned-path-and-proof-v1"
+}

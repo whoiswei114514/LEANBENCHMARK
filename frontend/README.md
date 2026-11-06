@@ -4,7 +4,7 @@ To test an already running Docker console without starting a second dev server:
 
 ```powershell
 $env:PLAYWRIGHT_EXTERNAL_SERVER="1"
-$env:PLAYWRIGHT_BASE_URL="http://127.0.0.1:8765"
+$env:PLAYWRIGHT_BASE_URL="http://127.0.0.1:18765"
 $env:PLAYWRIGHT_CHANNEL="chrome"
 npm run test:e2e -- --workers=1
 ```
@@ -21,7 +21,7 @@ npm.cmd run dev
 ```
 
 Vite starts at `http://127.0.0.1:5173` and chooses the next free port if occupied.
-The default API proxy is `http://127.0.0.1:8765`. Port 8080 is not used.
+The default API proxy is `http://127.0.0.1:18765`. Benchmark services use only ports above 10000.
 Set `LEANBENCHMARK_API_PROXY` to override the backend address. The proxy forwards
 same-host development origins for the backend CSRF check and has no timeout for
 sequential corpus validation.

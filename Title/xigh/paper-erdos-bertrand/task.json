@@ -1,0 +1,96 @@
+{
+  "id": "paper-erdos-bertrand",
+  "tier": "xhigh",
+  "title": "Bertrand's postulate for every positive integer",
+  "statement": "For every positive natural n, find a prime p with n < p <= 2n. For n > 1 this is the usual strict interval; n=1 has witness p=2. The target includes small n, not merely the paper's large-n estimate.",
+  "formal_statement": "forall n : Nat, 0 < n ->\n  exists p : Nat, Nat.Prime p ∧ n < p ∧ p <= 2 * n",
+  "reference_proof": "by\n  intro n hn\n  exact Nat.exists_prime_lt_and_le_two_mul n (Nat.ne_of_gt hn)",
+  "imports": [
+    "Mathlib.NumberTheory.Bertrand",
+    "Mathlib.Data.Nat.Basic"
+  ],
+  "status": "candidate",
+  "full_eligible": true,
+  "source": {
+    "title": "Beweis eines Satzes von Tschebyschef",
+    "url": "https://www.renyi.hu/~p_erdos/1932-01.pdf",
+    "primary_paper_urls": [
+      "https://www.renyi.hu/~p_erdos/1932-01.pdf"
+    ],
+    "authors": [
+      "Paul Erdos"
+    ],
+    "published": "1932",
+    "publication": "Acta Scientiarum Mathematicarum (Szeged) 5, 194-198",
+    "locator": "Opening paragraph, p. 194; Sections 4-5, pp. 197-198, including the finite-small-n bridge",
+    "claim_scope": "Complete stated claim, with all quantifiers and hypotheses retained.",
+    "license": "Original task summary/wrapper: repository MIT. Mathlib: Apache-2.0. Paper rights are separate; see each source_files entry.",
+    "attribution": "Research authors listed per source; mathlib contributors; original benchmark paraphrase and wrapper by AI curator.",
+    "accessed_at": "2026-09-17",
+    "paper_family": "erdos1932",
+    "references": [
+      {
+        "title": "Pinned mathlib declaration source",
+        "url": "https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/NumberTheory/Bertrand.lean"
+      }
+    ],
+    "raw_url": "https://raw.githubusercontent.com/leanprover-community/mathlib4/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/NumberTheory/Bertrand.lean",
+    "declarations": [
+      "Nat.exists_prime_lt_and_le_two_mul"
+    ],
+    "verification_method": "Primary paper claim inspected; pinned declaration signature inspected. This is not a kernel-verification receipt."
+  },
+  "source_files": [
+    {
+      "path": "papers/a.pdf",
+      "url": "https://www.renyi.hu/~p_erdos/1932-01.pdf",
+      "sha256": "e9c7f6658e7ffb67b11d4efb931db4c1433417999e3efe9fb48470d45688a5ba",
+      "license": "Copyright retained by the authors/publisher. Publicly accessible primary-host copy; no redistribution permission inferred. PDF is a local, private research input, not covered by the repository MIT license. Publish the link/hash manifest only.",
+      "paper_id": "erdos1932",
+      "title": "Beweis eines Satzes von Tschebyschef",
+      "authors": [
+        "Paul Erdos"
+      ],
+      "published": "1932",
+      "publication": "Acta Scientiarum Mathematicarum (Szeged) 5, 194-198",
+      "bytes": 502956,
+      "pages": 5,
+      "accessed_at": "2026-09-17",
+      "extraction_notes": "German article with imperfect OCR; opening and conclusion checked on the original",
+      "redistribution": "private-input-only"
+    }
+  ],
+  "difficulty_review": {
+    "actor": "AI curator",
+    "empirical": false,
+    "tier": "xhigh",
+    "verdict": "provisional-paper-scope-admission",
+    "rationale": "Complete elementary research-paper proof target across all n, not its asymptotic core alone.",
+    "calibration": "Not measured. Research provenance is not evidence of solver difficulty.",
+    "proof_regime": "library-assisted",
+    "whole_theorem_retrieval_allowed": true,
+    "reference_shortcut_disclosed": true,
+    "paper_family": "erdos1932",
+    "reviewed_at": "2026-09-17"
+  },
+  "tags": [
+    "paper-backed",
+    "research-paper",
+    "calibration:provisional",
+    "proof-regime:library-assisted",
+    "reference-shortcut:disclosed",
+    "paperfamily:erdos1932"
+  ],
+  "baseline": {
+    "lean": "v4.33.1",
+    "mathlib_commit": "0df444a360eaa60ab8c11dca51a86af692955474",
+    "external_dependencies": [],
+    "execution": "not-run",
+    "axiom_audit": "not-run"
+  },
+  "formalization_status": "closed-target-and-reference-await-pinned-compilation",
+  "readiness_notes": "Full-eligible means nominated for the full-run quota, not ready/passed. Requires pinned kernel elaboration, allowlisted-axiom audit and independent admission review. Read every source file in this folder; do not silently truncate or accept an image-only PDF as empty text.",
+  "origin": "curated",
+  "lean_project": "mathlib",
+  "import_profile": "pinned-path-and-proof-v1"
+}

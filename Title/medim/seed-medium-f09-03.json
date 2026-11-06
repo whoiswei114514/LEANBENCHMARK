@@ -4,9 +4,10 @@
   "title": "Divisibility of an integer linear combination (parameter 4; provisional seed)",
   "statement": "If 4 divides integers a and b, prove 4 divides 6*a+b.",
   "formal_statement": "forall a b : Int, Dvd.dvd (4 : Int) a -> Dvd.dvd (4 : Int) b -> Dvd.dvd (4 : Int) (6 * a + b)",
-  "reference_proof": "by\n  intro a b ha hb\n  rcases ha with \u27e8u, hu\u27e9\n  rcases hb with \u27e8v, hv\u27e9\n  refine \u27e86 * u + v, ?_\u27e9\n  rw [hu, hv]\n  ring",
+  "reference_proof": "by\n  intro a b ha hb\n  rcases ha with ⟨u, hu⟩\n  rcases hb with ⟨v, hv⟩\n  refine ⟨6 * u + v, ?_⟩\n  rw [hu, hv]\n  ring",
   "imports": [
-    "Mathlib"
+    "Mathlib.Data.Int.Basic",
+    "Mathlib.Tactic.Ring"
   ],
   "status": "candidate",
   "source": {
@@ -29,5 +30,6 @@
   ],
   "readiness_notes": "Formal statement is a closed Prop and is the immutable target; the prose is an original description of that target. Candidate until the exact reference term is compiled and its axioms are checked on Lean/mathlib v4.24.0. Tier is an aspirational topic bucket, NOT validated Gaokao, undergraduate, or postgraduate-exam difficulty. Some tasks are intentionally easy infrastructure smoke tests. Parameter variants within a family share proof structure and must remain in one split.",
   "origin": "seed",
-  "lean_project": "mathlib"
+  "lean_project": "mathlib",
+  "import_profile": "pinned-path-and-proof-v1"
 }

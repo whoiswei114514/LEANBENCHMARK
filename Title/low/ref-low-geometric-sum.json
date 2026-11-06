@@ -6,7 +6,10 @@
   "formal_statement": "forall (q : Real) (n : Nat), (q-1) * (Finset.range n).sum (fun i => q^i) = q^n-1",
   "reference_proof": "by\n  intro q n\n  induction n with\n  | zero => simp\n  | succ n ih =>\n    rw [Finset.sum_range_succ, pow_succ]\n    nlinarith [ih]",
   "imports": [
-    "Mathlib"
+    "Mathlib.Algebra.BigOperators.Group.Finset.Basic",
+    "Mathlib.Data.Nat.Basic",
+    "Mathlib.Data.Real.Basic",
+    "Mathlib.Tactic.Linarith"
   ],
   "status": "candidate",
   "full_eligible": false,
@@ -24,5 +27,6 @@
   ],
   "readiness_notes": "Inductive recurrence and parameter boundary handling; finite-series proof reference. Reference term is not claimed kernel-verified until a live receipt exists.",
   "origin": "seed",
-  "lean_project": "mathlib"
+  "lean_project": "mathlib",
+  "import_profile": "pinned-path-and-proof-v1"
 }

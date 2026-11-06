@@ -3,10 +3,12 @@
   "tier": "high",
   "title": "The kernel of a bounded linear map is closed",
   "statement": "For real normed spaces E,F and a continuous linear map f:E->F, prove its kernel is a closed subset of E.",
-  "formal_statement": "forall (E F : Type) [NormedAddCommGroup E] [NormedSpace Real E] [NormedAddCommGroup F] [NormedSpace Real F] (f : E \u2192L[Real] F), IsClosed (f.ker : Set E)",
-  "reference_proof": "by\n  intro E F instE instER instF instFR f\n  change IsClosed (f \u207b\u00b9' {0})\n  exact isClosed_singleton.preimage f.continuous",
+  "formal_statement": "forall (E F : Type) [NormedAddCommGroup E] [NormedSpace Real E] [NormedAddCommGroup F] [NormedSpace Real F] (f : E →L[Real] F), IsClosed (f.ker : Set E)",
+  "reference_proof": "by\n  intro E F instE instER instF instFR f\n  change IsClosed (f ⁻¹' {0})\n  exact isClosed_singleton.preimage f.continuous",
   "imports": [
-    "Mathlib"
+    "Mathlib.Analysis.Normed.Operator.Basic",
+    "Mathlib.Data.Real.Basic",
+    "Mathlib.Data.Set.Basic"
   ],
   "status": "candidate",
   "full_eligible": false,
@@ -24,5 +26,6 @@
   ],
   "readiness_notes": "Functional analysis via the preimage of a closed singleton; all continuity and separation assumptions are typed. Reference term is not claimed kernel-verified until a live receipt exists.",
   "origin": "seed",
-  "lean_project": "mathlib"
+  "lean_project": "mathlib",
+  "import_profile": "pinned-path-and-proof-v1"
 }

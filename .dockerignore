@@ -15,3 +15,6 @@ outputs
 **/*.tar.gz
 paper
 docs
+Title/**/papers
+Title/**/review
+Title/**/bundle-receipt.json

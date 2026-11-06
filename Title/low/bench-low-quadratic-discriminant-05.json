@@ -1,0 +1,79 @@
+{
+  "id": "bench-low-quadratic-discriminant-05",
+  "tier": "low",
+  "title": "Classify globally nonnegative quadratics (leading_coefficient=6)",
+  "statement": "For all real coefficients b,c, prove that 6*x^2+b*x+c is nonnegative for every real x if and only if b^2 <= 24*c. Include the zero-discriminant boundary.",
+  "formal_statement": "forall b c : Real,\n  (forall x : Real, 0 <= 6*x^2+b*x+c) ↔ b^2 <= 24*c",
+  "reference_proof": "by\n  intro b c\n  constructor\n  · intro h\n    have hv := h (-b/12)\n    nlinarith only [hv]\n  · intro h x\n    nlinarith only [h, sq_nonneg (12*x+b)]",
+  "imports": [
+    "Mathlib.Data.Real.Basic",
+    "Mathlib.Tactic.Linarith"
+  ],
+  "status": "candidate",
+  "full_eligible": true,
+  "family": "low-quadratic-discriminant",
+  "variant": 5,
+  "parameters": {
+    "leading_coefficient": 6
+  },
+  "shared_proof_structure": {
+    "description": "Test the vertex for necessity and complete a square for sufficiency.",
+    "variants_in_family": 5,
+    "method_group": "vertex-and-square",
+    "independent_instances": false,
+    "split_group": "low-quadratic-discriminant",
+    "split_policy": "Keep every variant of this family in the same split.",
+    "disclosure": "Deterministic parameter expansion of one mathematical family. Related families can also use the same algebraic or induction methods; neither distinct files nor distinct titles imply independent reasoning."
+  },
+  "difficulty_review": {
+    "actor": "AI curator",
+    "rationale": "A quantified global inequality is equivalent to a coefficient condition; both directions matter. Accepted as a low-tier Gaokao-final-proof-style component by AI rubric judgment, not as an authenticated full exam question. No empirical solver difficulty measurement has been performed.",
+    "empirical": false,
+    "date": "2026-09-17"
+  },
+  "source": {
+    "kind": "original",
+    "title": "Original LEANBENCHMARK elementary proof task and reference term",
+    "license": "MIT",
+    "attribution": "AI curator: original task wording, formalization, reference term, and generator under the user's benchmark rubric. Standard mathematical identities are not claimed as novel discoveries. No exam text was copied.",
+    "created_at": "2026-09-17",
+    "upstream_notice": "Imported Mathlib is a separate Apache-2.0 dependency; MIT applies to the original benchmark contribution."
+  },
+  "tags": [
+    "inequality-classification",
+    "family:low-quadratic-discriminant",
+    "variant:05",
+    "shared-proof-structure:low-quadratic-discriminant",
+    "method-group:vertex-and-square",
+    "parameterized-original",
+    "not-independent-diversity",
+    "gaokao-final-proof-style-component",
+    "difficulty:ai-rubric-only",
+    "proof-regime:library-assisted",
+    "live-compile:pending",
+    "lean:v4.33.1",
+    "mathlib:0df444a360eaa60ab8c11dca51a86af692955474"
+  ],
+  "readiness_notes": "The formal statement is intended as a closed Prop and is the exact prose target, including all boundary and equality claims. Candidate only: no live Lean elaboration or axiom audit is claimed. full_eligible records AI difficulty acceptance only and does not bypass status=ready. The main curator must compile the unchanged statement and reference proof on the pinned environment and retain a real receipt before readiness or Astra use.",
+  "verification": {
+    "state": "not_run",
+    "live_proof_pass": null,
+    "required_before_ready": [
+      "closed Prop elaboration with autoImplicit=false",
+      "exact reference_proof kernel compilation",
+      "allowlisted-axiom audit with live receipt"
+    ]
+  },
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.33.1",
+    "mathlib_revision": "0df444a360eaa60ab8c11dca51a86af692955474"
+  },
+  "reference_lemmas": [
+    "sq_nonneg"
+  ],
+  "api_references": [],
+  "origin": "original",
+  "lean_project": "mathlib",
+  "generator": "Title/build_low.py",
+  "import_profile": "pinned-path-and-proof-v1"
+}

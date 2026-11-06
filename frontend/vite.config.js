@@ -1,6 +1,6 @@
 import { defineConfig } from "vite";
 
-const target = process.env.LEANBENCHMARK_API_PROXY || "http://127.0.0.1:8765";
+const target = process.env.LEANBENCHMARK_API_PROXY || "http://127.0.0.1:18765";
 
 export function forwardLocalOrigin(proxyRequest, request) {
   // Preserve the backend's CSRF check when the browser is on the local Vite origin.

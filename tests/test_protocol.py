@@ -90,6 +90,15 @@ def test_submission_transport_is_byte_length_framed():
     assert payload.decode("utf8") == source
 
 
+def test_exact_imports_are_pinned_and_included():
+    text = make_source("True", "by trivial", ["Mathlib.Tactic.Aesop"])
+    assert text.startswith("import Mathlib.Tactic.Aesop\n")
+    with pytest.raises(ValueError):
+        make_source("True", "by trivial", ["User.Attacker"])
+    with pytest.raises(ValueError):
+        make_source("True", "by trivial", [])
+
+
 def test_repository_manifests_match_directories():
     from pathlib import Path
     from leanbenchmark.domain import Task

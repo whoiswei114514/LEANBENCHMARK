@@ -6,7 +6,9 @@
   "formal_statement": "forall n : Nat, (Finset.range n).sum (fun i => 2*i+1) = n^2",
   "reference_proof": "by\n  intro n\n  induction n with\n  | zero => simp\n  | succ n ih =>\n    rw [Finset.sum_range_succ, ih]\n    ring",
   "imports": [
-    "Mathlib"
+    "Mathlib.Algebra.BigOperators.Group.Finset.Basic",
+    "Mathlib.Data.Nat.Basic",
+    "Mathlib.Tactic.Ring"
   ],
   "status": "candidate",
   "full_eligible": false,
@@ -24,5 +26,6 @@
   ],
   "readiness_notes": "Finite summation and induction, including the zero boundary case; a sequence-proof reference. Reference term is not claimed kernel-verified until a live receipt exists.",
   "origin": "seed",
-  "lean_project": "mathlib"
+  "lean_project": "mathlib",
+  "import_profile": "pinned-path-and-proof-v1"
 }

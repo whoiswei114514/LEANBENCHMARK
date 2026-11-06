@@ -1,0 +1,58 @@
+{
+  "id": "bench-high-c05-eigenspace-independence-two-vector-independence",
+  "tier": "high",
+  "title": "Eigenvectors for distinct eigenvalues are independent",
+  "statement": "Let nonzero v,w in a real vector space be eigenvectors of T with distinct eigenvalues a,b. Prove any relation c*v+d*w=0 has c=d=0.",
+  "formal_statement": "forall (V : Type) [AddCommGroup V] [Module Real V]\n          (T : V →ₗ[Real] V) (v w : V) (a b : Real),\n          v ≠ 0 -> w ≠ 0 -> a ≠ b -> T v = a • v -> T w = b • w ->\n          forall c d : Real, c • v + d • w = 0 -> c = 0 ∧ d = 0",
+  "reference_proof": "by\n          intro V iv im T v w a b hv hw hab htv htw c d h\n          have ht : (c*a) • v + (d*b) • w = 0 := by\n            simpa only [map_add, map_smul, htv, htw, smul_smul, map_zero]\n              using congrArg T h\n          have hz : (d*(b-a)) • w = 0 := by\n            calc\n              (d*(b-a)) • w =\n                  ((c*a) • v + (d*b) • w) -\n                    a • (c • v + d • w) := by module\n              _ = 0 := by rw [ht, h, smul_zero, sub_self]\n          have hp : d*(b-a) = 0 := (smul_eq_zero.mp hz).resolve_right hw\n          have hd : d = 0 := (mul_eq_zero.mp hp).resolve_right (sub_ne_zero.mpr hab.symm)\n          have hc : c • v = 0 := by simpa [hd] using h\n          exact ⟨(smul_eq_zero.mp hc).resolve_right hv, hd⟩",
+  "imports": [
+    "Mathlib.LinearAlgebra.Eigenspace.Basic",
+    "Mathlib.Tactic.Module",
+    "Mathlib.Data.Real.Basic"
+  ],
+  "status": "candidate",
+  "full_eligible": true,
+  "origin": "original",
+  "lean_project": "mathlib",
+  "family_id": "high-c05-eigenspace-independence",
+  "variant": 2,
+  "source": {
+    "title": "Original graduate-entrance proof exercise; pinned API references",
+    "url": "https://raw.githubusercontent.com/leanprover-community/mathlib4/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/LinearAlgebra/Eigenspace/Basic.lean",
+    "api_references": [
+      "https://raw.githubusercontent.com/leanprover-community/mathlib4/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/LinearAlgebra/Eigenspace/Basic.lean",
+      "https://raw.githubusercontent.com/leanprover-community/mathlib4/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/Tactic/Module.lean"
+    ],
+    "license": "Original exercise and reference wrapper: repository MIT; Mathlib: Apache-2.0.",
+    "attribution": "AI-authored original formulation and proof wrapper; no examination provenance claimed.",
+    "accessed_at": "2026-09-17"
+  },
+  "tags": [
+    "original-exam-style",
+    "linear-algebra",
+    "family:high-c05-eigenspace-independence",
+    "split-group:high-c05-eigenspace-independence",
+    "variant:02",
+    "related-variants-not-independent",
+    "proof-regime:library-assisted",
+    "difficulty:graduate-entrance-provisional",
+    "calibration:non-empirical",
+    "lean:4.33.1",
+    "mathlib:0df444a360eaa60ab8c11dca51a86af692955474"
+  ],
+  "difficulty_review": {
+    "actor": "AI",
+    "empirical": false,
+    "tier": "high",
+    "reason": "Compares two eigenvalue equations and uses nonzero-vector scalar cancellation to prove intersection or linear-independence conclusions."
+  },
+  "reference_validation": {
+    "status": "pending",
+    "live_compiled": false,
+    "responsible": "main",
+    "lean_version": "4.33.1",
+    "mathlib_commit": "0df444a360eaa60ab8c11dca51a86af692955474"
+  },
+  "readiness_notes": "Closed-Prop target with explicit type and instance binders; prose describes exactly that target. AI topic-level difficulty judgment only, not empirical calibration or examination authentication. Full eligibility is a requested curation flag, not a compile receipt. Main must live-compile this exact target and tactic proof and audit dependencies on the pinned environment before status=ready or model sampling. Family variants are related and must share a split; 90 records do not mean 90 independent families.",
+  "import_profile": "pinned-path-and-proof-v1"
+}

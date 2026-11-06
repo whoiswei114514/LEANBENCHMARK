@@ -1,0 +1,88 @@
+{
+  "id": "bench-low-weighted-hockey-stick-04",
+  "tier": "low",
+  "title": "A linearly weighted diagonal of Pascal's triangle (diagonal=5)",
+  "statement": "For every natural n, prove sum((i+6)*C(i+5,5), 0<=i<n) = 6*C(n+6,7), where C denotes the natural binomial coefficient. Include n=0.",
+  "formal_statement": "forall n : Nat,\n  (Finset.range n).sum (fun i => (i+5+1)*Nat.choose (i+5) 5) =\n    6*Nat.choose (n+5+1) 7",
+  "reference_proof": "by\n  intro n\n  induction n with\n  | zero => norm_num\n  | succ n ih =>\n    rw [Finset.sum_range_succ, ih]\n    simp only [Nat.succ_eq_add_one]\n    rw [show n+1+5+1 = (n+5+1)+1 by omega,\n      Nat.choose_succ_succ' (n+5+1) 6]\n    have hw := Nat.add_one_mul_choose_eq (n+5) 5\n    nlinarith only [hw]",
+  "imports": [
+    "Mathlib.Data.Nat.Choose.Basic",
+    "Mathlib.Data.Nat.Choose.Sum",
+    "Mathlib.Data.Nat.Basic",
+    "Mathlib.Algebra.BigOperators.Group.Finset.Basic",
+    "Mathlib.Tactic.Linarith",
+    "Mathlib.Tactic.NormNum"
+  ],
+  "status": "candidate",
+  "full_eligible": true,
+  "family": "low-weighted-hockey-stick",
+  "variant": 4,
+  "parameters": {
+    "diagonal": 5
+  },
+  "shared_proof_structure": {
+    "description": "Combine the distinguished-element identity with Pascal's recursion inside an induction.",
+    "variants_in_family": 5,
+    "method_group": "pascal-sum-induction",
+    "independent_instances": false,
+    "split_group": "low-weighted-hockey-stick",
+    "split_policy": "Keep every variant of this family in the same split.",
+    "disclosure": "Deterministic parameter expansion of one mathematical family. Related families can also use the same algebraic or induction methods; neither distinct files nor distinct titles imply independent reasoning."
+  },
+  "difficulty_review": {
+    "actor": "AI curator",
+    "rationale": "The summand has an index weight, so the unweighted hockey-stick identity alone is insufficient. Accepted as a low-tier Gaokao-final-proof-style component by AI rubric judgment, not as an authenticated full exam question. No empirical solver difficulty measurement has been performed.",
+    "empirical": false,
+    "date": "2026-09-17"
+  },
+  "source": {
+    "kind": "original",
+    "title": "Original LEANBENCHMARK elementary proof task and reference term",
+    "license": "MIT",
+    "attribution": "AI curator: original task wording, formalization, reference term, and generator under the user's benchmark rubric. Standard mathematical identities are not claimed as novel discoveries. No exam text was copied.",
+    "created_at": "2026-09-17",
+    "upstream_notice": "Imported Mathlib is a separate Apache-2.0 dependency; MIT applies to the original benchmark contribution."
+  },
+  "tags": [
+    "combinatorial-identity",
+    "family:low-weighted-hockey-stick",
+    "variant:04",
+    "shared-proof-structure:low-weighted-hockey-stick",
+    "method-group:pascal-sum-induction",
+    "parameterized-original",
+    "not-independent-diversity",
+    "gaokao-final-proof-style-component",
+    "difficulty:ai-rubric-only",
+    "proof-regime:library-assisted",
+    "live-compile:pending",
+    "lean:v4.33.1",
+    "mathlib:0df444a360eaa60ab8c11dca51a86af692955474"
+  ],
+  "readiness_notes": "The formal statement is intended as a closed Prop and is the exact prose target, including all boundary and equality claims. Candidate only: no live Lean elaboration or axiom audit is claimed. full_eligible records AI difficulty acceptance only and does not bypass status=ready. The main curator must compile the unchanged statement and reference proof on the pinned environment and retain a real receipt before readiness or Astra use.",
+  "verification": {
+    "state": "not_run",
+    "live_proof_pass": null,
+    "required_before_ready": [
+      "closed Prop elaboration with autoImplicit=false",
+      "exact reference_proof kernel compilation",
+      "allowlisted-axiom audit with live receipt"
+    ]
+  },
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.33.1",
+    "mathlib_revision": "0df444a360eaa60ab8c11dca51a86af692955474"
+  },
+  "reference_lemmas": [
+    "Finset.sum_range_succ",
+    "Nat.choose_succ_succ'",
+    "Nat.add_one_mul_choose_eq"
+  ],
+  "api_references": [
+    "https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/Data/Nat/Choose/Basic.lean",
+    "https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/Data/Nat/Choose/Sum.lean"
+  ],
+  "origin": "original",
+  "lean_project": "mathlib",
+  "generator": "Title/build_low.py",
+  "import_profile": "pinned-path-and-proof-v1"
+}

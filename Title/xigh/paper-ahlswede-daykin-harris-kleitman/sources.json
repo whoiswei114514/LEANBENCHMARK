@@ -1,0 +1,49 @@
+{
+  "schema": "paper-source-manifest-v1",
+  "task_id": "paper-ahlswede-daykin-harris-kleitman",
+  "paper_family": "ahlswede-daykin1978-1979",
+  "claim_locator": "1979 Section 9.I(c), equation (9.6), p. 287, on the Boolean lattice",
+  "claim_scope": "Full Boolean-lattice Harris-Kleitman inequality, not the wider general-lattice claim in (9.6).",
+  "source_files": [
+    {
+      "path": "papers/a.pdf",
+      "url": "https://www.math.uni-bielefeld.de/ahlswede/homepage/public/33.pdf",
+      "sha256": "e7c26e11166a06a6e81ddb1913c010058b7a61e0426725f98b694817fae7a7e5",
+      "license": "Copyright retained by the authors/publisher. Publicly accessible primary-host copy; no redistribution permission inferred. PDF is a local, private research input, not covered by the repository MIT license. Publish the link/hash manifest only.",
+      "paper_id": "ahlswede-daykin1979",
+      "title": "Inequalities for a Pair of Maps S x S to S with S a Finite Set",
+      "authors": [
+        "Rudolf Ahlswede",
+        "David E. Daykin"
+      ],
+      "published": "1979",
+      "publication": "Mathematische Zeitschrift 165, 267-289",
+      "bytes": 824260,
+      "pages": 23,
+      "accessed_at": "2026-09-17",
+      "extraction_notes": "PDF text; inspect formulas against the page image when necessary",
+      "redistribution": "private-input-only"
+    },
+    {
+      "path": "papers/b.pdf",
+      "url": "https://www.math.uni-bielefeld.de/ahlswede/homepage/public/30.pdf",
+      "sha256": "28d88f7037ae68f5663b48b669f534474a62f901864c384008a8b6fbeafe022b",
+      "license": "Copyright retained by the authors/publisher. Publicly accessible primary-host copy; no redistribution permission inferred. PDF is a local, private research input, not covered by the repository MIT license. Publish the link/hash manifest only.",
+      "paper_id": "ahlswede-daykin1978",
+      "title": "An Inequality for the Weights of Two Families of Sets, Their Unions and Intersections",
+      "authors": [
+        "Rudolf Ahlswede",
+        "David E. Daykin"
+      ],
+      "published": "1978",
+      "publication": "Z. Wahrscheinlichkeitstheorie verw. Gebiete 43, 183-185",
+      "bytes": 116919,
+      "pages": 3,
+      "accessed_at": "2026-09-17",
+      "extraction_notes": "PDF text; inspect formulas against the page image when necessary",
+      "redistribution": "private-input-only"
+    }
+  ],
+  "copyright_policy": "The manifest and original summary are public. Do not commit private-input-only PDFs or extracted paper text.",
+  "folder_reading_policy": "Read every listed file completely. Image-only pages require OCR or image rendering. A text-extraction failure is not an empty paper."
+}

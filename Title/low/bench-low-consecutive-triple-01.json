@@ -1,0 +1,82 @@
+{
+  "id": "bench-low-consecutive-triple-01",
+  "tier": "low",
+  "title": "Six divides a moving product of three integers (start_shift=2)",
+  "statement": "For every natural n, prove 6 divides (n+2)*(n+3)*(n+4) in the integers. Construct divisibility witnesses by induction, including an auxiliary witness that every product m*(m+1) is even for natural m.",
+  "formal_statement": "forall n : Nat, Dvd.dvd (6 : Int)\n  (((n : Int)+2)*((n : Int)+3)*((n : Int)+4))",
+  "reference_proof": "by\n  have hp : forall m : Nat, exists t : Int, (m : Int)*((m : Int)+1) = 2*t := by\n    intro m\n    induction m with\n    | zero => exact ⟨0, by norm_num⟩\n    | succ m ih =>\n      obtain ⟨t, ht⟩ := ih\n      refine ⟨t+(m : Int)+1, ?_⟩\n      simp only [Nat.succ_eq_add_one, Nat.cast_add, Nat.cast_one]\n      nlinarith only [ht]\n  intro n\n  induction n with\n  | zero => exact ⟨4, by norm_num⟩\n  | succ n ih =>\n    obtain ⟨z, hz⟩ := ih\n    obtain ⟨t, ht⟩ := hp (n+3)\n    refine ⟨z+t, ?_⟩\n    norm_num only [Nat.cast_add, Nat.cast_ofNat] at ht\n    simp only [Nat.succ_eq_add_one, Nat.cast_add, Nat.cast_one]\n    nlinarith only [hz, ht]",
+  "imports": [
+    "Mathlib.Data.Nat.Basic",
+    "Mathlib.Data.Int.Basic",
+    "Mathlib.Tactic.Linarith",
+    "Mathlib.Tactic.NormNum"
+  ],
+  "status": "candidate",
+  "full_eligible": true,
+  "family": "low-consecutive-triple",
+  "variant": 1,
+  "parameters": {
+    "start_shift": 2
+  },
+  "shared_proof_structure": {
+    "description": "First inductively construct an evenness witness for adjacent factors, then lift a triple-product quotient.",
+    "variants_in_family": 5,
+    "method_group": "nested-divisibility-induction",
+    "independent_instances": false,
+    "split_group": "low-consecutive-triple",
+    "split_policy": "Keep every variant of this family in the same split.",
+    "disclosure": "Deterministic parameter expansion of one mathematical family. Related families can also use the same algebraic or induction methods; neither distinct files nor distinct titles imply independent reasoning."
+  },
+  "difficulty_review": {
+    "actor": "AI curator",
+    "rationale": "Two coupled constructive divisibility arguments establish a universal factorial-type result. Accepted as a low-tier Gaokao-final-proof-style component by AI rubric judgment, not as an authenticated full exam question. No empirical solver difficulty measurement has been performed.",
+    "empirical": false,
+    "date": "2026-09-17"
+  },
+  "source": {
+    "kind": "original",
+    "title": "Original LEANBENCHMARK elementary proof task and reference term",
+    "license": "MIT",
+    "attribution": "AI curator: original task wording, formalization, reference term, and generator under the user's benchmark rubric. Standard mathematical identities are not claimed as novel discoveries. No exam text was copied.",
+    "created_at": "2026-09-17",
+    "upstream_notice": "Imported Mathlib is a separate Apache-2.0 dependency; MIT applies to the original benchmark contribution."
+  },
+  "tags": [
+    "divisibility-induction",
+    "family:low-consecutive-triple",
+    "variant:01",
+    "shared-proof-structure:low-consecutive-triple",
+    "method-group:nested-divisibility-induction",
+    "parameterized-original",
+    "not-independent-diversity",
+    "gaokao-final-proof-style-component",
+    "difficulty:ai-rubric-only",
+    "proof-regime:library-assisted",
+    "live-compile:pending",
+    "lean:v4.33.1",
+    "mathlib:0df444a360eaa60ab8c11dca51a86af692955474"
+  ],
+  "readiness_notes": "The formal statement is intended as a closed Prop and is the exact prose target, including all boundary and equality claims. Candidate only: no live Lean elaboration or axiom audit is claimed. full_eligible records AI difficulty acceptance only and does not bypass status=ready. The main curator must compile the unchanged statement and reference proof on the pinned environment and retain a real receipt before readiness or Astra use.",
+  "verification": {
+    "state": "not_run",
+    "live_proof_pass": null,
+    "required_before_ready": [
+      "closed Prop elaboration with autoImplicit=false",
+      "exact reference_proof kernel compilation",
+      "allowlisted-axiom audit with live receipt"
+    ]
+  },
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.33.1",
+    "mathlib_revision": "0df444a360eaa60ab8c11dca51a86af692955474"
+  },
+  "reference_lemmas": [
+    "Nat.cast_add",
+    "Nat.cast_one"
+  ],
+  "api_references": [],
+  "origin": "original",
+  "lean_project": "mathlib",
+  "generator": "Title/build_low.py",
+  "import_profile": "pinned-path-and-proof-v1"
+}

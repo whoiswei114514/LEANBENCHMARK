@@ -6,7 +6,11 @@
   "formal_statement": "forall n : Nat, (Finset.sum (Finset.range n) (fun i : Nat => ((i : Real) + 1 + 5) ^ 3 - ((i : Real) + 5) ^ 3)) = ((n : Real) + 5) ^ 3 - 125",
   "reference_proof": "by\n  intro n\n  induction n with\n  | zero => norm_num\n  | succ n ih =>\n    simp only [Finset.sum_range_succ, Nat.succ_eq_add_one, Nat.cast_add, Nat.cast_one]\n    rw [ih]\n    ring",
   "imports": [
-    "Mathlib"
+    "Mathlib.Data.Nat.Basic",
+    "Mathlib.Data.Real.Basic",
+    "Mathlib.Algebra.BigOperators.Group.Finset.Basic",
+    "Mathlib.Tactic.Ring",
+    "Mathlib.Tactic.NormNum"
   ],
   "status": "candidate",
   "source": {
@@ -29,5 +33,6 @@
   ],
   "readiness_notes": "Formal statement is a closed Prop and is the immutable target; the prose is an original description of that target. Candidate until the exact reference term is compiled and its axioms are checked on Lean/mathlib v4.24.0. Tier is an aspirational topic bucket, NOT validated Gaokao, undergraduate, or postgraduate-exam difficulty. Some tasks are intentionally easy infrastructure smoke tests. Parameter variants within a family share proof structure and must remain in one split.",
   "origin": "seed",
-  "lean_project": "mathlib"
+  "lean_project": "mathlib",
+  "import_profile": "pinned-path-and-proof-v1"
 }

@@ -1,0 +1,56 @@
+{
+  "id": "bench-high-c06-projector-decomposition-decomposition",
+  "tier": "high",
+  "title": "Every vector splits into a kernel part and a fixed part",
+  "statement": "If a real linear endomorphism P satisfies P(P(x))=P(x), prove every v can be written u+w with P(u)=0 and P(w)=w.",
+  "formal_statement": "forall (V : Type) [AddCommGroup V] [Module Real V] (P : V →ₗ[Real] V),\n          (forall x, P (P x) = P x) -> forall v,\n          exists u w : V, v = u+w ∧ P u = 0 ∧ P w = w",
+  "reference_proof": "by\n          intro V iv im P hp v\n          have hk : P (v-P v) = 0 := by rw [map_sub, hp, sub_self]\n          exact ⟨v-P v, P v, by abel, hk, hp v⟩",
+  "imports": [
+    "Mathlib.LinearAlgebra.Basic",
+    "Mathlib.Data.Real.Basic"
+  ],
+  "status": "candidate",
+  "full_eligible": true,
+  "origin": "original",
+  "lean_project": "mathlib",
+  "family_id": "high-c06-projector-decomposition",
+  "variant": 1,
+  "source": {
+    "title": "Original graduate-entrance proof exercise; pinned API references",
+    "url": "https://raw.githubusercontent.com/leanprover-community/mathlib4/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/LinearAlgebra/Basic.lean",
+    "api_references": [
+      "https://raw.githubusercontent.com/leanprover-community/mathlib4/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/LinearAlgebra/Basic.lean"
+    ],
+    "license": "Original exercise and reference wrapper: repository MIT; Mathlib: Apache-2.0.",
+    "attribution": "AI-authored original formulation and proof wrapper; no examination provenance claimed.",
+    "accessed_at": "2026-09-17"
+  },
+  "tags": [
+    "original-exam-style",
+    "linear-algebra",
+    "family:high-c06-projector-decomposition",
+    "split-group:high-c06-projector-decomposition",
+    "variant:01",
+    "related-variants-not-independent",
+    "proof-regime:library-assisted",
+    "difficulty:graduate-entrance-provisional",
+    "calibration:non-empirical",
+    "lean:4.33.1",
+    "mathlib:0df444a360eaa60ab8c11dca51a86af692955474"
+  ],
+  "difficulty_review": {
+    "actor": "AI",
+    "empirical": false,
+    "tier": "high",
+    "reason": "Constructs the kernel/image components of an idempotent linear map and proves their intersection or uniqueness properties."
+  },
+  "reference_validation": {
+    "status": "pending",
+    "live_compiled": false,
+    "responsible": "main",
+    "lean_version": "4.33.1",
+    "mathlib_commit": "0df444a360eaa60ab8c11dca51a86af692955474"
+  },
+  "readiness_notes": "Closed-Prop target with explicit type and instance binders; prose describes exactly that target. AI topic-level difficulty judgment only, not empirical calibration or examination authentication. Full eligibility is a requested curation flag, not a compile receipt. Main must live-compile this exact target and tactic proof and audit dependencies on the pinned environment before status=ready or model sampling. Family variants are related and must share a split; 90 records do not mean 90 independent families.",
+  "import_profile": "pinned-path-and-proof-v1"
+}
