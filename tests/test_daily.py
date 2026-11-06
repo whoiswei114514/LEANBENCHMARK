@@ -55,6 +55,7 @@ async def test_reviewer_failure_preserves_candidate(store, checker, monkeypatch)
                                         source={"id": "source", "title": "Test", "text": "test source"})
     assert not any(t["status"] == "ready" for t in store.list("tasks"))
     assert job["errors"]
+    assert store.get("tasks", job["added"][0])["verification"]["passed"]
 
 
 @pytest.mark.asyncio
@@ -96,6 +97,13 @@ async def test_review_retry_after_provider_failure(store, checker, monkeypatch):
     item = current["items"][0]
     assert item["status"] == "awaiting_agent" and current["score"] == 0
     monkeypatch.setattr(ChatProvider, "complete", good_completion)
+    original_settings = store.settings()
+    changed = store.settings()
+    changed["reviewer"]["reasoning_effort"] = "high"
+    store.save_settings(changed)
+    with pytest.raises(ValueError, match="reasoning settings"):
+        await engine.retry_agent(run["id"], item["id"])
+    store.save_settings(original_settings)
     await engine.retry_agent(run["id"], item["id"])
     final = store.get("runs", run["id"])
     assert final["score"] == 10 and final["status"] == "completed"

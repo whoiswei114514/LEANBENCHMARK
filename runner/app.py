@@ -19,7 +19,7 @@ gate = asyncio.Semaphore(1)
 
 @app.middleware("http")
 async def authenticate(request: Request, call_next):
-    if len(TOKEN) < 32 or not hmac.compare_digest(request.headers.get("X-Runner-Token", ""), TOKEN):
+    if len(TOKEN) < 32 or not hmac.compare_digest(request.headers.get("X-Runner-Token", "").encode(), TOKEN.encode()):
         raise_response = {"detail": "Runner authentication required"}
         from fastapi.responses import JSONResponse
         return JSONResponse(raise_response, status_code=401)

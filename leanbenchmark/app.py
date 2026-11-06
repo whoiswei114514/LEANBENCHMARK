@@ -15,6 +15,7 @@ from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 from starlette.middleware.trustedhost import TrustedHostMiddleware
 
+from .bundles import validate_task_source
 from .daily import Daily
 from .domain import (
     FULL_COUNT, FULL_SCORE, TIERS, CurateRequest, ReviewRequest, RunRequest, SettingsUpdate,
@@ -34,6 +35,7 @@ def create_app(data_dir: Path | None = None, title_dir: Path | None = None, veri
     checker = verifier or Verifier()
     engine = Engine(store, checker)
     daily = Daily(store, checker)
+    task_locks: dict[str, asyncio.Lock] = {}
 
     @asynccontextmanager
     async def lifespan(app):
@@ -60,11 +62,15 @@ def create_app(data_dir: Path | None = None, title_dir: Path | None = None, veri
             origin = request.headers.get("origin")
             if origin:
                 from urllib.parse import urlsplit
-                if urlsplit(origin).netloc != request.headers.get("host"):
+                try:
+                    same_origin = urlsplit(origin).netloc == request.headers.get("host")
+                except ValueError:
+                    same_origin = False
+                if not same_origin:
                     return JSONResponse({"detail": "Cross-origin mutation refused"}, status_code=403)
         admin = os.getenv("ADMIN_TOKEN", "")
         if admin and request.url.path.startswith("/api/"):
-            if not hmac.compare_digest(request.headers.get("X-Admin-Token", ""), admin):
+            if not hmac.compare_digest(request.headers.get("X-Admin-Token", "").encode(), admin.encode()):
                 return JSONResponse({"detail": "Admin token required"}, status_code=401)
         response = await call_next(request)
         response.headers["X-Content-Type-Options"] = "nosniff"
@@ -153,6 +159,12 @@ def create_app(data_dir: Path | None = None, title_dir: Path | None = None, veri
         return task
 
     async def validate(task):
+        async with task_locks.setdefault(task["id"], asyncio.Lock()):
+            return await validate_locked(get_task(task["id"]))
+
+    async def validate_locked(task):
+        if task["status"] == "rejected":
+            raise ValueError("Rejected tasks require explicit curator approval before revalidation")
         if not task["formal_statement"] or not task["reference_proof"]:
             raise ValueError("No executable target/reference pair; use explicit target curation")
         result = await checker.check(
@@ -174,7 +186,7 @@ def create_app(data_dir: Path | None = None, title_dir: Path | None = None, veri
     @app.post("/api/corpus/validate")
     async def validate_corpus():
         selected = [t for t in store.list("tasks") if t.get("reference_proof") and t["tier"] in
-                    ("low", "medium", "high") and t["status"] != "ready"]
+                    ("low", "medium", "high") and t["status"] == "candidate"]
         results = []
         for task in selected:
             checked = await validate(task)
@@ -183,27 +195,40 @@ def create_app(data_dir: Path | None = None, title_dir: Path | None = None, veri
 
     @app.post("/api/tasks/{task_id}/curate")
     async def curate(task_id: str, payload: CurateRequest):
-        task = get_task(task_id)
-        if task.get("source_files") and (
-            (task.get("source_bundle") or {}).get("complete") is not True or task.get("bundle_error")
-        ):
-            raise ValueError("Fetch the complete declared source bundle and restart before curating this task")
-        validate_fragment(payload.formal_statement)
+        async with task_locks.setdefault(task_id, asyncio.Lock()):
+            return await curate_locked(get_task(task_id), payload)
+
+    async def curate_locked(task, payload: CurateRequest):
+        result = None
         task.update(formal_statement=payload.formal_statement, reference_proof=payload.reference_proof)
-        if payload.reference_proof:
-            result = await checker.check(
-                payload.formal_statement, payload.reference_proof, task.get("imports", ["Mathlib"])
-            )
-            if not result["passed"]:
-                raise ValueError("Reference failed: " + result["output"][-4000:])
-        else:
-            if task["tier"] not in ("xhigh", "max", "impossible"):
-                raise ValueError("Lower tiers require a kernel-checked reference proof")
-            # Typecheck Prop without asserting any proof or adding an axiom.
-            result = await check_target(checker, payload.formal_statement, task.get("imports", ["Mathlib"]))
-            if not result["passed"]:
-                raise ValueError("Target is not a well-formed Prop: " + result["output"][-4000:])
-            result["target_only"] = True
+        if payload.imports is not None:
+            task["imports"] = payload.imports
+        if payload.approve:
+            if task.get("source_files") and (
+                not task.get("source_id") or (task.get("source_bundle") or {}).get("complete") is not True
+                or task.get("bundle_error")
+            ):
+                raise ValueError("Fetch the complete declared source bundle and restart before curating this task")
+            if task.get("source_id"):
+                source = store.get("sources", task["source_id"])
+                if not source:
+                    raise ValueError("Task source is missing")
+                validate_task_source(task, source)
+            validate_fragment(payload.formal_statement)
+            if payload.reference_proof:
+                result = await checker.check(
+                    payload.formal_statement, payload.reference_proof, task.get("imports", ["Mathlib"])
+                )
+                if not result["passed"]:
+                    raise ValueError("Reference failed: " + result["output"][-4000:])
+            else:
+                if task["tier"] not in ("xhigh", "max", "impossible"):
+                    raise ValueError("Lower tiers require a kernel-checked reference proof")
+                # A target-only check cannot establish a proof of the target.
+                result = await check_target(checker, payload.formal_statement, task.get("imports", ["Mathlib"]))
+                if not result["passed"]:
+                    raise ValueError("Target is not a well-formed Prop: " + result["output"][-4000:])
+                result["target_only"] = True
         task["verification"] = result
         task["status"] = "ready" if payload.approve else "rejected"
         task["full_eligible"] = payload.approve and payload.difficulty_confirmed
@@ -213,7 +238,7 @@ def create_app(data_dir: Path | None = None, title_dir: Path | None = None, veri
         }
         task["readiness_notes"] = payload.notes
         store.put("tasks", task)
-        store.event("target_curated", {"task_id": task_id, **task["curation"]})
+        store.event("target_curated", {"task_id": task["id"], **task["curation"]})
         return task
 
     @app.get("/api/sources")
@@ -292,6 +317,7 @@ def create_app(data_dir: Path | None = None, title_dir: Path | None = None, veri
     @app.get("/api/reviews")
     async def reviews():
         return [{**item, "run_id": run["id"], "model": run["model"]} for run in store.list("runs")
+                if run["status"] == "awaiting_review"
                 for item in run["items"] if item["status"] in ("awaiting_human", "awaiting_agent")]
 
     @app.post("/api/reviews/{item_id}")

@@ -39,9 +39,9 @@ def extract_document(filename: str, content: bytes, *, max_text: int | None = MA
             parts = []
             for entry in files:
                 if Path(entry.filename).suffix.lower() not in TEXT_SUFFIXES | {".pdf"}:
-                    continue
+                    raise ValueError(f"Unsupported collection file: {entry.filename}; no partial input accepted")
                 # Never extract paths onto the filesystem.
-                parts.append(f"DOCUMENT: {Path(entry.filename).name}\n"
+                parts.append(f"DOCUMENT: {entry.filename}\n"
                              + extract_document(entry.filename, archive.read(entry), max_text=max_text))
             text = "\n\n".join(parts)
     else:

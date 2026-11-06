@@ -169,7 +169,6 @@ class Store:
                     old = existing.get(task.id)
                     untouched = (
                         old is not None and old.get("catalog_status") is not None
-                        and old["status"] == "candidate" and not old.get("verification")
                         and not old.get("curation")
                     )
                     if old is None or (untouched and old.get("catalog_sha256") != data["catalog_sha256"]):

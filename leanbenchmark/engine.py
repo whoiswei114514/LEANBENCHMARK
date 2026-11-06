@@ -4,7 +4,11 @@ import asyncio
 import random
 import uuid
 
-from .domain import FULL_COUNT, FULL_SCORE, TIERS, ReviewRequest, RunRequest, acceptance, digest, now
+from .bundles import validate_task_source
+from .domain import (
+    FULL_COUNT, FULL_SCORE, TIERS, ReviewRequest, RunRequest, acceptance, digest, now,
+    provider_identity, provider_snapshot,
+)
 from .providers import ChatProvider, ProviderError, extract_json, extract_proof
 from .store import Store
 from .verifier import Verifier
@@ -39,6 +43,7 @@ class Engine:
         for run in self.store.list("runs"):
             if run["status"] in ("queued", "running"):
                 run["status"] = "interrupted"
+                run["comparable"] = False
                 run["error"] = "Server restarted; previous execution is not silently replayed"
                 run["finished_at"] = now()
                 for item in run["items"]:
@@ -84,9 +89,7 @@ class Engine:
         if any(t["tier"] in ("xhigh", "max", "impossible") for t in chosen):
             if not settings["reviewer"]["model_id"]:
                 raise ValueError("Upper-tier runs require a reviewer model")
-            if (settings["solver"]["base_url"], settings["solver"]["model_id"]) == (
-                settings["reviewer"]["base_url"], settings["reviewer"]["model_id"]
-            ):
+            if provider_identity(settings["solver"]) == provider_identity(settings["reviewer"]):
                 raise ValueError("Use a different reviewer model or endpoint to avoid solver self-review")
         source_snapshots = {}
         for task in chosen:
@@ -96,10 +99,11 @@ class Engine:
                 or task.get("bundle_error")
             ):
                 raise ValueError(f"Task {task['id']} has an incomplete declared source bundle")
-            if source_id and source_id not in source_snapshots:
-                source = self.store.get("sources", source_id)
+            if source_id:
+                source = source_snapshots.get(source_id) or self.store.get("sources", source_id)
                 if not source:
                     raise ValueError(f"Source {source_id} is missing; cannot freeze this run")
+                validate_task_source(task, source)
                 source_snapshots[source_id] = source
         run = {
             "id": uuid.uuid4().hex, "mode": request.mode, "status": "queued",
@@ -112,6 +116,8 @@ class Engine:
             "provider": settings["solver"]["base_url"],
             "reviewer_model": settings["reviewer"]["model_id"],
             "reviewer_provider": settings["reviewer"]["base_url"],
+            "solver_config": provider_snapshot(settings["solver"]),
+            "reviewer_config": provider_snapshot(settings["reviewer"]),
             "snapshot_sha256": digest({"tasks": chosen, "sources": source_snapshots}),
             "source_snapshots": source_snapshots,
             "source_context_limit_chars": None,
@@ -200,11 +206,18 @@ class Engine:
                                 attempt["provider_error"] = exc.metadata
                                 attempt["usage"] = exc.metadata.get("usage", {})
                                 attempt["request_parameters"] = exc.metadata.get("request_parameters", {})
-                            attempt["infrastructure_error"] = True
-                            run["comparable"] = False
-                            run["infrastructure_errors"] = run.get("infrastructure_errors", 0) + 1
+                            metadata = exc.metadata if isinstance(exc, ProviderError) else {}
+                            budget_exhausted = metadata.get("status") == "incomplete" and (
+                                metadata.get("finish_reason") == "length"
+                                or (metadata.get("incomplete_details") or {}).get("reason") == "max_output_tokens"
+                            )
+                            attempt["budget_exhausted"] = budget_exhausted
+                            attempt["infrastructure_error"] = not budget_exhausted
+                            if not budget_exhausted:
+                                run["comparable"] = False
+                                run["infrastructure_errors"] = run.get("infrastructure_errors", 0) + 1
                         item["attempts"].append(attempt)
-                        item["kernel_passed"] = bool(attempt["passed"])
+                        item["kernel_passed"] = attempt.get("passed") is True
                         self.save(run)
                         if item["kernel_passed"]:
                             break
@@ -221,6 +234,7 @@ class Engine:
                 self.save(run)
         except asyncio.CancelledError:
             run["status"] = "cancelled"
+            run["comparable"] = False
             run["finished_at"] = now()
             for item in run["items"]:
                 if item["status"] in ("queued", "running"):
@@ -229,8 +243,12 @@ class Engine:
             raise
         except Exception as exc:
             run["status"] = "error"
+            run["comparable"] = False
             run["error"] = str(exc) if isinstance(exc, (ProviderError, RuntimeError)) else type(exc).__name__
             run["finished_at"] = now()
+            for item in run["items"]:
+                if item["status"] in ("queued", "running"):
+                    item["status"] = "error"
             self.save(run)
         finally:
             self.running.pop(run["id"], None)
@@ -275,6 +293,8 @@ class Engine:
             if not item or item["status"] != "awaiting_agent" or not item["kernel_passed"]:
                 raise ValueError("Only an outstanding agent review may be retried; decisions are immutable")
             config = self.store.settings(secrets=True)["reviewer"]
+            if run.get("reviewer_config") and provider_snapshot(config) != run["reviewer_config"]:
+                raise ValueError("Restore the original reviewer endpoint, model, transport and reasoning settings")
             if (config["base_url"], config["model_id"]) != (run["reviewer_provider"], run["reviewer_model"]):
                 raise ValueError("Restore the original reviewer endpoint/model before retrying this run")
             source = run.get("source_snapshots", {}).get(item["task_snapshot"].get("source_id", ""))
@@ -290,9 +310,9 @@ class Engine:
     async def human_review(self, run_id: str, item_id: str, payload: ReviewRequest):
         async with self.review_locks.setdefault(run_id, asyncio.Lock()):
             run = self.store.get("runs", run_id)
+            if not run or run["status"] != "awaiting_review":
+                raise ValueError("Human review requires a finished run awaiting review")
             item = next((i for i in run["items"] if i["id"] == item_id), None)
-            if run["status"] in ("queued", "running"):
-                raise ValueError("Wait for the run to finish before recording a human review")
             if not item or item["tier"] not in ("max", "impossible") or not item["kernel_passed"]:
                 raise ValueError("Human review requires an upper-tier kernel pass")
             if item["agent_verdict"] != "approve":
@@ -318,10 +338,16 @@ class Engine:
         if task:
             task.cancel()
             await asyncio.gather(task, return_exceptions=True)
-        return self.store.get("runs", run_id)
+            self.running.pop(run_id, None)
+        run = self.store.get("runs", run_id)
+        # A task cancelled before its first turn cannot run execute()'s cleanup.
+        if run and run["status"] in ("queued", "running"):
+            run.update(status="cancelled", comparable=False, finished_at=now())
+            for item in run["items"]:
+                if item["status"] in ("queued", "running"):
+                    item["status"] = "cancelled"
+            self.save(run)
+        return run
 
     async def close(self):
-        tasks = list(self.running.values())
-        for task in tasks:
-            task.cancel()
-        await asyncio.gather(*tasks, return_exceptions=True)
+        await asyncio.gather(*(self.cancel(key) for key in list(self.running)), return_exceptions=True)

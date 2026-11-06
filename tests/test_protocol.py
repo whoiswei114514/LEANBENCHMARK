@@ -2,7 +2,7 @@ import json
 
 import pytest
 
-from leanbenchmark.domain import FULL_COUNT, FULL_SCORE, TIERS, acceptance
+from leanbenchmark.domain import FULL_COUNT, FULL_SCORE, TIERS, acceptance, provider_identity, provider_snapshot
 from leanbenchmark.verifier import frame_source, make_source, parse_kernel, remove_comments, validate_fragment
 
 
@@ -12,6 +12,22 @@ def test_exact_protocol_totals():
     assert [t["quota"] for t in TIERS.values()] == [100, 60, 60, 20, 5, 1]
     assert [t["points"] for t in TIERS.values()] == [1, 3, 5, 10, 50, 200]
     assert [t["directory"] for t in TIERS.values()] == ["low", "medim", "high", "xigh", "max", "Impossible"]
+
+
+def test_provider_identity_normalizes_equivalent_endpoints():
+    a = {"base_url": "https://EXAMPLE.invalid:443/v1/", "model_id": "same-model"}
+    b = {"base_url": "https://example.invalid/v1", "model_id": "same-model"}
+    assert provider_identity(a) == provider_identity(b)
+    assert provider_identity(a) != provider_identity({**b, "model_id": "other-model"})
+
+
+def test_provider_snapshot_keeps_protocol_without_credentials():
+    snapshot = provider_snapshot({
+        "base_url": "https://example.invalid/v1", "model_id": "fixture",
+        "api_key": "SECRET", "transport": "responses", "reasoning_effort": "high",
+    })
+    assert "SECRET" not in str(snapshot)
+    assert snapshot["transport"] == "responses" and snapshot["reasoning_effort"] == "high"
 
 
 @pytest.mark.parametrize("tier", TIERS)

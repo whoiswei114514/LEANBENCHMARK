@@ -156,9 +156,63 @@ async def test_failed_provider_usage_is_preserved(store, checker, monkeypatch):
 
 
 def test_recovery_does_not_resume_spending(store, checker):
-    store.put("runs", {"id": "interrupted-run", "status": "running", "items": [{"status": "queued"}]})
+    store.put("runs", {"id": "interrupted-run", "status": "running", "comparable": True,
+                       "items": [{"status": "queued"}]})
     Engine(store, checker).recover()
     assert store.get("runs", "interrupted-run")["status"] == "interrupted"
+    assert not store.get("runs", "interrupted-run")["comparable"]
+
+
+@pytest.mark.asyncio
+async def test_cancel_before_execution_finishes_queued_record(store, checker):
+    configure(store)
+    store.put("tasks", task_record())
+    engine = Engine(store, checker)
+    run = engine.create(RunRequest())
+    cancelled = await engine.cancel(run["id"])
+    assert cancelled["status"] == "cancelled" and not cancelled["comparable"]
+    assert cancelled["items"][0]["status"] == "cancelled"
+    assert not engine.running
+
+
+@pytest.mark.asyncio
+async def test_runner_failure_terminates_unstarted_items(store, checker, monkeypatch):
+    configure(store)
+    store.put("tasks", task_record())
+
+    async def unavailable():
+        return {"available": False}
+
+    monkeypatch.setattr(checker, "health", unavailable)
+    engine = Engine(store, checker)
+    run = engine.create(RunRequest())
+    await asyncio.gather(*list(engine.running.values()))
+    failed = store.get("runs", run["id"])
+    assert failed["status"] == "error" and not failed["comparable"]
+    assert failed["items"][0]["status"] == "error"
+
+
+@pytest.mark.asyncio
+async def test_token_budget_exhaustion_is_model_failure_not_infrastructure(store, checker, monkeypatch):
+    from leanbenchmark.providers import ProviderError
+
+    configure(store)
+    store.put("tasks", task_record())
+
+    async def exhausted(self, messages, max_tokens=4096):
+        raise ProviderError("Token budget exhausted", metadata={
+            "status": "incomplete", "incomplete_details": {"reason": "max_output_tokens"},
+            "usage": {"total_tokens": max_tokens},
+        })
+
+    monkeypatch.setattr(ChatProvider, "complete", exhausted)
+    engine = Engine(store, checker)
+    run = engine.create(RunRequest(max_attempts=1))
+    await asyncio.gather(*list(engine.running.values()))
+    result = store.get("runs", run["id"])
+    attempt = result["items"][0]["attempts"][0]
+    assert attempt["budget_exhausted"] and not attempt["infrastructure_error"]
+    assert result.get("infrastructure_errors", 0) == 0 and result["score"] == 0
 
 
 @pytest.fixture
@@ -231,3 +285,67 @@ def test_import_never_trusts_claimed_ready(client):
     assert response.status_code == 200
     assert response.json()["status"] == "candidate"
     assert not response.json()["verification"]
+
+
+def test_rejection_does_not_need_a_passing_proof_and_cannot_be_auto_overridden(client):
+    store = client.app.state.store
+    record = task_record()
+    record["reference_proof"] = "by bad"
+    store.put("tasks", record)
+    response = client.post(f"/api/tasks/{record['id']}/curate", json={
+        "formal_statement": record["formal_statement"], "reference_proof": "by bad",
+        "reviewer_name": "Curator", "notes": "Reject an invalid reference proof.",
+        "approve": False,
+    })
+    assert response.status_code == 200 and response.json()["status"] == "rejected"
+    assert response.json()["verification"] is None
+    assert client.post(f"/api/tasks/{record['id']}/validate").status_code == 400
+    assert client.post("/api/corpus/validate").json()["checked"] == 0
+    assert store.get("tasks", record["id"])["status"] == "rejected"
+
+
+def test_curation_forwards_changed_imports_to_the_checker(client, monkeypatch):
+    task = task_record()
+    client.app.state.store.put("tasks", task)
+    imports = ["Mathlib.Data.Nat.Basic"]
+    seen = []
+
+    async def check(statement, proof, modules=None):
+        seen.append(modules)
+        return {"passed": True, "output": "test checker"}
+
+    monkeypatch.setattr(client.app.state.engine.verifier, "check", check)
+    response = client.post(f"/api/tasks/{task['id']}/curate", json={
+        "formal_statement": task["formal_statement"], "reference_proof": task["reference_proof"],
+        "imports": imports, "reviewer_name": "Curator", "notes": "Use precise pinned imports.",
+    })
+    assert response.status_code == 200 and response.json()["imports"] == imports
+    assert seen == [imports]
+
+
+@pytest.mark.asyncio
+async def test_pending_validation_cannot_overwrite_a_curator_rejection(tmp_path, checker, monkeypatch):
+    from leanbenchmark.domain import CurateRequest
+
+    app = create_app(tmp_path / "data", tmp_path / "Title", checker)
+    task = task_record()
+    app.state.store.put("tasks", task)
+    started, finish = asyncio.Event(), asyncio.Event()
+
+    async def check(statement, proof, imports=None):
+        started.set()
+        await finish.wait()
+        return {"passed": True, "output": "test checker"}
+
+    monkeypatch.setattr(checker, "check", check)
+    endpoints = {route.name: route.endpoint for route in app.routes if hasattr(route, "endpoint")}
+    validation = asyncio.create_task(endpoints["validate_task"](task["id"]))
+    await started.wait()
+    rejection = asyncio.create_task(endpoints["curate"](task["id"], CurateRequest(
+        formal_statement=task["formal_statement"], reviewer_name="Curator",
+        notes="Reject while prior validation is pending.", approve=False,
+    )))
+    await asyncio.sleep(0)
+    finish.set()
+    await asyncio.gather(validation, rejection)
+    assert app.state.store.get("tasks", task["id"])["status"] == "rejected"

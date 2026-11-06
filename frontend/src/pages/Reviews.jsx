@@ -21,7 +21,7 @@ function ReviewModal({ entry, onClose, onReviewed }) {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
   const canReview = Boolean(run.data && snapshot && !run.error &&
-    !["queued", "running"].includes(run.data.status) && ["max", "impossible"].includes(item.tier) &&
+    run.data.status === "awaiting_review" && ["max", "impossible"].includes(item.tier) &&
     item.kernel_passed === true && item.agent_verdict === "approve" && !item.human_verdict);
   const loading = run.loading;
 

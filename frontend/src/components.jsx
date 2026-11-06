@@ -265,7 +265,7 @@ export function RunTable({ runs, compact = false }) {
           <td><a className="table-primary monospace run-id" href={`#/runs/${encodeURIComponent(run.id)}`} title={run.id}>{run.id}</a><div className="cell-secondary">{run.model || "Unspecified model"}{compact && ` / ${label(run.mode)}`}</div></td>
           <td><Status value={run.status} /></td>
           <td className="numeric"><strong>{number(run.score)}</strong><span className="muted"> / {number(run.max_score)}</span></td>
-          {!compact && <td>{label(run.mode)}{run.mode === "smoke" && <div className="cell-secondary amber-text">Noncomparable</div>}</td>}
+          {!compact && <td>{label(run.mode)}{(run.comparable === false || run.mode === "smoke") && <div className="cell-secondary amber-text">Noncomparable</div>}</td>}
           <td className="muted nowrap">{date(run.created_at)}</td>
           <td><a className="icon-button" aria-label={`Open run ${run.id}`} href={`#/runs/${encodeURIComponent(run.id)}`}><ArrowRight size={16} /></a></td>
         </tr>)}</tbody>

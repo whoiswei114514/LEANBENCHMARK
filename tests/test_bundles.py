@@ -4,7 +4,7 @@ import json
 import pytest
 
 from conftest import task_record
-from leanbenchmark.bundles import load_bundle
+from leanbenchmark.bundles import load_bundle, validate_task_source
 from leanbenchmark.sources import extract_document
 
 
@@ -33,6 +33,28 @@ def test_entire_folder_and_reserved_evaluator_files(tmp_path):
 def test_no_truncation_in_complete_extraction():
     text = "x" * 400_000 + "final"
     assert extract_document("long.txt", text.encode(), max_text=None) == text
+
+
+def test_source_bundle_is_bound_to_the_task_manifest(tmp_path):
+    task = task_record()
+    (tmp_path / "paper.txt").write_text("Complete source", encoding="utf8")
+    task["source_files"] = [{"path": "paper.txt"}]
+    source = load_bundle(tmp_path, task)
+    task["source_bundle"] = {"sha256": source["bundle_sha256"], "complete": True}
+    validate_task_source(task, source)
+    with pytest.raises(ValueError, match="frozen manifest"):
+        validate_task_source(task, {**source, "bundle_sha256": "changed"})
+    with pytest.raises(ValueError, match="content hash"):
+        validate_task_source(task, {**source, "text": "changed source"})
+
+
+@pytest.mark.parametrize("source", [
+    {"text": "Partial document", "extraction_truncated": True},
+    {"text": "Only an abstract", "kind": "arxiv-abstract"},
+])
+def test_incomplete_research_sources_are_not_admitted(source):
+    with pytest.raises(ValueError):
+        validate_task_source(task_record("xhigh"), source)
 
 
 def test_declared_documents_cannot_be_missing_or_replaced(tmp_path):

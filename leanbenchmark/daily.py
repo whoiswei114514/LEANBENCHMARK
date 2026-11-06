@@ -8,7 +8,8 @@ from datetime import datetime, timezone
 import httpx
 from defusedxml import ElementTree
 
-from .domain import Task, digest, now
+from .bundles import validate_task_source
+from .domain import Task, digest, now, provider_identity
 from .engine import REVIEW_SYSTEM
 from .providers import ChatProvider, extract_json
 from .sources import MAX_UPLOAD, extract_document
@@ -98,6 +99,8 @@ class Daily:
     async def generate(self, job, settings, tier, count, source=None):
         if tier not in DIFFICULTY:
             raise ValueError("Fixed max/Impossible tasks cannot be automatically generated")
+        if source:
+            validate_task_source({"tier": tier}, source)
         pool = [t for t in self.store.list("tasks") if t["tier"] == tier and t["origin"] == "seed"]
         samples = sorted(pool, key=lambda t: t["id"])[:3]
         context = source["text"] if source else "\n\n".join(
@@ -122,6 +125,7 @@ class Daily:
         if len(records) != count:
             job["errors"].append({"stage": tier, "error": f"Requested {count}, provider returned {len(records)}"})
         for raw in records[:count]:
+            task = None
             try:
                 task = Task(
                     id=f"{tier}-{job['date']}-{uuid.uuid4().hex[:10]}", tier=tier,
@@ -136,6 +140,7 @@ class Daily:
                 ).model_dump()
                 key = digest(task["formal_statement"])
                 if key in existing:
+                    job["errors"].append({"stage": tier, "error": "Duplicate generated target was not admitted"})
                     continue
                 existing.add(key)
                 if source:
@@ -150,9 +155,7 @@ class Daily:
                 task["verification"] = result
                 if result["passed"]:
                     # Generation and acceptance are distinct: an independent target review gates promotion.
-                    different = (settings["solver"]["base_url"], settings["solver"]["model_id"]) != (
-                        settings["reviewer"]["base_url"], settings["reviewer"]["model_id"]
-                    )
+                    different = provider_identity(settings["solver"]) != provider_identity(settings["reviewer"])
                     if different and settings["reviewer"]["model_id"]:
                         review_response = await ChatProvider(settings["reviewer"]).complete([
                             {"role": "system", "content": REVIEW_SYSTEM + (
@@ -177,6 +180,8 @@ class Daily:
                             task["full_eligible"] = review.get("difficulty_match") is True
                 self.store.put("tasks", task)
             except Exception as exc:
+                if task is not None and task["id"] in job["added"]:
+                    self.store.put("tasks", task)
                 job["errors"].append({"stage": tier, "error": type(exc).__name__})
             self.store.put("jobs", job)
 

@@ -140,8 +140,9 @@ export function RunDetail({ id }) {
       {run && <>
         <div className="detail-meta"><Status value={run.status} /><span className="muted">{label(run.mode)} run</span><span className="muted">{date(run.created_at)}</span></div>
         {run.mode === "smoke" && <div className="notice warning"><AlertCircle size={17} /><span>Noncomparable smoke run. Excluded from full-benchmark ranking.</span></div>}
+        {run.mode === "full" && run.comparable === false && <div className="notice warning"><AlertCircle size={17} /><span>Noncomparable run. Excluded from full-benchmark ranking.</span></div>}
         <div className="stats-band run-stats">
-          <div className="stat"><div className="stat-label"><ShieldCheck size={16} />{run.mode === "smoke" ? "Observed score" : "Benchmark score"}</div><div className="stat-value">{number(run.score)}<span>/ {number(run.max_score)}</span></div></div>
+          <div className="stat"><div className="stat-label"><ShieldCheck size={16} />{run.comparable === false || run.mode === "smoke" ? "Observed score" : "Benchmark score"}</div><div className="stat-value">{number(run.score)}<span>/ {number(run.max_score)}</span></div></div>
           <div className="stat"><div className="stat-label"><CheckCircle2 size={16} />Finalized tasks</div><div className="stat-value">{number(finished)}<span>/ {number(items.length)}</span></div></div>
           <div className="stat"><div className="stat-label"><FlaskConical size={16} />Proof attempts</div><div className="stat-value">{number(items.reduce((sum, item) => sum + (item.attempts?.length || 0), 0))}</div></div>
         </div>

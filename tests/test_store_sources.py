@@ -70,6 +70,28 @@ def test_catalogue_updates_untouched_candidates_but_preserves_curators(store, tm
     assert store.get("tasks", task["id"])["title"] == "Curator version"
 
 
+@pytest.mark.parametrize("passed", [False, True])
+def test_catalogue_changes_invalidate_uncurated_verification(store, tmp_path, passed):
+    import json
+
+    folder = tmp_path / "Title" / "low"
+    folder.mkdir(parents=True)
+    task = task_record()
+    path = folder / "a.json"
+    path.write_text(json.dumps(task), encoding="utf8")
+    store.bootstrap(folder.parent)
+    old = store.get("tasks", task["id"])
+    old["verification"] = {"passed": passed}
+    old["status"] = "ready" if passed else "candidate"
+    store.put("tasks", old)
+    task["imports"] = ["Mathlib.Data.Nat.Basic"]
+    path.write_text(json.dumps(task), encoding="utf8")
+    store.bootstrap(folder.parent)
+    updated = store.get("tasks", task["id"])
+    assert updated["imports"] == ["Mathlib.Data.Nat.Basic"]
+    assert updated["status"] == "candidate" and updated["verification"] is None
+
+
 def test_plain_and_collection_reading_no_path_extraction(tmp_path):
     assert extract_document("paper.tex", b"\\begin{theorem} x=y") == "\\begin{theorem} x=y"
     buf = io.BytesIO()
@@ -77,6 +99,15 @@ def test_plain_and_collection_reading_no_path_extraction(tmp_path):
         archive.writestr("../../outside.md", "Proof from a collection")
     assert "Proof from a collection" in extract_document("papers.zip", buf.getvalue())
     assert not (tmp_path.parent / "outside.md").exists()
+
+
+def test_collection_rejects_unsupported_input_instead_of_claiming_completeness():
+    buf = io.BytesIO()
+    with zipfile.ZipFile(buf, "w") as archive:
+        archive.writestr("readable.txt", "An accessible document")
+        archive.writestr("missing.docx", "An unsupported document")
+    with pytest.raises(ValueError, match="no partial input"):
+        extract_document("collection.zip", buf.getvalue(), max_text=None)
 
 
 def test_oversize_and_unsupported_sources():

@@ -17,6 +17,31 @@ INPUT_SUFFIXES = TEXT_SUFFIXES | {".pdf", ".lean"}
 MAX_BUNDLE_BYTES = 200 * 1024 * 1024
 
 
+def validate_task_source(task: dict, source: dict) -> None:
+    text = source.get("text")
+    if not isinstance(text, str) or not text.strip():
+        raise ValueError("Source has no readable input text")
+    if source.get("extraction_truncated"):
+        raise ValueError("Truncated sources must be completely reimported before use")
+    if task["tier"] == "xhigh" and source.get("kind") == "arxiv-abstract":
+        raise ValueError("An arXiv abstract cannot replace the complete research paper")
+    if source.get("content_sha256") and source["content_sha256"] != digest(text):
+        raise ValueError("Source text no longer matches its stored content hash")
+    if not task.get("source_files"):
+        return
+    bundle = task.get("source_bundle") or {}
+    documents = source.get("documents")
+    if (source.get("bundle_complete") is not True or not isinstance(documents, list)
+            or source.get("bundle_sha256") != bundle.get("sha256")
+            or digest(documents) != source.get("bundle_sha256")):
+        raise ValueError("Source bundle does not match the task's frozen manifest")
+    by_path = {document["path"]: document for document in documents}
+    for record in task["source_files"]:
+        document = by_path.get(record["path"].replace("\\", "/"))
+        if not document or (record.get("sha256") and record["sha256"] != document["raw_sha256"]):
+            raise ValueError("Source bundle is missing or changed a declared document")
+
+
 def load_bundle(directory: Path, task: dict) -> dict:
     directory = directory.resolve()
     declared = {}

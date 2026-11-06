@@ -144,6 +144,8 @@ class Verifier:
             )
             response.raise_for_status()
             result = response.json()
+        if not isinstance(result, dict) or not isinstance(result.get("passed"), bool):
+            raise ValueError("Lean runner returned an invalid verification result")
         result["policy"] = POLICY_VERSION
         from .domain import digest
         result["source_sha256"] = digest(source)

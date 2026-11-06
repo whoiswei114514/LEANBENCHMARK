@@ -142,6 +142,7 @@ export function TaskDetail({ id }) {
     if (task && !form) setForm({
       formal_statement: task.formal_statement || "",
       reference_proof: task.reference_proof || "",
+      imports: (task.imports || ["Mathlib"]).join("\n"),
       reviewer_name: "", notes: "", approve: true, difficulty_confirmed: Boolean(task.full_eligible),
     });
   }, [task, form]);
@@ -164,6 +165,7 @@ export function TaskDetail({ id }) {
       const curated = await api(`/api/tasks/${encodeURIComponent(id)}/curate`, {
         method: "POST", body: {
           formal_statement: form.formal_statement.trim(),
+          imports: form.imports.split("\n").map((value) => value.trim()).filter(Boolean),
           ...(form.reference_proof.trim() ? { reference_proof: form.reference_proof.trim() } : {}),
           reviewer_name: form.reviewer_name.trim(), notes: form.notes.trim(), approve: form.approve,
           difficulty_confirmed: form.difficulty_confirmed,
@@ -191,6 +193,7 @@ export function TaskDetail({ id }) {
           <dl className="metadata-grid"><div><dt>Title</dt><dd>{task.source?.title || "-"}</dd></div><div><dt>License</dt><dd>{task.source?.license || "Not specified"}</dd></div><div className="span-2"><dt>Reference</dt><dd><SafeLink url={task.source?.url} /></dd></div></dl>
         </section>
         <section className="page-section"><SectionHeader title="Formal target" /><CodeBlock code={task.formal_statement} label="Formal statement" /></section>
+        <section className="page-section"><SectionHeader title="Pinned imports" /><CodeBlock code={(task.imports || ["Mathlib"]).join("\n")} label="Pinned imports" /></section>
         {task.reference_proof && <section className="page-section"><details className="reference-disclosure"><summary>Reference proof <span className="private-label">Curator only</span></summary><CodeBlock code={task.reference_proof} label="Reference proof" /></details></section>}
         {task.verification && <section className="page-section">
           <SectionHeader title="Validation result" actions={<Status value={task.verification.passed ? "passed" : "failed"} />} />
@@ -202,9 +205,10 @@ export function TaskDetail({ id }) {
             <Button icon={CheckCheck} aria-expanded={editing} disabled={Boolean(busy)} onClick={() => setEditing(!editing)}>{editing ? "Close editor" : "Curate task"}</Button>
           </div>} />
           {editing && form && <form className="curator-form" onSubmit={curate}>
+            <Field label="Pinned imports"><textarea className="code-input" rows={3} required value={form.imports} onChange={update("imports")} spellCheck={false} disabled={Boolean(busy)} /></Field>
             <Field label="Formal statement"><textarea className="code-input" rows={9} required maxLength={30000} value={form.formal_statement} onChange={update("formal_statement")} spellCheck={false} disabled={Boolean(busy)} /></Field>
             <Field label="Reference proof" hint={["low", "medium", "high"].includes(task.tier) ? "Required" : "Optional"}>
-              <textarea className="code-input" rows={9} maxLength={50000} required={["low", "medium", "high"].includes(task.tier)}
+              <textarea className="code-input" rows={9} maxLength={50000} required={form.approve && ["low", "medium", "high"].includes(task.tier)}
                 value={form.reference_proof} onChange={update("reference_proof")} spellCheck={false} disabled={Boolean(busy)} /></Field>
             <div className="form-grid"><Field label="Reviewer name"><input required value={form.reviewer_name} onChange={update("reviewer_name")} maxLength={200} disabled={Boolean(busy)} /></Field>
               <Field label="Readiness decision"><select value={form.approve ? "approve" : "reject"} disabled={Boolean(busy)}
