@@ -4,7 +4,7 @@ message: "Cite this research software and specify the commit and corpus snapshot
 type: software
 version: 0.1.0
 date-released: 2026-09-14
-license: MIT
+license-url: "https://github.com/whoiswei114514/LEANBENCHMARK/blob/main/LICENSE"
 repository-code: "https://github.com/whoiswei114514/LEANBENCHMARK"
 authors:
   - family-names: "LEANBENCHMARK contributors"

@@ -1,6 +1,6 @@
 """Generate 90 original medium candidates, without running or claiming Lean verification.
 
-SPDX-License-Identifier: MIT
+SPDX-License-Identifier: LicenseRef-MITNC-1.0
 Only this generator and Title/medim/bench-*.json are owned by this contribution.
 Use the repository Python environment and -B; no Docker or Lean process is launched.
 The source audit fetches the exact pinned primary sources into memory, never a cache.
